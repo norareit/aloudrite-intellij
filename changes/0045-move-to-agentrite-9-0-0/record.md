@@ -113,5 +113,9 @@ timestamp: 2026-12-07T01:03:26Z
   Left out none
 - 2026-12-07T13:40:27Z [human] reported the sandbox started, the logins to OpenCode, Codex and Antigravity CLI done,
   Antigravity CLI's telemetry turned off, and all of it working
+- 2026-12-07T13:40:27Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, ran `./sandbox.sh --in-place curl`
+  on `http://host.docker.internal:11434/v1/models` from the host: the entrypoint admitted the model server and the
+  request returned HTTP 200 with the list of llama.cpp's models, so the host's firewall needs no new rule. A request
+  that runs a model was not made
 
 ## Amendments
