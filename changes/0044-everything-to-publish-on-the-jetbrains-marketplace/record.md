@@ -8,9 +8,11 @@ timestamp: 2026-11-23T11:53:27Z
 
 ## Log
 
-- 2026-11-23T11:53:27Z [human] asked for a unit that adds everything that is or might be necessary to publish the plugin on the
+- 2026-11-23T11:53:27Z [human] asked for a unit that adds everything that is or might be necessary to publish the plugin
+  on the
   JetBrains Marketplace
-- 2026-11-23T11:53:27Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, in the main session on the Linux host, on
+- 2026-11-23T11:53:27Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, in the main session on the Linux host,
+  on
   `master` at `fbfd50e`, read `process.md`, the standards and `roles/specifier.md`. Made the unit a feature, as it
   needs decisions on signing, the legal documents and the vendor, and numbered it 0044, after 0043. Read JetBrains'
   Approval Guidelines v1.3 and its pages on publishing, signing, EULAs, the configuration file and the listing. The
@@ -22,7 +24,8 @@ timestamp: 2026-11-23T11:53:27Z
   JetBrains pages it relies on, and why the Developer Agreement was not read: its page builds its text in the browser.
   The status stays `draft`
 - 2026-11-23T12:27:01Z [human] supplied the text of the Developer Agreement, version 3.2
-- 2026-11-23T12:27:01Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, checked the spec against it and read the
+- 2026-11-23T12:27:01Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, checked the spec against it and read
+  the
   Marketplace Agreement and the Content Moderation Policy; the page of the brand guidelines gave only its title. Found
   that sections 9 and 20.1 cannot strictly be met for the GPL code of others in the archive, and added a message to
   JetBrains before the agreement is accepted. Sharpened the EULA and the privacy notice to sections 10 and 16.5, and
@@ -31,7 +34,8 @@ timestamp: 2026-11-23T11:53:27Z
 - 2026-11-23T12:47:05Z [human] decided that Ritenoar CommV publishes the plugin, that its public and account address is
   nora+aloud@ritenoar.com, and that accepting the Developer Agreement and the upload wait for JetBrains' answer to the
   message about the GPL code
-- 2026-11-23T12:47:05Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, worked these decisions into requirements 3, 8, 9
+- 2026-11-23T12:47:05Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, worked these decisions into
+  requirements 3, 8, 9
   and 14 and the decisions of the spec. The choice among the items of "Beyond the request" and the approval are still
   the human's. The status stays `draft`
 - 2026-11-23T13:47:11Z [human] decided that the message to JetBrains goes to marketplace@jetbrains.com alone
@@ -39,10 +43,12 @@ timestamp: 2026-11-23T11:53:27Z
   status stays `draft`
 - 2026-11-23T17:45:57Z [human] decided that the signing key is an encrypted key file kept in their password manager,
   and not a key in AWS KMS
-- 2026-11-23T17:45:57Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, worked this into requirement 14 and the
+- 2026-11-23T17:45:57Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, worked this into requirement 14 and
+  the
   non-goals of the spec. The status stays `draft`
 - 2026-11-23T17:59:10Z [human] approved the spec. The status is `approved`
-- 2026-11-23T18:04:21Z [Claude Code, anthropic/claude-opus-5-5] as the planner, on the unit's branch at `65abbfa`, wrote no
+- 2026-11-23T18:04:21Z [Claude Code, anthropic/claude-opus-5-5] as the planner, on the unit's branch at `65abbfa`, wrote
+  no
   plan, because the spec needs the human and the specifier first. The status stays `approved`.
   R12 no longer fits what can be fetched: it needs the source of ONNX Runtime 1.28.2, and
   https://github.com/microsoft/onnxruntime, which `THIRD-PARTY.md` names, answered 404 from the sandbox on 2026-11-23,
@@ -65,11 +71,13 @@ timestamp: 2026-11-23T11:53:27Z
 - 2026-11-23T19:00:08Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, on the unit's branch, worked these
   decisions into requirements 8, 12, 14 and 16 and the decisions of the spec, and added the host to the allowlist. The
   status stays `approved`
-- 2026-11-23T19:04:41Z [Claude Code, anthropic/claude-opus-5-5] as the planner, on the unit's branch at `84cfa0e`, wrote the
+- 2026-11-23T19:04:41Z [Claude Code, anthropic/claude-opus-5-5] as the planner, on the unit's branch at `84cfa0e`, wrote
+  the
   plan. Downloaded the 16 source archives the unit prepares and recorded their SHA-256 in it. The repository of ONNX
   Runtime still answered 404. The screenshots and the links to `ritenoar.com` and `www.gnu.org` are for a session on the
   host, and the links to `EULA.md` and `PRIVACY.md` answer once the unit is merged. The status stays `approved`
-- 2026-11-23T19:05:37Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, on the unit's branch at `e8fcfb5`, began the work. No review findings exist yet for this round. The status is `in-progress`
+- 2026-11-23T19:05:37Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, on the unit's branch at `e8fcfb5`,
+  began the work. No review findings exist yet for this round. The status is `in-progress`
 - 2026-11-23T19:12:53Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, on the unit's branch, built the
   plan except the screenshots, the links of the host and the last commits. Verified on this tree: `./gradlew test` and
   `./gradlew buildPlugin` pass (the archive is 22,037,030 bytes, under 30,000,000, and holds `EULA.md`, `PRIVACY.md`,
@@ -91,7 +99,8 @@ timestamp: 2026-11-23T11:53:27Z
 - 2026-11-23T19:19:37Z [OpenCode, openai/gpt-6.1-sol] as the reviewer, performed a full review of unit 0044 at
   `23878b546fd63f795e5d7985bcdb13186e2c4f98`, against merge base `65abbfa7c34b9c1ff6bf0d51ce180294901a9ca7`
   with `origin/master`. Returned S1 and S2, saved in
-  `.reviews/0044-everything-to-publish-on-the-jetbrains-marketplace/2026-11-23-round-1.md`. Independently reran the tests
+  `.reviews/0044-everything-to-publish-on-the-jetbrains-marketplace/2026-11-23-round-1.md`. Independently reran the
+  tests
   and Plugin Verifier, checked the built archive, exercised signing with disposable in-memory material and its logging
   guard, and downloaded and checked all 16 source archives. The change check passed on the reviewed commit. Could not
   verify the host screenshots, the links outside the sandbox's allowlist, the public EULA and privacy links before
@@ -127,7 +136,8 @@ timestamp: 2026-11-23T11:53:27Z
   publication checks remain outstanding. The status stays `in-progress`
 - 2026-11-23T19:41:13Z [human] decided that the links to `EULA.md` and `PRIVACY.md` on `master` are checked right after
   the merge and push and do not hold up `implemented`, and that the screenshots are made on the host
-- 2026-11-23T19:41:13Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, on the host, worked this into R16 and
+- 2026-11-23T19:41:13Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, on the host, worked this into R16
+  and
   the plan. Requested every external link of the description, `EULA.md`, `PRIVACY.md` and `docs/publishing.md`: all
   answer except the source archive of ONNX Runtime and `EULA.md` and `PRIVACY.md` on `master` (404), as R16 allows.
   Corrected the timestamps of the implementer's four entries to the times of their commits, which changed the hashes
@@ -140,7 +150,8 @@ timestamp: 2026-11-23T11:53:27Z
 - 2026-11-23T22:40:13Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, performed a delta review of unit 0044 at
   `ca6a9084f0bc18215194171dbe9545dfd456b1bf` against `115b0ed35131d6525f9d6401a625395a2e3019e6`. Verified the
   screenshots for S1 and returned C1 in
-  `.reviews/0044-everything-to-publish-on-the-jetbrains-marketplace/2026-11-23-round-4.md`. Reran `./gradlew test --rerun`,
+  `.reviews/0044-everything-to-publish-on-the-jetbrains-marketplace/2026-11-23-round-4.md`. Reran
+  `./gradlew test --rerun`,
   the change check, the diff checks and the host link checks. Could not verify the deferred public EULA and privacy
   links or the unavailable ONNX Runtime archive. Did not replay screenshot capture or the release installation.
 - 2026-11-23T22:41:38Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, recorded the outcome of round 4.
@@ -154,3 +165,11 @@ timestamp: 2026-11-23T11:53:27Z
   links that R16 left until after the merge and push, with `9263f19` on `origin/master`. `EULA.md` answered 200 on
   every request. `PRIVACY.md` answered 503 on its first three requests as a GitHub page and 200 on the three after, and
   its raw file answered 200 on every request. Both links work
+- 2026-12-07T23:06:33Z [Claude Code, anthropic/claude-opus-5-5] recorded the answer of the JetBrains Marketplace team to
+  the message of part 4 of `docs/publishing.md`. A plugin that bundles third-party GPL code may be published: the
+  developer grants JetBrains only the rights it holds in its own code, the GPL components stay under the GPL, and they
+  must be named with their licences and their Corresponding Source made available for each release. The GPL may serve as
+  the Developer EULA with a short notice that names the licensor, says that JetBrains is not a party to the licence and
+  not liable to users, and adds no restriction, which is what `EULA.md` holds. A self-signed certificate is accepted,
+  and signing is optional, as the IDE does not check signatures yet. The repository of ONNX Runtime answers again, and
+  its tag `v1.28.2` points at `33ca962`, so the release that R14.2 held back may go ahead
