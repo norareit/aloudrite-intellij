@@ -111,5 +111,7 @@ timestamp: 2026-12-07T01:03:26Z
   review is `.reviews/0045-move-to-agentrite-9-0-0/merged-2026-12-07T133943Z-anthropic-claude-sonnet-5-5.md`, of the
   source reviews `review-2026-12-07T133302Z-openai-gpt-6.md` and `review-2026-12-07T133832Z-google-gemini-4-neon.md`.
   Left out none
+- 2026-12-07T13:40:27Z [human] reported the sandbox started, the logins to OpenCode, Codex and Antigravity CLI done,
+  Antigravity CLI's telemetry turned off, and all of it working
 
 ## Amendments
