@@ -73,5 +73,15 @@ timestamp: 2026-12-07T01:03:26Z
 - 2026-12-07T12:28:37Z [human] approved the record. The status is `approved`
 - 2026-12-07T12:28:53Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
   `in-progress`
+- 2026-12-07T12:31:22Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, moved to AgentRite 9.0.0 in
+  `5df24e1`: the devDependency and lockfile, `modelServer` and the five harnesses in `agentrite.json`, and the three
+  wrapper directories in `AGENTS.md`. `npx agentrite init` wrote the wrappers in `.codex/agents/`, `.junie/agents/` and
+  `.agents/agents/`, `.codex/config.toml`, `.junie/AGENTS.md`, `.agents/AGENTS.md` and the untracked `pre-commit` hook,
+  and `npx agentrite refresh` after it reported every file it lists up to date. On `5df24e1`, `npm run check-changes`
+  passed, `./gradlew buildPlugin` succeeded, and `./gradlew :test --rerun :core:test --rerun` reported no failures or
+  errors: 537 tests with 1 skipped in the plugin, 609 with 7 skipped in the core. The skipped ones are the real model
+  download test and measurements. The model server listens on `0.0.0.0:11434` on the host. Not checked: the sandbox
+  image build, a request to the model server from the sandbox, and a run or login of any harness, which wait for the
+  human's start of the sandbox
 
 ## Amendments
