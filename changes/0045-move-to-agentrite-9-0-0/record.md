@@ -40,5 +40,35 @@ timestamp: 2026-12-07T01:03:26Z
       run in the sandbox
   Not checked: what the refresh of 9.0.0 rewrites here, the image build on Debian 13, and the OpenCode 2 login in the
   sandbox. Status left at `draft` for the human's approval
+- 2026-12-07T12:09:29Z [human] asked for the local model server to be available in every project, `"modelServer": true`,
+  and for every project to support every harness of the kit, adding Codex, `codex`, Junie, `junie`, and Antigravity CLI,
+  `agy`, to `harnesses`, as part of this move
+- 2026-12-07T12:09:29Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, widened the work to the request.
+  agentrite-gui took in Junie and Antigravity CLI the same way in its unit 0001. The work gains:
+    - `agentrite.json` gains `"modelServer": true,` after `bell`, in place of the `false` decided above
+    - `harnesses` in `agentrite.json` becomes `["claude", "opencode", "codex", "junie", "agy"]`, the five harnesses
+      9.0.0 knows, and `npx agentrite init` of 9.0.0 writes the `.codex/config.toml`, `.junie/AGENTS.md` and
+      `.agents/AGENTS.md` that go with them. The refresh writes the role wrappers in `.codex/agents/`, `.junie/agents/`
+      and `.agents/agents/`. None of `.codex/`, `.junie/` and `.agents/` exists here yet
+    - `.codex/agents/`, `.junie/agents/` and `.agents/agents/` added to the list of wrapper directories in `AGENTS.md`,
+      after `.opencode/agents/` on line 23
+  What this changes for the project, as read from `agentrite.json`, `AGENTS.md`, the kit's `SETUP.md` and `SANDBOX.md`
+  of 9.0.0 and the host before writing:
+    - Each start admits the local model server at `host.docker.internal:11434`, and gives OpenCode in the sandbox the
+      host's local providers: `llamacpp`, from `~/.config/opencode/opencode.jsonc`, in OpenCode 1's shape. The server
+      listens on `0.0.0.0:11434`. The container reaches the server's whole API, as any program on the host does
+    - Codex is logged in once per log directory, with `codex login --device-auth` in the sandbox for a ChatGPT account,
+      which the human runs. On the host, Codex reads `.codex/config.toml` and `.codex/agents/` only once the developer
+      has marked the project trusted in Codex; in the sandbox it is trusted for every run. The host has Codex 0.167.0
+    - Junie is given the token of `~/.config/agentrite/junie-token`, which exists with mode 600, at each start, so there
+      is no login in the sandbox. A run of Junie rings no bell
+    - Antigravity CLI is logged in once per log directory, with `./sandbox.sh --in-place agy`, which the human runs. Its
+      telemetry is turned off in the account, with `/config` in an interactive `agy`
+    - The image holds the harnesses `harnesses` names, so the first start after the move also installs Codex, Junie and
+      Antigravity CLI
+    - Every role `agentrite.json` names is the kit's own, so none has a name 9.0.0 reserves for an agent of Codex, Junie
+      or Antigravity CLI
+  Not checked: whether the host's firewall lets the networks Compose makes reach port 11434, and a run of Codex, Junie
+  or Antigravity CLI, on the host or in the sandbox. Status left at `draft` for the human's approval
 
 ## Amendments
