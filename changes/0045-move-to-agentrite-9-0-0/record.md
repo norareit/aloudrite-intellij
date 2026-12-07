@@ -1,6 +1,6 @@
 ---
 kind: task
-status: draft
+status: approved
 timestamp: 2026-12-07T01:03:26Z
 ---
 
@@ -70,5 +70,6 @@ timestamp: 2026-12-07T01:03:26Z
       or Antigravity CLI
   Not checked: whether the host's firewall lets the networks Compose makes reach port 11434, and a run of Codex, Junie
   or Antigravity CLI, on the host or in the sandbox. Status left at `draft` for the human's approval
+- 2026-12-07T12:28:37Z [human] approved the record. The status is `approved`
 
 ## Amendments
