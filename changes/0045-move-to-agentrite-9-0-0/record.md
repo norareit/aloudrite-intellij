@@ -96,5 +96,10 @@ timestamp: 2026-12-07T01:03:26Z
   `./gradlew buildPlugin` succeeded, and `./gradlew :test --rerun :core:test --rerun` reported no failures or errors:
   537 tests with 1 skipped in the plugin, 609 with 7 skipped in the core. Not checked: a run of the review-merger in any
   harness
+- 2026-12-07T13:33:03Z [Codex, openai/gpt-6] as the reviewer, reviewed the unit at
+  `fa183ddaea4907a3453e5fac5f8a4033b65a3cd0` for merging as a full review. Returned no findings. The review is in
+  `.reviews/0045-move-to-agentrite-9-0-0/review-2026-12-07T133302Z-openai-gpt-6.md`. The plugin build, both test suites
+  and the change check passed. Did not verify the sandbox rebuild, model-server connectivity, harness login or runtime
+  behavior, or a run of the review-merger
 
 ## Amendments
