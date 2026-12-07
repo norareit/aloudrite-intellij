@@ -90,5 +90,11 @@ timestamp: 2026-12-07T01:03:26Z
   `"review-merger": "node_modules/agentrite/roles/review-merger.md"` after the four, as `SETUP.md` of 9.0.0 gives it,
   `npx agentrite refresh` writes its wrappers for the five harnesses, and `AGENTS.md` no longer says there are four
   roles. The orchestrator stays on the kit's default definition, which has no merge step
+- 2026-12-07T12:40:39Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, installed the review-merger in
+  `7e2add3`: its line in `roles`, the five wrappers and the list in `.agentrite/instructions.md` that
+  `npx agentrite refresh` wrote, and the wording of `AGENTS.md`. On `7e2add3`, `npm run check-changes` passed,
+  `./gradlew buildPlugin` succeeded, and `./gradlew :test --rerun :core:test --rerun` reported no failures or errors:
+  537 tests with 1 skipped in the plugin, 609 with 7 skipped in the core. Not checked: a run of the review-merger in any
+  harness
 
 ## Amendments
