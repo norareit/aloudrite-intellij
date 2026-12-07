@@ -1,6 +1,6 @@
 ---
 kind: task
-status: in-progress
+status: implemented
 timestamp: 2026-12-07T01:03:26Z
 ---
 
@@ -117,5 +117,7 @@ timestamp: 2026-12-07T01:03:26Z
   on `http://host.docker.internal:11434/v1/models` from the host: the entrypoint admitted the model server and the
   request returned HTTP 200 with the list of llama.cpp's models, so the host's firewall needs no new rule. A request
   that runs a model was not made
+- 2026-12-07T13:42:31Z [human] set the unit to implemented, on the review at `20f0704d56f118c619b25e78f4a2f200e543a8a7`.
+  The status is `implemented`
 
 ## Amendments
