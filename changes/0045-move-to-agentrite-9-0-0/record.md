@@ -83,5 +83,10 @@ timestamp: 2026-12-07T01:03:26Z
   download test and measurements. The model server listens on `0.0.0.0:11434` on the host. Not checked: the sandbox
   image build, a request to the model server from the sandbox, and a run or login of any harness, which wait for the
   human's start of the sandbox
+- 2026-12-07T12:39:13Z [Claude Code, anthropic/claude-sonnet-5-5] as the specifier, widened the work to the request,
+  which stays `in-progress`: `roles` in `agentrite.json` gains
+  `"review-merger": "node_modules/agentrite/roles/review-merger.md"` after the four, as `SETUP.md` of 9.0.0 gives it,
+  `npx agentrite refresh` writes its wrappers for the five harnesses, and `AGENTS.md` no longer says there are four
+  roles. The orchestrator stays on the kit's default definition, which has no merge step
 
 ## Amendments
