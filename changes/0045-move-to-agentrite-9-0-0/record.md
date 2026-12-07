@@ -83,6 +83,8 @@ timestamp: 2026-12-07T01:03:26Z
   download test and measurements. The model server listens on `0.0.0.0:11434` on the host. Not checked: the sandbox
   image build, a request to the model server from the sandbox, and a run or login of any harness, which wait for the
   human's start of the sandbox
+- 2026-12-07T12:39:12Z [human] asked for the review-merger role to be installed as part of this unit, and for it to be
+  implemented
 - 2026-12-07T12:39:13Z [Claude Code, anthropic/claude-sonnet-5-5] as the specifier, widened the work to the request,
   which stays `in-progress`: `roles` in `agentrite.json` gains
   `"review-merger": "node_modules/agentrite/roles/review-merger.md"` after the four, as `SETUP.md` of 9.0.0 gives it,

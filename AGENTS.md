@@ -15,7 +15,7 @@ change to `package.json` and `package-lock.json`. An improvement to it is made i
 
 ## Roles
 
-[`.agentrite/instructions.md`](.agentrite/instructions.md) names the file of each of the four roles that do the work
+[`.agentrite/instructions.md`](.agentrite/instructions.md) names the file of each of the roles that do the work
 in `changes/`. The harnesses reach them through the role wrappers in these directories. Each wrapper is a pointer to
 one role file and holds no instructions of its own:
 
