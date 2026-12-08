@@ -52,5 +52,11 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   `ExperimentalUI` is internal, and a run of `./gradlew verifyPlugin` and a look in the sandbox IDE as the checks
 - 2026-12-08T12:25:06Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
   `in-progress`
+- 2026-12-08T12:27:24Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, changed the test of the factory
+  and the `javap` check of the plan to leave out private methods too: the compiler writes the bodies of the lambdas of
+  `ReadingToolWindowFactory` as private methods not marked synthetic, so the test as planned could not pass. The
+  corrected test, run on `7f9384e` with its file as committed with this entry, failed on `getAnchor`, `getIcon`,
+  `isApplicable`, `isApplicableAsync`, `isDoNotActivateOnStart`, `manage` and `shouldBeAvailable`. On `7f9384e`,
+  `./gradlew test` reported 539 tests with 1 failed, the test of the factory, and 1 skipped
 
 ## Amendments

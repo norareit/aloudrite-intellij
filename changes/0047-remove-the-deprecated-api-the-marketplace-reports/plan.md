@@ -45,9 +45,10 @@ How the three are done:
 ## Tasks
 
 - [x] In `ReadingToolWindowTest`, add a test that the methods `ReadingToolWindowFactory` declares, leaving out the
-  synthetic ones, are by name exactly `createToolWindowContent` and `init`. It fails before the option is set, as the
-  class then also declares `isApplicable`, `isDoNotActivateOnStart`, `getAnchor`, `getIcon` and `manage`, among
-  others (R1)
+  synthetic and the private ones, are by name exactly `createToolWindowContent` and `init`. The private ones are left
+  out as the compiler writes the bodies of the lambdas of the class as private methods not marked synthetic. It fails
+  before the option is set, as the class then also declares `isApplicable`, `isDoNotActivateOnStart`, `getAnchor`,
+  `getIcon` and `manage`, among others (R1)
 - [x] In `ReadingPanelTest`, add a test that `timeLeftLabel` and `wholeTimeLabel` have the foreground
   `JBUI.CurrentTheme.ContextHelp.FOREGROUND` and, under the UI `NewUI.isEnabled()` reports, the font
   `JBFont.medium()` or the classic one derived from the label font of the theme, and that both still hold after
@@ -67,7 +68,7 @@ How the three are done:
   of `MarkdownHtmlPanel` that stay. Where the sandbox cannot reach `plugins.jetbrains.com` or hold the IDEs, record
   that in `record.md` and hand the run to the developer, and check instead with
   `javap -p -classpath build/classes/kotlin/main com.ritenoar.aloudrite.ReadingToolWindowFactory` that the class
-  declares only the constructor, `createToolWindowContent` and `init` (R1, R2, R3)
+  declares, beside private methods, only the constructor, `createToolWindowContent` and `init` (R1, R2, R3)
 - [ ] With the developer's leave, start the sandbox IDE with `./gradlew runIde`, read a Markdown file aloud, capture
   only the window of the IDE as `AGENTS.md` says, and compare the line of the estimated times under the bar with how
   it looked before: the same smaller font and the same grey. Where the developer declines, hand them the look to

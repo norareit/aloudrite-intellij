@@ -15,6 +15,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.ClassRule
 import org.junit.Test
+import java.lang.reflect.Modifier
 import java.lang.reflect.Proxy
 
 class ReadingToolWindowTest {
@@ -43,7 +44,9 @@ class ReadingToolWindowTest {
     // The Plugin Verifier counts a method that only forwards to a default of the platform as a use of that default
     @Test
     fun theFactoryOfTheToolWindowDeclaresNoMethodButItsOwn() {
-        val declared = ReadingToolWindowFactory::class.java.declaredMethods.filterNot { it.isSynthetic }
+        // The bodies of the lambdas are private methods of the class, which the compiler does not mark as synthetic
+        val declared = ReadingToolWindowFactory::class.java.declaredMethods
+            .filterNot { it.isSynthetic || Modifier.isPrivate(it.modifiers) }
 
         assertEquals(listOf("createToolWindowContent", "init"), declared.map { it.name }.sorted())
     }
