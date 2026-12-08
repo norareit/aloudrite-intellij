@@ -72,5 +72,12 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   Returned `S1`. Blocking findings: `S1`. The findings are in
   `.reviews/0047-remove-the-deprecated-api-the-marketplace-reports/review-2026-12-08T134733Z-openai-gpt-6.2-sol.md`. Did
   not verify the appearance of the times in the sandbox IDE, as this run has no display.
+- 2026-12-08T13:51:08Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, fixed `S1`, accepted by the
+  definition of the orchestrator, in `928a3e7`: `jvmDefault` is set for the plugin project only. The `javap -p` listing
+  of the classes in the jar of `core` is the same as that of the jar built at `4ef8367`, before the task, and holds
+  `DefaultImpls` again. On the tree of `928a3e7`, `./gradlew buildPlugin` and the rerun tests passed, 539 of the plugin
+  with 1 skipped and 609 of `core` with 7 skipped, `./gradlew verifyPlugin --rerun` reported IU-262.13037.15 and
+  IU-263.8311.190 compatible, with no deprecated API and the 2 experimental uses of `MarkdownHtmlPanel`, and `javap`
+  showed no forwarding method in `ReadingToolWindowFactory`. The look in the sandbox IDE is still open
 
 ## Amendments
