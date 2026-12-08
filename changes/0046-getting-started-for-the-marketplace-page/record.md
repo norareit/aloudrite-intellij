@@ -37,5 +37,12 @@ the section in the Marketplace, and the links under Contacts and Resources there
   own, as it changes only a Markdown file of the listing and one row of `docs/publishing.md`
 - 2026-12-08T00:30:26Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, began the work on `master`. The
   status is `in-progress`
+- 2026-12-08T00:30:27Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, added
+  `assets/marketplace/getting-started.md`, with the platforms, the first reading and its model download, what a press
+  reads, pausing, resuming and stopping, the tool window, the settings and the shortcuts, checked against `plugin.xml`
+  and `README.md`, and that the reading starts by itself after the first download as the human observed. Part 6 of
+  `docs/publishing.md` names the file for the Getting Started section and the PNG files for the screenshots, and
+  `npx agentrite wrap` rewrapped two older lines there. No code changed, so no suite was run. The human found the text
+  good
 
 ## Amendments

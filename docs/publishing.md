@@ -120,8 +120,9 @@ On the host, on the tagged commit:
 
 ## 4. The message to JetBrains
 
-The agreement is binding and carries an indemnity with no stated limit, and the archive holds GPL code that the agreement
-may not strictly allow. Send this to marketplace@jetbrains.com **alone** and wait for the answer before part 5:
+The agreement is binding and carries an indemnity with no stated limit, and the archive holds GPL code that the
+agreement may not strictly allow. Send this to marketplace@jetbrains.com **alone** and wait for the answer before part
+5:
 
 > Subject: GPL-3.0 third-party code in a plugin, before accepting the Developer Agreement
 >
@@ -176,9 +177,11 @@ Upload at https://plugins.jetbrains.com/plugin/add with these values:
 | Issue tracker | https://github.com/norareit/aloudrite-intellij/issues |
 | Website | https://ritenoar.com |
 | Tags | `Editor` |
-| Screenshots | the files of `assets/marketplace/` |
+| Screenshots | the PNG files of `assets/marketplace/` |
+| Getting Started | the text of `assets/marketplace/getting-started.md` |
 
-The form may ask for the privacy policy as well: it is https://github.com/norareit/aloudrite-intellij/blob/master/PRIVACY.md.
+The form may ask for the privacy policy as well: it is
+https://github.com/norareit/aloudrite-intellij/blob/master/PRIVACY.md.
 
 The form's hidden flag keeps the plugin out of the listing until you show it. It can be set on the first upload only,
 and unhiding cannot be undone.
