@@ -50,5 +50,7 @@ the section in the Marketplace, and the links under Contacts and Resources there
   `assets/marketplace/getting-started.html` holds a short form in HTML for the section: the platforms, the Markdown
   plugin of the IDE that the button needs, the first press and its model download, pausing and stopping with the
   shortcut, and the settings. Part 6 of `docs/publishing.md` names the HTML file
+- 2026-12-08T00:33:32Z [human] checked the Getting Started text on the Marketplace page and in the repository, and
+  decided that the task needs no review
 
 ## Amendments
