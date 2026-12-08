@@ -1,6 +1,6 @@
 ---
 kind: task
-status: draft
+status: approved
 timestamp: 2026-12-08T12:11:15Z
 ---
 
@@ -30,5 +30,6 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
 
 - 2026-12-08T12:11:24Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, wrote the record of the task. The
   status is `draft`
+- 2026-12-08T12:14:31Z [human] approved the record. The status is `approved`
 
 ## Amendments
