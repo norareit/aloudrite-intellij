@@ -1,6 +1,6 @@
 ---
 kind: task
-status: approved
+status: in-progress
 timestamp: 2026-12-08T00:22:26Z
 ---
 
@@ -33,5 +33,9 @@ the section in the Marketplace, and the links under Contacts and Resources there
 - 2026-12-08T00:22:26Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, wrote the record of the task. The
   status is `draft`
 - 2026-12-08T00:26:41Z [human] approved the record. The status is `approved`
+- 2026-12-08T00:30:26Z [human] decided that the task is built and committed directly on `master`, with no branch of its
+  own, as it changes only a Markdown file of the listing and one row of `docs/publishing.md`
+- 2026-12-08T00:30:26Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, began the work on `master`. The
+  status is `in-progress`
 
 ## Amendments
