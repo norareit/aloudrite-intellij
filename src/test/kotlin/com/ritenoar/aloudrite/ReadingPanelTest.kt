@@ -15,8 +15,12 @@ import com.intellij.testFramework.ApplicationRule
 import com.intellij.testFramework.LightVirtualFile
 import com.intellij.testFramework.PlatformTestUtil
 import com.intellij.testFramework.TestActionEvent
+import com.intellij.ui.NewUI
+import com.intellij.ui.RelativeFont
 import com.intellij.ui.components.JBLabel
+import com.intellij.util.ui.JBFont
 import com.intellij.util.ui.JBUI
+import com.intellij.util.ui.UIUtil
 import com.intellij.testFramework.runInEdtAndGet
 import com.intellij.testFramework.runInEdtAndWait
 import com.ritenoar.aloudrite.core.DEFAULT_VOICE
@@ -805,6 +809,20 @@ class ReadingPanelTest {
         }
     }
 
+    @Test
+    fun theTimesKeepTheGreyAndTheFontOfACommentAfterAChangeOfTheTheme() {
+        val panel = panelOf(ownProject)
+
+        assertLooksAsAComment(panel.timeLeftLabel)
+        assertLooksAsAComment(panel.wholeTimeLabel)
+        runInEdtAndWait {
+            panel.timeLeftLabel.updateUI()
+            panel.wholeTimeLabel.updateUI()
+        }
+        assertLooksAsAComment(panel.timeLeftLabel)
+        assertLooksAsAComment(panel.wholeTimeLabel)
+    }
+
     // The tool window is most often open before a reading starts, so its labels are laid out first with no text
     @Test
     fun theLineOfTheTimesIsAsHighAsItsTextWhenThePaneWasLaidOutBeforeTheReading() {
@@ -1057,6 +1075,18 @@ class ReadingPanelTest {
 
     private fun tooltipOf(button: JComponent): Pair<String, String?>? =
         runInEdtAndGet { HelpTooltip.getTooltipFor(button) }?.let(::titleAndShortcutOf)
+
+    private fun assertLooksAsAComment(label: JLabel) {
+        runInEdtAndWait {
+            val font = if (NewUI.isEnabled()) {
+                JBFont.medium()
+            } else {
+                RelativeFont.NORMAL.fromResource("ContextHelp.fontSizeOffset", -2).derive(UIUtil.getLabelFont())
+            }
+            assertEquals(JBUI.CurrentTheme.ContextHelp.FOREGROUND, label.foreground)
+            assertEquals(font, label.font)
+        }
+    }
 
     private fun layOut(panel: ReadingPanel, width: Int) {
         runInEdtAndWait {

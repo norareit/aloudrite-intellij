@@ -44,16 +44,16 @@ How the three are done:
 
 ## Tasks
 
-- [ ] In `ReadingToolWindowTest`, add a test that the methods `ReadingToolWindowFactory` declares, leaving out the
+- [x] In `ReadingToolWindowTest`, add a test that the methods `ReadingToolWindowFactory` declares, leaving out the
   synthetic ones, are by name exactly `createToolWindowContent` and `init`. It fails before the option is set, as the
   class then also declares `isApplicable`, `isDoNotActivateOnStart`, `getAnchor`, `getIcon` and `manage`, among
   others (R1)
-- [ ] In `ReadingPanelTest`, add a test that `timeLeftLabel` and `wholeTimeLabel` have the foreground
+- [x] In `ReadingPanelTest`, add a test that `timeLeftLabel` and `wholeTimeLabel` have the foreground
   `JBUI.CurrentTheme.ContextHelp.FOREGROUND` and, under the UI `NewUI.isEnabled()` reports, the font
   `JBFont.medium()` or the classic one derived from the label font of the theme, and that both still hold after
   `updateUI()` is called on each, as a change of the theme does. It pins what `ComponentPanelBuilder` gives today and
   passes before the change (R3)
-- [ ] Commit both tests, and run `./gradlew test`: only the test of the factory fails
+- [x] Commit both tests, and run `./gradlew test`: only the test of the factory fails
 - [ ] Set `jvmDefault` to `NO_COMPATIBILITY` in `build.gradle.kts` as the approach says (R1)
 - [ ] Replace `runReadAction` with `runReadActionBlocking` in `ReadAloudAction`, call and import (R2)
 - [ ] Add `CommentLabel` to `ReadingPanel` and make `commentLabel()` with it as the approach says, removing the
@@ -75,6 +75,6 @@ How the three are done:
 
 ## Commit Points
 
-- [ ] `task-0047` The tests of the methods of the factory and of the label of the times, after the first two tasks
+- [x] `task-0047` The tests of the methods of the factory and of the label of the times, after the first two tasks
 - [ ] `task-0047` The option `jvmDefault`, `runReadActionBlocking` and the label of the platform, after the last
   three tasks, with every test passing

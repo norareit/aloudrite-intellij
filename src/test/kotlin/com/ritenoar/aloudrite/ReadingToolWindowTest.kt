@@ -40,6 +40,14 @@ class ReadingToolWindowTest {
         assertTrue(DumbAware::class.java.isAssignableFrom(factoryClass))
     }
 
+    // The Plugin Verifier counts a method that only forwards to a default of the platform as a use of that default
+    @Test
+    fun theFactoryOfTheToolWindowDeclaresNoMethodButItsOwn() {
+        val declared = ReadingToolWindowFactory::class.java.declaredMethods.filterNot { it.isSynthetic }
+
+        assertEquals(listOf("createToolWindowContent", "init"), declared.map { it.name }.sorted())
+    }
+
     @Test
     fun theLinkOfTheModelOpensThePageAloudRiteUnderTools() {
         val page = Configurable.APPLICATION_CONFIGURABLE.extensionList.single {
