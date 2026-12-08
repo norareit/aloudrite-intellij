@@ -46,5 +46,9 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   planner found `ReadAction.compute`, which the record named, deprecated too
 - 2026-12-08T12:21:39Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, corrected the record to name
   `runReadActionBlocking` in place of `ReadAction.compute`, as the human decided
+- 2026-12-08T12:24:42Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote the plan against the head of the
+  unit's branch, with tests that pin the forwarding methods away from `ReadingToolWindowFactory` and the grey and font
+  of the label of the times, a label of the platform that tells the new and classic UI apart by `NewUI.isEnabled()`, as
+  `ExperimentalUI` is internal, and a run of `./gradlew verifyPlugin` and a look in the sandbox IDE as the checks
 
 ## Amendments
