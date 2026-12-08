@@ -1,6 +1,6 @@
 ---
 kind: task
-status: in-progress
+status: implemented
 timestamp: 2026-12-08T12:11:15Z
 ---
 
@@ -87,5 +87,6 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   times in the sandbox IDE, started on the developer's display with their leave, through a screenshot of the tool window
   that the developer made while a Markdown file was read, as the IDE runs as a Wayland window that `xwd` cannot capture.
   The times are in the smaller font and the grey of a comment, as before. The last task of the plan is ticked
+- 2026-12-08T14:15:59Z [human] set the unit to implemented, on the review at `b9a0262`. The status is `implemented`
 
 ## Amendments
