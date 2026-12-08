@@ -1,6 +1,6 @@
 ---
 kind: task
-status: draft
+status: approved
 timestamp: 2026-12-08T00:22:26Z
 ---
 
@@ -32,5 +32,6 @@ the section in the Marketplace, and the links under Contacts and Resources there
 
 - 2026-12-08T00:22:26Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, wrote the record of the task. The
   status is `draft`
+- 2026-12-08T00:26:41Z [human] approved the record. The status is `approved`
 
 ## Amendments
