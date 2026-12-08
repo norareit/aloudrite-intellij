@@ -31,5 +31,15 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
 - 2026-12-08T12:11:24Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, wrote the record of the task. The
   status is `draft`
 - 2026-12-08T12:14:31Z [human] approved the record. The status is `approved`
+- 2026-12-08T12:16:37Z [Claude Code, anthropic/claude-opus-5-5] as the planner, stopped before writing the plan, as the
+  record no longer fits the tree. It has `runReadAction` give way to `ReadAction.compute`, but in IntelliJ IDEA
+  2026.2.3, against which the plugin is built, `ReadAction.compute` is deprecated as well, with `readActionBlocking`
+  named in its place, and `runReadAction` names `ReadAction.nonBlocking` or `runReadActionBlocking`. Following the
+  record would trade one deprecated use for another. `runReadActionBlocking` of Kotlin and `ReadAction.computeBlocking`
+  are neither deprecated nor experimental there, and both keep the read action blocking, as `runReadAction` is. The
+  record goes back to the specifier and the human to name the replacement. The rest of the record fits the tree: the
+  forwarding methods in `ReadingToolWindowFactory` and the label of `ComponentPanelBuilder` in `ReadingPanel`, which
+  takes the font `JBFont.medium()` under the new UI and the grey `JBUI.CurrentTheme.ContextHelp.FOREGROUND`, neither of
+  them deprecated
 
 ## Amendments
