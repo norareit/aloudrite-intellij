@@ -83,5 +83,9 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   from `b0f7e11`. Returned no findings. Blocking findings: none. The findings are in
   `.reviews/0047-remove-the-deprecated-api-the-marketplace-reports/review-2026-12-08T135409Z-openai-gpt-6.2-sol.md`. Did
   not verify the appearance of the times in the sandbox IDE, as this run has no display.
+- 2026-12-08T14:15:32Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, looked at the line of the estimated
+  times in the sandbox IDE, started on the developer's display with their leave, through a screenshot of the tool window
+  that the developer made while a Markdown file was read, as the IDE runs as a Wayland window that `xwd` cannot capture.
+  The times are in the smaller font and the grey of a comment, as before. The last task of the plan is ticked
 
 ## Amendments

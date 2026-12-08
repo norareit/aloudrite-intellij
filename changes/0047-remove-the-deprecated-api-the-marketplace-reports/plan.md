@@ -72,7 +72,7 @@ How the three are done:
   that in `record.md` and hand the run to the developer, and check instead with
   `javap -p -classpath build/classes/kotlin/main com.ritenoar.aloudrite.ReadingToolWindowFactory` that the class
   declares, beside private methods, only the constructor, `createToolWindowContent` and `init` (R1, R2, R3)
-- [ ] With the developer's leave, start the sandbox IDE with `./gradlew runIde`, read a Markdown file aloud, capture
+- [x] With the developer's leave, start the sandbox IDE with `./gradlew runIde`, read a Markdown file aloud, capture
   only the window of the IDE as `AGENTS.md` says, and compare the line of the estimated times under the bar with how
   it looked before: the same smaller font and the same grey. Where the developer declines, hand them the look to
   check, and record which happened (R3)
