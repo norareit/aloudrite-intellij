@@ -178,7 +178,7 @@ Upload at https://plugins.jetbrains.com/plugin/add with these values:
 | Website | https://ritenoar.com |
 | Tags | `Editor` |
 | Screenshots | the PNG files of `assets/marketplace/` |
-| Getting Started | the text of `assets/marketplace/getting-started.md` |
+| Getting Started | the HTML of `assets/marketplace/getting-started.html`, which the section takes, a short form of `GETTING-STARTED.md` |
 
 The form may ask for the privacy policy as well: it is
 https://github.com/norareit/aloudrite-intellij/blob/master/PRIVACY.md.

@@ -1,3 +1,5 @@
+# Getting started with AloudRite
+
 ## Before you start
 
 Speech works on Linux x64 and on macOS on Apple Silicon. On another platform the plugin loads and says that speech is

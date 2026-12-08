@@ -44,5 +44,11 @@ the section in the Marketplace, and the links under Contacts and Resources there
   `docs/publishing.md` names the file for the Getting Started section and the PNG files for the screenshots, and
   `npx agentrite wrap` rewrapped two older lines there. No code changed, so no suite was run. The human found the text
   good
+- 2026-12-08T00:32:48Z [Claude Code, anthropic/claude-opus-5-5] as the implementer, found that the Getting Started
+  section of the Marketplace takes HTML and asks for a few key steps. As the human decided, the Markdown text moved to
+  `GETTING-STARTED.md` in the root of the repository, with a title, for readers of the repository, and
+  `assets/marketplace/getting-started.html` holds a short form in HTML for the section: the platforms, the Markdown
+  plugin of the IDE that the button needs, the first press and its model download, pausing and stopping with the
+  shortcut, and the settings. Part 6 of `docs/publishing.md` names the HTML file
 
 ## Amendments
