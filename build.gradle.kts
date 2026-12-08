@@ -58,10 +58,6 @@ allprojects {
         extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
             compilerOptions {
                 jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25
-                // Without it the compiler writes into a class a method for each default method of an interface of the
-                // platform that it implements, and the Plugin Verifier counts each as a use of that method, deprecated
-                // or experimental
-                jvmDefault = org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY
             }
         }
         dependencies {
@@ -84,6 +80,15 @@ dependencies {
     }
     implementation(project(":core"))
     testImplementation(testFixtures(project(":core")))
+}
+
+kotlin {
+    compilerOptions {
+        // Without it the compiler writes into a class a method for each default method of an interface of the platform
+        // that it implements, and the Plugin Verifier counts each as a use of that method, deprecated or experimental.
+        // Not for core, whose users may call the DefaultImpls classes that the option removes
+        jvmDefault = org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY
+    }
 }
 
 intellijPlatform {

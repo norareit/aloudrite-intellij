@@ -16,11 +16,12 @@ The plan touches neither.
 
 How the three are done:
 
-* R1: the option goes into the `compilerOptions` block that `allprojects` already holds for the Kotlin plugin, beside
-  `jvmTarget`, as `jvmDefault = org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY`, with a comment that
-  says why: without it the compiler writes into a class a method for each default method of an interface of the
-  platform it implements, and the Plugin Verifier counts each as a use of that method, deprecated or experimental.
-  `core` gets the option too, which changes nothing for it, as nothing outside the build calls its interfaces
+* R1: the option goes into a `kotlin` block of the root project, the plugin, as
+  `jvmDefault = org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY`, with a comment that says why: without
+  it the compiler writes into a class a method for each default method of an interface of the platform it implements,
+  and the Plugin Verifier counts each as a use of that method, deprecated or experimental. `core` keeps the default of
+  the compiler: the option would remove the `DefaultImpls` classes of its interfaces, which an application compiled
+  against it may call
 * R2: only the call and its import in `ReadAloudAction` change, both in `com.intellij.openapi.application`. The tests
   keep `runReadAction`: the verifier checks the plugin, not its tests, and the record names only `ReadAloudAction`
 * R3: `ComponentPanelBuilder.createNonWrappingCommentComponent("")` makes a `ComponentPanelBuilder.CommentLabel`. In
@@ -35,7 +36,7 @@ How the three are done:
 
 ## Files
 
-- `build.gradle.kts`: the option `jvmDefault`, with its comment
+- `build.gradle.kts`: the option `jvmDefault` of the plugin project, with its comment
 - `src/main/kotlin/com/ritenoar/aloudrite/ReadAloudAction.kt`: `runReadActionBlocking` in place of `runReadAction`
 - `src/main/kotlin/com/ritenoar/aloudrite/ReadingPanel.kt`: the class `CommentLabel` and `commentLabel()` made with
   it, and the import of `ComponentPanelBuilder` removed
@@ -59,6 +60,8 @@ How the three are done:
 - [x] Replace `runReadAction` with `runReadActionBlocking` in `ReadAloudAction`, call and import (R2)
 - [x] Add `CommentLabel` to `ReadingPanel` and make `commentLabel()` with it as the approach says, removing the
   import of `ComponentPanelBuilder` (R3)
+- [x] Move `jvmDefault` from the block of `allprojects` to the plugin project, after the finding `S1` of the review
+  (R1)
 
 ## Verification
 
