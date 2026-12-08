@@ -58,5 +58,15 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   corrected test, run on `7f9384e` with its file as committed with this entry, failed on `getAnchor`, `getIcon`,
   `isApplicable`, `isApplicableAsync`, `isDoNotActivateOnStart`, `manage` and `shouldBeAvailable`. On `7f9384e`,
   `./gradlew test` reported 539 tests with 1 failed, the test of the factory, and 1 skipped
+- 2026-12-08T13:42:40Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, built the three changes in
+  `0531af7`. On that tree `./gradlew buildPlugin` and `./gradlew test`, with both test tasks rerun, passed: 539 tests of
+  the plugin with 1 skipped, `RealModelDownloadTest`, and 609 of `core` with 7 skipped, among them measurements that run
+  only when asked for. `grep` for `ComponentPanelBuilder` and `runReadAction` in `src/main` found nothing.
+  `./gradlew verifyPlugin` reported the plugin compatible with IU-262.13037.15 and IU-263.8311.190, with no use of
+  deprecated API and 2 of experimental API, `MarkdownHtmlPanel.getVirtualFile` and `getBrowserPipe`. The test of the
+  label of the times checks the font of only the UI that the test environment reports, new or classic
+- 2026-12-08T13:42:40Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, did not look at the line of the
+  estimated times in the sandbox IDE, as the sandbox of the run has no display. The look is handed to the developer, who
+  has neither given nor declined leave for it, and its box in the plan stays open until it is made
 
 ## Amendments

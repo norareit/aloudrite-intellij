@@ -64,7 +64,7 @@ How the three are done:
 
 - [x] `./gradlew buildPlugin` and `./gradlew test` pass, the test of the factory included (R1, R2, R3)
 - [x] `grep -rn "ComponentPanelBuilder\|runReadAction\b" src/main` finds nothing (R2, R3)
-- [ ] `./gradlew verifyPlugin` reports no use of deprecated API, and as experimental API only what comes of the uses
+- [x] `./gradlew verifyPlugin` reports no use of deprecated API, and as experimental API only what comes of the uses
   of `MarkdownHtmlPanel` that stay. Where the sandbox cannot reach `plugins.jetbrains.com` or hold the IDEs, record
   that in `record.md` and hand the run to the developer, and check instead with
   `javap -p -classpath build/classes/kotlin/main com.ritenoar.aloudrite.ReadingToolWindowFactory` that the class
