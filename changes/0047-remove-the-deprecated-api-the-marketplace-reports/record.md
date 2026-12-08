@@ -50,5 +50,7 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   unit's branch, with tests that pin the forwarding methods away from `ReadingToolWindowFactory` and the grey and font
   of the label of the times, a label of the platform that tells the new and classic UI apart by `NewUI.isEnabled()`, as
   `ExperimentalUI` is internal, and a run of `./gradlew verifyPlugin` and a look in the sandbox IDE as the checks
+- 2026-12-08T12:25:06Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
+  `in-progress`
 
 ## Amendments
