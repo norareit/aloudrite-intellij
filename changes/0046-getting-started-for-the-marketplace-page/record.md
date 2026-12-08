@@ -1,0 +1,36 @@
+---
+kind: task
+status: draft
+timestamp: 2026-12-08T00:22:26Z
+---
+
+# 0046 Getting Started for the Marketplace page
+
+The plugin's page on the JetBrains Marketplace has a Getting Started section, apart from the description that
+`plugin.xml` carries, and the Marketplace team suggested filling it in after the first upload. The page is edited by
+hand in the Marketplace, so the text is kept in the repository as a Markdown file, from which the human copies it into
+that section.
+
+The task adds `assets/marketplace/getting-started.md`, beside the screenshots of the listing. It holds short usage
+instructions for someone who has just installed the plugin, in this order: the platforms speech works on; the first
+press of "Read Aloud", which asks to download a speech model, with the choice between int8 and fp32 and their sizes, the
+aligner model that comes with it, and that these downloads are the only network requests; reading the whole file, from
+the caret or the selection; pausing, resuming and stopping, with the "Stop Reading" button; the highlight of the
+sentence and the word in the editor and the preview; the tool window "AloudRite"; the settings under Settings › Tools ›
+AloudRite for the speed, the model and the voice; and the shortcuts for Linux and macOS. Each statement agrees with the
+plugin as it is at this commit, as `plugin.xml` and `README.md` describe it, and it repeats the facts of the description
+of `plugin.xml` rather than adding new ones where they cover the same thing. It uses only Markdown that the Getting
+Started section can show: headings, paragraphs, lists, a table and inline code, with no images and no HTML.
+
+Part 6 of `docs/publishing.md` gains a row for the Getting Started section that names the file, so that a later upload
+finds it.
+
+The task changes neither the plugin, `plugin.xml` nor the archive, so no new version is built or uploaded. Filling in
+the section in the Marketplace, and the links under Contacts and Resources there, are done by the human from the files.
+
+## Log
+
+- 2026-12-08T00:22:26Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, wrote the record of the task. The
+  status is `draft`
+
+## Amendments
