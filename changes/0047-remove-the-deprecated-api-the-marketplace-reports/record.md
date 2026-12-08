@@ -79,5 +79,9 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   with 1 skipped and 609 of `core` with 7 skipped, `./gradlew verifyPlugin --rerun` reported IU-262.13037.15 and
   IU-263.8311.190 compatible, with no deprecated API and the 2 experimental uses of `MarkdownHtmlPanel`, and `javap`
   showed no forwarding method in `ReadingToolWindowFactory`. The look in the sandbox IDE is still open
+- 2026-12-08T13:54:29Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, reviewed the unit at `b9a0262` as a delta review
+  from `b0f7e11`. Returned no findings. Blocking findings: none. The findings are in
+  `.reviews/0047-remove-the-deprecated-api-the-marketplace-reports/review-2026-12-08T135409Z-openai-gpt-6.2-sol.md`. Did
+  not verify the appearance of the times in the sandbox IDE, as this run has no display.
 
 ## Amendments
