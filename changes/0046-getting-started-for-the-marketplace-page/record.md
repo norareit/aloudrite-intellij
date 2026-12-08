@@ -1,6 +1,6 @@
 ---
 kind: task
-status: in-progress
+status: implemented
 timestamp: 2026-12-08T00:22:26Z
 ---
 
@@ -52,5 +52,7 @@ the section in the Marketplace, and the links under Contacts and Resources there
   shortcut, and the settings. Part 6 of `docs/publishing.md` names the HTML file
 - 2026-12-08T00:33:32Z [human] checked the Getting Started text on the Marketplace page and in the repository, and
   decided that the task needs no review
+- 2026-12-08T00:33:56Z [human] set the unit to `implemented` without a review, by hand, as `npx agentrite complete`
+  refuses a unit without one. The status is `implemented`
 
 ## Amendments
