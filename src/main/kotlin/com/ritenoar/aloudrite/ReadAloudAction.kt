@@ -8,7 +8,7 @@ import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.CommonDataKeys
 import com.intellij.openapi.actionSystem.PlatformCoreDataKeys
 import com.intellij.openapi.actionSystem.impl.ActionButton
-import com.intellij.openapi.application.runReadAction
+import com.intellij.openapi.application.runReadActionBlocking
 import com.intellij.openapi.components.service
 import com.intellij.openapi.fileEditor.FileDocumentManager
 import com.intellij.openapi.fileEditor.FileEditor
@@ -135,7 +135,7 @@ class ReadAloudAction(
         whatToReadFromTheDocument(file, fileEditor) ?: whatToRead(VfsUtilCore.loadText(file), PlaceInTheText.NoText)
 
     // Null where the file has no document
-    private fun whatToReadFromTheDocument(file: VirtualFile, fileEditor: FileEditor?): WhatToRead? = runReadAction {
+    private fun whatToReadFromTheDocument(file: VirtualFile, fileEditor: FileEditor?): WhatToRead? = runReadActionBlocking {
         FileDocumentManager.getInstance().getDocument(file)?.let { document ->
             whatToRead(document.text, placeShownBy(fileEditor), document.modificationStamp)
         }

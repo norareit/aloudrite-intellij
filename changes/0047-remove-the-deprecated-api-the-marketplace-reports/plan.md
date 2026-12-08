@@ -55,15 +55,15 @@ How the three are done:
   `updateUI()` is called on each, as a change of the theme does. It pins what `ComponentPanelBuilder` gives today and
   passes before the change (R3)
 - [x] Commit both tests, and run `./gradlew test`: only the test of the factory fails
-- [ ] Set `jvmDefault` to `NO_COMPATIBILITY` in `build.gradle.kts` as the approach says (R1)
-- [ ] Replace `runReadAction` with `runReadActionBlocking` in `ReadAloudAction`, call and import (R2)
-- [ ] Add `CommentLabel` to `ReadingPanel` and make `commentLabel()` with it as the approach says, removing the
+- [x] Set `jvmDefault` to `NO_COMPATIBILITY` in `build.gradle.kts` as the approach says (R1)
+- [x] Replace `runReadAction` with `runReadActionBlocking` in `ReadAloudAction`, call and import (R2)
+- [x] Add `CommentLabel` to `ReadingPanel` and make `commentLabel()` with it as the approach says, removing the
   import of `ComponentPanelBuilder` (R3)
 
 ## Verification
 
-- [ ] `./gradlew buildPlugin` and `./gradlew test` pass, the test of the factory included (R1, R2, R3)
-- [ ] `grep -rn "ComponentPanelBuilder\|runReadAction\b" src/main` finds nothing (R2, R3)
+- [x] `./gradlew buildPlugin` and `./gradlew test` pass, the test of the factory included (R1, R2, R3)
+- [x] `grep -rn "ComponentPanelBuilder\|runReadAction\b" src/main` finds nothing (R2, R3)
 - [ ] `./gradlew verifyPlugin` reports no use of deprecated API, and as experimental API only what comes of the uses
   of `MarkdownHtmlPanel` that stay. Where the sandbox cannot reach `plugins.jetbrains.com` or hold the IDEs, record
   that in `record.md` and hand the run to the developer, and check instead with
@@ -77,5 +77,5 @@ How the three are done:
 ## Commit Points
 
 - [x] `task-0047` The tests of the methods of the factory and of the label of the times, after the first two tasks
-- [ ] `task-0047` The option `jvmDefault`, `runReadActionBlocking` and the label of the platform, after the last
+- [x] `task-0047` The option `jvmDefault`, `runReadActionBlocking` and the label of the platform, after the last
   three tasks, with every test passing

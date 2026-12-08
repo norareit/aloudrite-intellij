@@ -12,13 +12,14 @@ import com.intellij.openapi.project.DumbAwareAction
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.ComponentValidator
 import com.intellij.openapi.ui.ValidationInfo
-import com.intellij.openapi.ui.panel.ComponentPanelBuilder
 import com.intellij.openapi.ui.popup.IconButton
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.util.IconLoader
 import com.intellij.openapi.util.text.StringUtil
 import com.intellij.ui.DocumentAdapter
 import com.intellij.ui.InplaceButton
+import com.intellij.ui.NewUI
+import com.intellij.ui.RelativeFont
 import com.intellij.ui.TitledSeparator
 import com.intellij.ui.components.ActionLink
 import com.intellij.ui.components.JBLabel
@@ -26,6 +27,7 @@ import com.intellij.ui.components.fields.ExtendableTextComponent
 import com.intellij.ui.components.fields.ExtendableTextField
 import com.intellij.ui.components.panels.HorizontalLayout
 import com.intellij.ui.components.panels.VerticalLayout
+import com.intellij.util.ui.JBFont
 import com.intellij.util.ui.JBUI
 import com.intellij.util.ui.NamedColorUtil
 import com.intellij.util.ui.UIUtil
@@ -50,6 +52,7 @@ import javax.swing.JPanel
 import javax.swing.JProgressBar
 import javax.swing.Timer
 import javax.swing.event.DocumentEvent
+import javax.swing.plaf.LabelUI
 import javax.swing.plaf.basic.BasicHTML
 import javax.swing.text.View
 
@@ -346,13 +349,28 @@ class ReadingPanel(
 
     // The IDE's comment under a control: its smaller font and its grey, which follow the theme. Not the wrapping one,
     // which is laid out with no text while nothing is read and keeps that height of 0 once the times are set
-    private fun commentLabel(): JLabel =
-        ComponentPanelBuilder.createNonWrappingCommentComponent("").apply { toolTipText = ESTIMATE_TOOLTIP_TEXT }
+    private fun commentLabel(): JLabel = CommentLabel().apply { toolTipText = ESTIMATE_TOOLTIP_TEXT }
 
     // The label of the separator keeps no inset on its left, so that the title starts at the edge of the pane
     private fun titledSeparator(title: String): TitledSeparator = TitledSeparator(title).apply {
         val insets = label.border?.getBorderInsets(label) ?: Insets(0, 0, 0, 0)
         label.border = JBUI.Borders.empty(insets.top, 0, insets.bottom, insets.right)
+    }
+
+    private class CommentLabel : JBLabel() {
+        init {
+            foreground = JBUI.CurrentTheme.ContextHelp.FOREGROUND
+        }
+
+        // A change of the look and feel sets the font of the label anew, so the smaller one is set after each
+        override fun setUI(ui: LabelUI) {
+            super.setUI(ui)
+            font = if (NewUI.isEnabled()) {
+                JBFont.medium()
+            } else {
+                RelativeFont.NORMAL.fromResource("ContextHelp.fontSizeOffset", -2).derive(font)
+            }
+        }
     }
 
     // The "×" after the number, painted in the grey of a hint with the font of the field
