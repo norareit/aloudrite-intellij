@@ -68,5 +68,9 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
 - 2026-12-08T13:42:40Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, did not look at the line of the
   estimated times in the sandbox IDE, as the sandbox of the run has no display. The look is handed to the developer, who
   has neither given nor declined leave for it, and its box in the plan stays open until it is made
+- 2026-12-08T13:48:00Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, reviewed the unit at `b0f7e11` as a full review.
+  Returned `S1`. Blocking findings: `S1`. The findings are in
+  `.reviews/0047-remove-the-deprecated-api-the-marketplace-reports/review-2026-12-08T134733Z-openai-gpt-6.2-sol.md`. Did
+  not verify the appearance of the times in the sandbox IDE, as this run has no display.
 
 ## Amendments
