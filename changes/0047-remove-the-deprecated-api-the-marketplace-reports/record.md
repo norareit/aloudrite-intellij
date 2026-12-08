@@ -16,7 +16,8 @@ the plugin.
   `ReadingToolWindowFactory` a method that forwards to each default method of the interface, and the verifier counts
   those. The Kotlin compiler option `jvmDefault` is set to `NO_COMPATIBILITY` in `build.gradle.kts`, so that no such
   method is written. A trial build confirmed that the class then holds only the methods the plugin defines
-* The deprecated `runReadAction` of Kotlin in `ReadAloudAction` gives way to `ReadAction.compute`, with the same
+* The deprecated `runReadAction` of Kotlin in `ReadAloudAction` gives way to `runReadActionBlocking` of Kotlin, which is
+  neither deprecated nor experimental in IntelliJ IDEA 2026.2.3 and keeps the read action blocking, with the same
   behavior
 * The deprecated `ComponentPanelBuilder`, which makes the grey label of the estimated times in the tool window, gives
   way to a label of the platform with the same smaller font and the grey of a comment, both following the theme. The
@@ -41,5 +42,9 @@ stay: the Markdown plugin offers no stable API in their place. No new version is
   forwarding methods in `ReadingToolWindowFactory` and the label of `ComponentPanelBuilder` in `ReadingPanel`, which
   takes the font `JBFont.medium()` under the new UI and the grey `JBUI.CurrentTheme.ContextHelp.FOREGROUND`, neither of
   them deprecated
+- 2026-12-08T12:21:39Z [human] decided that `runReadAction` gives way to `runReadActionBlocking` of Kotlin, as the
+  planner found `ReadAction.compute`, which the record named, deprecated too
+- 2026-12-08T12:21:39Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, corrected the record to name
+  `runReadActionBlocking` in place of `ReadAction.compute`, as the human decided
 
 ## Amendments
