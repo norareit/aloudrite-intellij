@@ -1,6 +1,6 @@
 ---
 kind: task
-status: draft
+status: approved
 timestamp: 2026-12-11T10:53:47Z
 ---
 
@@ -33,5 +33,6 @@ The task changes no code, so no suite is run.
 
 - 2026-12-11T10:53:57Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, wrote the record of the task. The
   status is `draft`
+- 2026-12-11T10:59:16Z [human] approved the record. The status is `approved`
 
 ## Amendments
