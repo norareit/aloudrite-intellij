@@ -58,6 +58,9 @@ code follows, and how its tests are run. Everything that holds for every project
   whole screen, which holds the developer's other windows. The tests run without the look and feel of the IDE, so a
   passing test says nothing about how a control looks, and what the developer would otherwise find first is what
   the capture shows
+* `xwininfo` and `xwd` see only X11 windows, so that capture works only where the IDE runs as one. In a Wayland
+  session, which `XDG_SESSION_TYPE` tells, the IDE is a native Wayland window that neither finds: ask the developer,
+  once they have said the IDE may come to the front, for a screenshot of only the part that changed, and look at that
 * Ask the developer before starting the sandbox IDE on their display, raising a window, sending it keys or capturing
   it, as they may be using that screen. `xwd` of a window that another covers captures the one on top, so a capture is
   made only after the developer has said that the window may come to the front. Where they decline, hand them the look

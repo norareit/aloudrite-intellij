@@ -1,6 +1,6 @@
 ---
 kind: task
-status: approved
+status: in-progress
 timestamp: 2026-12-11T10:53:47Z
 ---
 
@@ -37,5 +37,11 @@ The task changes no code, so no suite is run.
 - 2026-12-11T11:00:12Z [Claude Code, anthropic/claude-opus-5-5] as the planner, found that the task needs no plan: its
   work is one correction of the paragraph of `AGENTS.md` on the look in the sandbox IDE, which the record states in
   full, and the record fits the tree, where the paragraph stands as it describes
+- 2026-12-11T11:00:33Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
+  `in-progress`
+- 2026-12-11T11:00:33Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, added to `AGENTS.md` a bullet
+  after the one on the look in the sandbox IDE: the capture with `xwininfo` and `xwd` works only where the IDE is an X11
+  window, and in a Wayland session, told by `XDG_SESSION_TYPE`, the agent asks the developer for a screenshot of the
+  changed part once they have said the IDE may come to the front. The task changes no code, so no suite was run
 
 ## Amendments
