@@ -34,5 +34,8 @@ The task changes no code, so no suite is run.
 - 2026-12-11T10:53:57Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, wrote the record of the task. The
   status is `draft`
 - 2026-12-11T10:59:16Z [human] approved the record. The status is `approved`
+- 2026-12-11T11:00:12Z [Claude Code, anthropic/claude-opus-5-5] as the planner, found that the task needs no plan: its
+  work is one correction of the paragraph of `AGENTS.md` on the look in the sandbox IDE, which the record states in
+  full, and the record fits the tree, where the paragraph stands as it describes
 
 ## Amendments
