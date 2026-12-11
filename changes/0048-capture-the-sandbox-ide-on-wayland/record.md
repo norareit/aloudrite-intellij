@@ -1,6 +1,6 @@
 ---
 kind: task
-status: in-progress
+status: implemented
 timestamp: 2026-12-11T10:53:47Z
 ---
 
@@ -47,5 +47,6 @@ The task changes no code, so no suite is run.
   Returned no findings. Blocking findings: none. The findings are in
   `.reviews/0048-capture-the-sandbox-ide-on-wayland/review-2026-12-11T110124Z-openai-gpt-6.2-sol.md`. Did not repeat the
   live Wayland check in the sandbox without a display
+- 2026-12-11T11:45:56Z [human] set the unit to implemented, on the review at `06a8a75`. The status is `implemented`
 
 ## Amendments
