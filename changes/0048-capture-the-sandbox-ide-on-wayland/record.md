@@ -43,5 +43,9 @@ The task changes no code, so no suite is run.
   after the one on the look in the sandbox IDE: the capture with `xwininfo` and `xwd` works only where the IDE is an X11
   window, and in a Wayland session, told by `XDG_SESSION_TYPE`, the agent asks the developer for a screenshot of the
   changed part once they have said the IDE may come to the front. The task changes no code, so no suite was run
+- 2026-12-11T11:01:38Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, reviewed the unit at `06a8a75` as a full review.
+  Returned no findings. Blocking findings: none. The findings are in
+  `.reviews/0048-capture-the-sandbox-ide-on-wayland/review-2026-12-11T110124Z-openai-gpt-6.2-sol.md`. Did not repeat the
+  live Wayland check in the sandbox without a display
 
 ## Amendments
