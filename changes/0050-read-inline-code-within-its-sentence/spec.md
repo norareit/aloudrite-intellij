@@ -1,0 +1,88 @@
+# Read inline code within its sentence
+
+## Context
+
+Since unit 0010, inline code is read with a quarter of a second of silence before and after it. Each silence cuts the
+words in two, so a sentence with inline code reaches the speech engine as several calls: "Run", the code, and the rest
+of the sentence. The engine voices each call as a whole utterance, with its own start and its own falling end, so the
+listener hears several short sentences and not one with a pause in it. A short word left at the end of a call is
+voiced as one that ends an utterance, as the article "a" in "Each unit has a" before inline code, and a full stop
+directly after inline code is a call of its own.
+
+The developer found this awkward while listening to a spec, which holds much inline code. They first asked for inline
+code of one word to be read differently from other inline code, with a short pause before and after it, as a reader
+would make for a word in quotes. Before anything was decided, they listened to samples made with the real engine,
+described under "Decisions", and preferred the sentence read in one call with quotation marks around the code, for
+code of one word and for code with spaces alike.
+
+This unit is built after unit 0049, which makes the punctuation inside inline code end no sentence and no clause. With
+the code read within its sentence, that punctuation would otherwise cut the sentence in more places than it does now.
+
+## Requirements
+
+1. No silence is added before or after inline code, and inline code is read in the same call of the engine as the
+   words before and after it, which the usual cuts into pieces still apply to: at the end of a sentence, at a long
+   enough clause and at the limit of the engine.
+2. The engine is given the characters of inline code as they are, between a left double quotation mark, U+201C, and a
+   right double quotation mark, U+201D, which the plugin adds. Neither mark is added to the file or to the preview.
+3. A full stop, comma or other punctuation directly after inline code is in the same piece as the code, and is not a
+   call of the engine of its own.
+4. The highlights are as before: the strong highlight on inline code covers the characters of the code without its
+   backticks, and the light highlight covers the whole sentence that holds the code, in the editor and in the preview.
+   The quotation marks the plugin adds are no word of their own, are never highlighted and count for nothing in the
+   estimate of which word is heard.
+5. Inline code of white space only reads nothing, and the plugin adds no quotation marks for it.
+6. `README.md` says that inline code is read within its sentence, between quotation marks that the plugin adds, and no
+   longer that a quarter of a second of silence comes before and after it. In `docs/reading-markdown.md`, the section on
+   inline code and the table of the pauses say the same, and the section on inline code records what the developer
+   heard in the samples of this unit and why the silence of unit 0010 was dropped.
+
+## Decisions
+
+- The usage this unit supports is a listener reading a Markdown file aloud in the IDE, with inline code as the Markdown
+  parser finds it, between one or more backticks, in English with the voices the plugin offers.
+- The way inline code is read was chosen by ear. On 2026-12-15 the agent rendered, with the fp32 model, the default
+  voice
+  and the speed of 1.0×, the same sentences in several ways, and the developer listened to them. Five sentences held
+  code of one word, such as `npm`, `parseConfig`, `--dry-run` and `record.md`, and five others code with spaces, such
+  as `npm ci`, `git commit -m` and `max_threads = 6`. The ways and what the developer heard:
+    - As now, with the silences: awkward, worst in a sentence with several code spans, where the "a" before each
+      sounded wrong. Rejected
+    - The sentence in one call, the code as plain text: much smoother, and the "a" sounded right
+    - The sentence in one call, the code between straight quotes: hard to tell from plain text, and a little more
+      natural
+    - The sentence in one call, the code between curly quotes: sounded the same as with straight quotes, and the
+      developer found these two the best. Chosen
+    - The sentence in one call, with 80 or 160 milliseconds of silence cut into the audio at the edges of the code that
+      the aligner found: wrong wherever the code holds a dot, and worse at 160. Rejected. The aligner also does not
+      know words such as `record.md`, which put the cuts in the wrong place, it is a download of its own, and it would
+      have to align each piece before it plays
+- The quotation marks add no pause: each quoted sentence lasted within 2 milliseconds of the plain one. They change the
+  melody only slightly, which is the more natural sound the developer heard.
+- Curly quotes are chosen over straight ones, which sounded the same. A straight double quote closes a sentence in the
+  cut of the plugin, and a straight quote often stands in code itself, as in `"x"`. Curly quotes have neither role.
+- The rule is the same for all inline code. The developer first asked for code of one word to be read differently, and
+  the samples of code with spaces showed that it sounds better read within its sentence as well. A rule on the length
+  or the characters of the code would add a case that the samples gave no reason for.
+- The symbols of code are still read as the engine reads them, and not named, as unit 0010 decided.
+- Code that holds a curly quote itself is handed to the engine as it is, inside the marks the plugin adds.
+
+## Non-goals
+
+- A code block is still read as "code example", followed by one second of silence.
+- The silences of unit 0010 between two blocks, in place of a horizontal rule and between two items of a list stay as
+  they are.
+- Abbreviations such as "e.g." that end a sentence where none ends, which the developer left out of unit 0049, are not
+  covered here either.
+- How the engine pronounces code, such as file names and symbols, is not changed.
+
+## Beyond the request
+
+1. Inline code longer than a set number of characters keeps the silences before and after it, as a block of real code
+   might need. It costs a length to choose, which nobody has listened for, and a second way of reading inline code to
+   test and document. Without it, a long code span runs on within its sentence, which the listener hears and which is
+   cheap to add later if it bothers them.
+2. Add the sentences of the samples of this unit to `samples/markdown-features.md`, in its section on inline code, so
+   that a later change to how inline code is read can be checked by ear against the same sentences. It costs a few
+   lines of the sample file and a longer listening check. Without it, the check uses the inline code the file already
+   holds.
