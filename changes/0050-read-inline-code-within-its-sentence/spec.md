@@ -20,9 +20,9 @@ the code read within its sentence, that punctuation would otherwise cut the sent
 
 ## Requirements
 
-1. No silence is added before or after inline code, and inline code is read in the same call of the engine as the
-   words before and after it, which the usual cuts into pieces still apply to: at the end of a sentence, at a long
-   enough clause and at the limit of the engine.
+1. No silence is added before or after inline code, and inline code is read in the same call of the engine as the words
+   before and after it, which the usual cuts into pieces still apply to: at the end of a sentence, at a long enough
+   clause and at the limit of the engine.
 2. The engine is given the characters of inline code as they are, between a left double quotation mark, U+201C, and a
    right double quotation mark, U+201D, which the plugin adds. Neither mark is added to the file or to the preview.
 3. A full stop, comma or other punctuation directly after inline code is in the same piece as the code, and is not a
@@ -32,13 +32,14 @@ the code read within its sentence, that punctuation would otherwise cut the sent
    The quotation marks the plugin adds are no word of their own, are never highlighted and count for nothing in the
    estimate of which word is heard.
 5. Inline code of white space only reads nothing, and the plugin adds no quotation marks for it.
-6. `README.md` says that inline code is read within its sentence, between quotation marks that the plugin adds, and no
-   longer that a quarter of a second of silence comes before and after it. In `docs/reading-markdown.md`, the section on
-   inline code and the table of the pauses say the same, and the section on inline code records what the developer
-   heard in the samples of this unit and why the silence of unit 0010 was dropped.
-7. `samples/markdown-features.md` holds the ten sentences of the samples of this unit, so that a later change to how
-   inline code is read can be checked by ear against them: those with code of one word in its section "Inline code",
-   and those with code with spaces in its section "Inline code that is code". The sentences with code of one word are:
+6. The README says that inline code is read within its sentence, between quotation marks that the plugin adds, and no
+   longer that a quarter of a second of silence comes before and after it. In the guide to how each kind of Markdown is
+   read, the section on inline code and the table of the pauses say the same, and the section on inline code records
+   what the developer heard in the samples of this unit and why the silence of unit 0010 was dropped.
+7. The sample file of every kind of Markdown, which the guide names for listening, holds the ten sentences of the
+   samples of this unit, so that a later change to how inline code is read can be checked by ear against them: those
+   with code of one word in its section "Inline code", and those with code with spaces in its section "Inline code that
+   is code". The sentences with code of one word are:
     - Run `npm` to install the kit, then open `README.md` in the editor.
     - The function `parseConfig` returns null when the file is missing.
     - Set `defaultBranch` in the configuration file and commit it.
@@ -62,24 +63,24 @@ the code read within its sentence, that punctuation would otherwise cut the sent
   voice and the speed of 1.0×, the same sentences in several ways, and the developer listened to them. Five sentences
   held code of one word, such as `npm`, `parseConfig`, `--dry-run` and `record.md`, and five others code with spaces,
   such as `npm ci`, `git commit -m` and `max_threads = 6`. The ways and what the developer heard:
-    - As now, with the silences: awkward, worst in a sentence with several code spans, where the "a" before each
-      sounded wrong. Rejected
+    - As now, with the silences: awkward, worst in a sentence with several code spans, where the "a" before each sounded
+      wrong. Rejected
     - The sentence in one call, the code as plain text: much smoother, and the "a" sounded right
     - The sentence in one call, the code between straight quotes: hard to tell from plain text, and a little more
       natural
     - The sentence in one call, the code between curly quotes: sounded the same as with straight quotes, and the
       developer found these two the best. Chosen
     - The sentence in one call, with 80 or 160 milliseconds of silence cut into the audio at the edges of the code that
-      the aligner found: wrong wherever the code holds a dot, and worse at 160. Rejected. The aligner also does not
-      know words such as `record.md`, which put the cuts in the wrong place, it is a download of its own, and it would
-      have to align each piece before it plays
+      the aligner found: wrong wherever the code holds a dot, and worse at 160. Rejected. The aligner also does not know
+      words such as `record.md`, which put the cuts in the wrong place, it is a download of its own, and it would have
+      to align each piece before it plays
 - The quotation marks add no pause: each quoted sentence lasted within 2 milliseconds of the plain one. They change the
   melody only slightly, which is the more natural sound the developer heard.
 - Curly quotes are chosen over straight ones, which sounded the same. A straight double quote closes a sentence in the
   cut of the plugin, and a straight quote often stands in code itself, as in `"x"`. Curly quotes have neither role.
 - The rule is the same for all inline code. The developer first asked for code of one word to be read differently, and
-  the samples of code with spaces showed that it sounds better read within its sentence as well. A rule on the length
-  or the characters of the code would add a case that the samples gave no reason for.
+  the samples of code with spaces showed that it sounds better read within its sentence as well. A rule on the length or
+  the characters of the code would add a case that the samples gave no reason for.
 - The symbols of code are still read as the engine reads them, and not named, as unit 0010 decided.
 - Code that holds a curly quote itself is handed to the engine as it is, inside the marks the plugin adds.
 

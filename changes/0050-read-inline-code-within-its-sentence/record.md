@@ -21,5 +21,8 @@ timestamp: 2026-12-15T12:12:15Z
 - 2026-12-15T12:48:54Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, moved BTR2 into the requirements as
   R7, with the ten sentences listed so that it can be checked, and left BTR1 as it was written. The spec grew from 1,248
   to 1,375 words. The status stays `draft`
+- 2026-12-15T12:55:52Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, removed the file paths from R6 and R7,
+  which name the README, the guide to how each kind of Markdown is read and its sample file instead, after the spec
+  review of unit 0049 found the same break of the rule in `process.md` there. The status stays `draft`
 
 ## Amendments
