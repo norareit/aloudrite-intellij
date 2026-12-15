@@ -24,5 +24,10 @@ timestamp: 2026-12-15T12:12:15Z
 - 2026-12-15T12:55:52Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, removed the file paths from R6 and R7,
   which name the README, the guide to how each kind of Markdown is read and its sample file instead, after the spec
   review of unit 0049 found the same break of the rule in `process.md` there. The status stays `draft`
+- 2026-12-15T13:03:48Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` in full
+  at `a1da9f9`. Findings F1, F2, F3, F4 and F5 are in
+  `.reviews/0050-read-inline-code-within-its-sentence/spec-review-2026-12-15T130321Z-openai-gpt-6.3-astra.md`. Checked
+  the cuts, word ranges and selections in core and rendered the ten sentences. Could not verify the original listening
+  session, its per-sentence timings or what the developer heard.
 
 ## Amendments
