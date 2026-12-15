@@ -20,5 +20,13 @@ timestamp: 2026-12-15T11:54:34Z
   at `9a88a8c`. Findings F1, F2, F3, F4, F5 and F6 are in
   `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence/spec-review-2026-12-15T124817Z-openai-gpt-6.3-astra.md`.
   Checked the cuts and caret starts in core. Could not check the highlights or button presses in a running IDE.
+- 2026-12-15T12:55:51Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, fixed the six findings of the spec
+  review, none of which needed a decision of the human. F1: the non-goal now says that a sentence end directly after
+  inline code is a piece of its own and a clause end stays with the words after it. F2: the decision on the limit of a
+  piece no longer rests on the crash seen with sherpa-onnx 1.13.8, and leaves whether the limit is still needed outside
+  the unit. F3: R4 asks a failure before the fix only of the cuts that are wrong today, and names them. F4: the root
+  cause says that inline code shares its part with the number of a list item that it starts. F5: the decision on code
+  blocks says that their sentence is the whole block. F6: R5 names the two descriptions without their paths. R2 now
+  names the limit of a piece, as the decision does. The spec grew from 1,080 to 1363 words. The status stays `draft`
 
 ## Amendments
