@@ -28,5 +28,9 @@ timestamp: 2026-12-15T11:54:34Z
   cause says that inline code shares its part with the number of a list item that it starts. F5: the decision on code
   blocks says that their sentence is the whole block. F6: R5 names the two descriptions without their paths. R2 now
   names the limit of a piece, as the decision does. The spec grew from 1,196 to 1,363 words. The status stays `draft`
+- 2026-12-15T12:57:01Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `7a8e970` as a delta from `9a88a8c`. Findings F7 and F8 are in
+  `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence/spec-review-2026-12-15T125644Z-openai-gpt-6.3-astra.md`.
+  Could not verify decisions made outside the record.
 
 ## Amendments
