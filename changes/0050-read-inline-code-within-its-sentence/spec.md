@@ -22,16 +22,17 @@ the code read within its sentence, that punctuation would otherwise cut the sent
 
 1. No silence is added before or after inline code, and inline code is read in the same call of the engine as the words
    before and after it, which the usual cuts into pieces still apply to: at the end of a sentence, at a long enough
-   clause and at the limit of the engine.
+   clause and at the limit of a piece.
 2. The engine is given the characters of inline code as they are, between a left double quotation mark, U+201C, and a
    right double quotation mark, U+201D, which the plugin adds. Neither mark is added to the file or to the preview.
 3. A full stop, comma or other punctuation directly after inline code is in the same piece as the code, and is not a
-   call of the engine of its own.
+   call of the engine of its own, except where the limit of a piece falls directly after the code.
 4. The highlights are as before: the strong highlight on inline code covers the characters of the code without its
    backticks, and the light highlight covers the whole sentence that holds the code, in the editor and in the preview.
    The quotation marks the plugin adds are no word of their own, are never highlighted and count for nothing in the
    estimate of which word is heard.
-5. Inline code of white space only reads nothing, and the plugin adds no quotation marks for it.
+5. Inline code of white space only is read as one space, without quotation marks, so that the words on either side of it
+   stay apart, as in "one` `two", which is read as "one two".
 6. The README says that inline code is read within its sentence, between quotation marks that the plugin adds, and no
    longer that a quarter of a second of silence comes before and after it. In the guide to how each kind of Markdown is
    read, the section on inline code and the table of the pauses say the same, and the section on inline code records
@@ -74,8 +75,10 @@ the code read within its sentence, that punctuation would otherwise cut the sent
       the aligner found: wrong wherever the code holds a dot, and worse at 160. Rejected. The aligner also does not know
       words such as `record.md`, which put the cuts in the wrong place, it is a download of its own, and it would have
       to align each piece before it plays
-- The quotation marks add no pause: each quoted sentence lasted within 2 milliseconds of the plain one. They change the
-  melody only slightly, which is the more natural sound the developer heard.
+- The quotation marks add no pause that the developer heard: the quoted sentences lasted about as long as the plain
+  ones, and they change the melody only slightly, which is the more natural sound the developer heard. Whether they add
+  a short pause within the sentence was not measured: the length of a whole sentence cannot show one, and the spec
+  review of this unit found repeated renders of one sentence to differ by about 43 milliseconds without quotes.
 - Curly quotes are chosen over straight ones, which sounded the same. A straight double quote closes a sentence in the
   cut of the plugin, and a straight quote often stands in code itself, as in `"x"`. Curly quotes have neither role.
 - The rule is the same for all inline code. The developer first asked for code of one word to be read differently, and
@@ -83,6 +86,13 @@ the code read within its sentence, that punctuation would otherwise cut the sent
   the characters of the code would add a case that the samples gave no reason for.
 - The symbols of code are still read as the engine reads them, and not named, as unit 0010 decided.
 - Code that holds a curly quote itself is handed to the engine as it is, inside the marks the plugin adds.
+- A selection that starts or ends inside inline code reads the part of the code it covers between the quotation marks,
+  as it would read the whole code. A selection that covers none of the code, as "based" in "Use `npm`-based tools.",
+  reads no quotation mark, since a selection reads what it covers and nothing else.
+- A limitation: where the code and the quotation marks fill a piece up to its limit, as code of about 394 characters
+  without white space followed by a full stop, the limit cuts the piece directly after the code, and the full stop is a
+  call of the engine of its own. Nobody writes inline code that long, and moving the cut earlier inside the code would
+  be a rule for a case nobody has.
 
 ## Non-goals
 

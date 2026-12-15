@@ -29,5 +29,15 @@ timestamp: 2026-12-15T12:12:15Z
   `.reviews/0050-read-inline-code-within-its-sentence/spec-review-2026-12-15T130321Z-openai-gpt-6.3-astra.md`. Checked
   the cuts, word ranges and selections in core and rendered the ten sentences. Could not verify the original listening
   session, its per-sentence timings or what the developer heard.
+- 2026-12-15T13:08:56Z [human] decided on the findings of the spec review: F1 is recorded as a limitation with R3
+  qualified, F2 is settled by quotation marks around the part of the code that a selection reads, F3 by reading inline
+  code of white space only as one space, and F4 and F5 are fixed as the specifier proposed
+- 2026-12-15T13:08:56Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, applied the decisions of the human on
+  F1 to F5. F1: R3 holds except where the limit of a piece falls directly after the code, and a decision records the
+  limitation. F2: a decision says that a selection that starts or ends inside inline code reads that part between the
+  quotation marks, and one that covers none of the code reads none. F3: R5 reads inline code of white space only as one
+  space, without quotation marks. F4: the decision on the pause says that the quotes added no pause the developer heard,
+  and that a short pause within the sentence was not measured. F5: R1 names the limit of a piece. The spec grew from
+  1,375 to 1,608 words. The status stays `draft`
 
 ## Amendments
