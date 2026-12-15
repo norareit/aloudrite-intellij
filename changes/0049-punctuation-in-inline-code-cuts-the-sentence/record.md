@@ -27,6 +27,6 @@ timestamp: 2026-12-15T11:54:34Z
   the unit. F3: R4 asks a failure before the fix only of the cuts that are wrong today, and names them. F4: the root
   cause says that inline code shares its part with the number of a list item that it starts. F5: the decision on code
   blocks says that their sentence is the whole block. F6: R5 names the two descriptions without their paths. R2 now
-  names the limit of a piece, as the decision does. The spec grew from 1,080 to 1363 words. The status stays `draft`
+  names the limit of a piece, as the decision does. The spec grew from 1,196 to 1,363 words. The status stays `draft`
 
 ## Amendments
