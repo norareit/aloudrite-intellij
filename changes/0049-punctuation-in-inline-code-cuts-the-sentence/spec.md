@@ -83,8 +83,8 @@ around the code stay as they are.
 - The cut at the limit of a piece, 400 bytes of UTF-8, stays, also inside code, so a long code span is still cut where
   the limit falls. The cut then falls at white space within the code where there is any, as it does now. Whether the
   limit is still needed is not the subject of this unit: it was set when one call of more than about 1,500 characters
-  ended the IDE's process with sherpa-onnx 1.13.8, and the spec review of this unit found a call of 1,801 characters to
-  work with sherpa-onnx 2.0.2.
+  ended the process that ran it, in a trial of unit 0006 under Gradle with sherpa-onnx 1.13.8, which in the IDE would
+  have ended the IDE, and the spec review of this unit found a call of 1,801 characters to work with sherpa-onnx 2.0.2.
 - Code that holds its own sentence end at its very end, as "run `make test.` Then", ends no sentence there after the
   fix. The writer put the full stop in the code, and treating it as prose would bring back the cut this unit removes.
   Such a sentence then runs on to the next sentence end outside the code.

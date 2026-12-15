@@ -32,5 +32,11 @@ timestamp: 2026-12-15T11:54:34Z
   `7a8e970` as a delta from `9a88a8c`. Findings F7 and F8 are in
   `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence/spec-review-2026-12-15T125644Z-openai-gpt-6.3-astra.md`.
   Could not verify decisions made outside the record.
+- 2026-12-15T12:59:56Z [human] decided that the findings F1 to F7 of the spec reviews are fixed as the specifier
+  proposed: F1 to F6 as they were applied in `6e98743`, and F7 as proposed
+- 2026-12-15T12:59:56Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, fixed F7: the decision on the limit of
+  a piece says that the crash of unit 0006 ended the process of a trial under Gradle, and would have ended the IDE, not
+  that it ended the IDE. Settled F8 by the decision of the human above: the earlier entry that none of F1 to F6 needed a
+  decision of the human was wrong, since the human decides each finding of a spec review. The status stays `draft`
 
 ## Amendments
