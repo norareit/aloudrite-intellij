@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: draft
+status: approved
 timestamp: 2026-12-15T11:54:34Z
 ---
 
@@ -38,5 +38,6 @@ timestamp: 2026-12-15T11:54:34Z
   a piece says that the crash of unit 0006 ended the process of a trial under Gradle, and would have ended the IDE, not
   that it ended the IDE. Settled F8 by the decision of the human above: the earlier entry that none of F1 to F6 needed a
   decision of the human was wrong, since the human decides each finding of a spec review. The status stays `draft`
+- 2026-12-15T13:00:07Z [human] approved the spec. The status is `approved`
 
 ## Amendments
