@@ -16,5 +16,10 @@ timestamp: 2026-12-15T12:12:15Z
   unit a feature, numbered 0050 after 0049, to be built after it. Rendered the listening samples the spec describes with
   the real engine, in test classes removed afterwards, and wrote the decisions from what the developer heard. The status
   is `draft`
+- 2026-12-15T12:48:54Z [human] took BTR2, the sentences of the samples added to `samples/markdown-features.md`, and left
+  BTR1, the silences kept for long inline code, out
+- 2026-12-15T12:48:54Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, moved BTR2 into the requirements as
+  R7, with the ten sentences listed so that it can be checked, and left BTR1 as it was written. The spec grew from 1,248
+  to 1,375 words. The status stays `draft`
 
 ## Amendments

@@ -36,16 +36,32 @@ the code read within its sentence, that punctuation would otherwise cut the sent
    longer that a quarter of a second of silence comes before and after it. In `docs/reading-markdown.md`, the section on
    inline code and the table of the pauses say the same, and the section on inline code records what the developer
    heard in the samples of this unit and why the silence of unit 0010 was dropped.
+7. `samples/markdown-features.md` holds the ten sentences of the samples of this unit, so that a later change to how
+   inline code is read can be checked by ear against them: those with code of one word in its section "Inline code",
+   and those with code with spaces in its section "Inline code that is code". The sentences with code of one word are:
+    - Run `npm` to install the kit, then open `README.md` in the editor.
+    - The function `parseConfig` returns null when the file is missing.
+    - Set `defaultBranch` in the configuration file and commit it.
+    - Pass `--dry-run` to see what would change.
+    - Each unit has a `record.md`, and a feature also has a `spec.md` and a `plan.md`.
+
+   The sentences with code with spaces are:
+    - Run `npm ci` before you build the plugin.
+    - Commit with `git commit -m` and a short message.
+    - The check is `npm run check-changes`, which runs the script of the kit.
+    - Call `readFile(path, encoding)` to get the text of the file.
+    - Set `max_threads = 6` in the file and start it again.
+
+   (was BTR2)
 
 ## Decisions
 
 - The usage this unit supports is a listener reading a Markdown file aloud in the IDE, with inline code as the Markdown
   parser finds it, between one or more backticks, in English with the voices the plugin offers.
 - The way inline code is read was chosen by ear. On 2026-12-15 the agent rendered, with the fp32 model, the default
-  voice
-  and the speed of 1.0×, the same sentences in several ways, and the developer listened to them. Five sentences held
-  code of one word, such as `npm`, `parseConfig`, `--dry-run` and `record.md`, and five others code with spaces, such
-  as `npm ci`, `git commit -m` and `max_threads = 6`. The ways and what the developer heard:
+  voice and the speed of 1.0×, the same sentences in several ways, and the developer listened to them. Five sentences
+  held code of one word, such as `npm`, `parseConfig`, `--dry-run` and `record.md`, and five others code with spaces,
+  such as `npm ci`, `git commit -m` and `max_threads = 6`. The ways and what the developer heard:
     - As now, with the silences: awkward, worst in a sentence with several code spans, where the "a" before each
       sounded wrong. Rejected
     - The sentence in one call, the code as plain text: much smoother, and the "a" sounded right
@@ -82,7 +98,4 @@ the code read within its sentence, that punctuation would otherwise cut the sent
    might need. It costs a length to choose, which nobody has listened for, and a second way of reading inline code to
    test and document. Without it, a long code span runs on within its sentence, which the listener hears and which is
    cheap to add later if it bothers them.
-2. Add the sentences of the samples of this unit to `samples/markdown-features.md`, in its section on inline code, so
-   that a later change to how inline code is read can be checked by ear against the same sentences. It costs a few
-   lines of the sample file and a longer listening check. Without it, the check uses the inline code the file already
-   holds.
+2. BTR2: taken, now R7
