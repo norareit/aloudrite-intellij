@@ -1,6 +1,6 @@
 ---
 kind: feature
-status: draft
+status: approved
 timestamp: 2026-12-15T12:12:15Z
 ---
 
@@ -43,5 +43,6 @@ timestamp: 2026-12-15T12:12:15Z
   `68c6605` as a delta from `a1da9f9`. Findings F6 and F7 are in
   `.reviews/0050-read-inline-code-within-its-sentence/spec-review-2026-12-15T130952Z-openai-gpt-6.3-astra.md`. Could not
   verify the listening impressions of the developer or the lengths of code spans in listeners’ own files.
+- 2026-12-15T13:14:15Z [human] approved the spec. The status is `approved`
 
 ## Amendments
