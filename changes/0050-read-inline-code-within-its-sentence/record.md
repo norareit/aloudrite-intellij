@@ -39,5 +39,9 @@ timestamp: 2026-12-15T12:12:15Z
   space, without quotation marks. F4: the decision on the pause says that the quotes added no pause the developer heard,
   and that a short pause within the sentence was not measured. F5: R1 names the limit of a piece. The spec grew from
   1,375 to 1,608 words. The status stays `draft`
+- 2026-12-15T13:10:11Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `68c6605` as a delta from `a1da9f9`. Findings F6 and F7 are in
+  `.reviews/0050-read-inline-code-within-its-sentence/spec-review-2026-12-15T130952Z-openai-gpt-6.3-astra.md`. Could not
+  verify the listening impressions of the developer or the lengths of code spans in listeners’ own files.
 
 ## Amendments
