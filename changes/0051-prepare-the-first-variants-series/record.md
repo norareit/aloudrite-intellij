@@ -14,24 +14,25 @@ It is a task: every file it adds is named below with what it holds, most of it t
 extension's repository, and the one choice in it, what the scoring file weighs, is stated in full for the approval.
 
 The work is done on the host and not in the sandbox, since the tarball is made in the developer's checkout of the
-extension, `/home/stef/projects/agentrite-variants`, which the sandbox does not hold. All of it is on `master` before
-the series starts: the scoring role must be named at the commit the variants are cut from, and the set file and the
-definitions must be on the unit's branch of 0049, which is cut from `master`.
+extension, `/home/stef/projects/agentrite-variants`, which the sandbox does not hold, and the homes of the variants
+are directories of the host. What is committed is on `master` before the series starts: the scoring role must be named
+at the commit the variants are cut from, and the set file and the definitions must be on the unit's branch of 0049,
+which is cut from `master`.
 
-When the task is done, this is true:
+When the task is done, this is true, each item being `R` and its number:
 
-* **The extension is installed**, as "Installing it" of its README says
+1. **The extension is installed**, as "Installing it" of its README says
     * `vendor/agentrite-variants-1.0.0.tgz` is the tarball of version 1.0.0, made from the checkout's `master` at
       `c986f61` with its tree clean. `npm pack --pack-destination <this project>/vendor`, run in the checkout, writes
       it here and leaves nothing behind there. The record names the commit it was made from
     * `package.json` holds it as a devDependency, by `npm install --save-dev ./vendor/agentrite-variants-1.0.0.tgz`,
       and `package-lock.json` follows
     * `extensions` of `agentrite.json` is `{ "agentrite-variants": {} }`
-* **The scoring role is named**: `roles` of `agentrite.json` holds
-  `"scorer": "node_modules/agentrite-variants/roles/scorer.md"` after its six roles
-* **`npx agentrite refresh` has run** after both changes to `agentrite.json`, and what it wrote is committed with them
-* **The definitions and the set file** are in `variants/`, each with the content of the file of the same name in
-  `variants/` of the extension's repository at `c986f61`
+2. **The scoring role is named**: `roles` of `agentrite.json` holds
+   `"scorer": "node_modules/agentrite-variants/roles/scorer.md"` after its six roles
+3. **`npx agentrite refresh` has run** after both changes to `agentrite.json`, and what it wrote is committed with them
+4. **The definitions and the set file** are in `variants/`, each with the content of the file of the same name in
+   `variants/` of the extension's repository at `c986f61`
     * `variants/plan.json`: the planner on `claude` with `claude-opus-5-5` at `medium`
     * `variants/build.json`: up to 3 rounds, until a review has no findings, of the implementer and then the reviewer
       on `opencode` with `openai/gpt-6.2-sol` at `high`
@@ -40,35 +41,60 @@ When the task is done, this is true:
       `claude/claude-sonnet-5-5,medium`, `opus` with `claude/claude-opus-5-5,medium`, `sol` with
       `opencode/openai/gpt-6.2-sol,medium` and `neon` with `junie/gemini-4-neon,medium`. It has no lane and no step of
       `after`
-* **The project has a scoring file of its own**, `variants/scoring.json`, with the content of
-  `variants/first-series-scoring.json` of the extension's repository at `c986f61` but for `checks`, which is
-  `./gradlew test`, as this project has no `npm test`:
+5. **The project has a scoring file of its own**, `variants/scoring.json`, with the content of
+   `variants/first-series-scoring.json` of the extension's repository at `c986f61` but for `checks`, which is
+   `./gradlew test`, as this project has no `npm test`:
 
-  ```json
-  {
-    "scorer": { "harness": "opencode", "model": "openai/gpt-6.3-astra", "effort": "high" },
-    "checks": "./gradlew test",
-    "measured": {
-      "time": 1,
-      "review-rounds": 1,
-      "blocking-findings": 1,
-      "checks": 2,
-      "tokens": 1,
-      "cost": 2
-    },
-    "judged": [
-      { "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built", "weight": 4 },
-      { "criterion": "The code is easy to read and to change, and its tests are to the point", "weight": 3 },
-      { "criterion": "The change follows the conventions of the code around it, in its code and in its tests", "weight": 2 }
-    ]
-  }
-  ```
+   ```json
+   {
+     "scorer": { "harness": "opencode", "model": "openai/gpt-6.3-astra", "effort": "high" },
+     "checks": "./gradlew test",
+     "measured": {
+       "time": 1,
+       "review-rounds": 1,
+       "blocking-findings": 1,
+       "checks": 2,
+       "tokens": 1,
+       "cost": 2
+     },
+     "judged": [
+       { "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built", "weight": 4 },
+       { "criterion": "The code is easy to read and to change, and its tests are to the point", "weight": 3 },
+       { "criterion": "The change follows the conventions of the code around it, in its code and in its tests", "weight": 2 }
+     ]
+   }
+   ```
 
-  The weights and the criteria are those the developer scored the first series with, in agentrite-variants, so that
-  the two series are scored alike. The alternative is the extension's `scoring/default.json`, which weighs neither
-  `tokens` nor `cost` and has two judged criteria. Should the developer want other weights or criteria, they say so at
-  the approval
-* **`npm run check-changes` passes.** The task changes no code of the plugin, so no suite of Gradle is run
+   The weights and the criteria are those the developer scored the first series with, in agentrite-variants, so that
+   the two series are scored alike. The alternative is the extension's `scoring/default.json`, which weighs neither
+   `tokens` nor `cost` and has two judged criteria. Should the developer want other weights or criteria, they say so at
+   the approval
+6. **`AGENTS.md` says how the extension is installed**, in a short paragraph after the one on the kit as a
+   dependency: agentrite-variants is not on the npm registry and is installed from the tarball committed in `vendor/`,
+   and the project moves to a newer one by a tarball with a raised version in `vendor/` in place of the old one,
+   `npm install --save-dev` of it, `npx agentrite refresh` and one commit of the tarball, `package.json`,
+   `package-lock.json` and what `refresh` wrote. For the rest it points to the extension's README (was BTR4)
+7. **Each of the four variants has the speech models and the Gradle caches in its home** before the `variants` command
+   is given, so that none downloads them and none skips the tests with the real engine (was BTR1)
+    * A variant's home is `<data>/agentrite/aloudrite-intellij/variants/<branch>` on the host, `<data>` being
+      `$XDG_DATA_HOME` or else `~/.local/share`. The four are those of the branches
+      `bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sonnet`, `--opus`, `--sol` and `--neon`
+    * Each holds `.local/share/aloudrite/` with the three folders `kokoro-int8-multi-lang-v1_0`,
+      `kokoro-multi-lang-v1_0` and `english-mfa-v3.1.0`, and `.gradle/caches/` and `.gradle/wrapper/`, each a copy of
+      what the home volume `aloudrite-intellij-sandbox_agent-home` holds at the same path, with the same number of
+      files and the same size, and owned by the developer, whose uid is the agent's in the sandbox
+    * The copy is made while no run of the sandbox of this project is under way, so that Gradle writes to neither side
+      during it, and with Docker directly, in a container without network that mounts the volume read-only and the
+      home, since the kit has no command that fills a home
+    * Nothing of this is committed. The record says what was copied and how large each home is
+    * The kit allows it without naming it as a use: the wrapper makes a variant's home only when it is not there and
+      mounts the directory it finds, `SANDBOX.md` says under "A variant's home" that a variant made again of the same
+      name finds the earlier one's home, and the copy of the logins and settings at each start leaves what the project
+      never had as the variant has it. So a home filled beforehand is taken as it is
+    * It takes about 23 GB for each home, 22 GB of it the Gradle caches, so about 90 GB in all, of the 692 GB free on
+      the host's disk. The homes stay after the series until they are removed as `SANDBOX.md` says
+    * Should the developer rather have each variant download what it needs, this item is taken out at the approval
+8. **`npm run check-changes` passes.** The task changes no code of the plugin, so no suite of Gradle is run
 
 What follows from this for the series, which the developer runs after this task:
 
@@ -92,22 +118,19 @@ Checked on 2026-12-18, before writing:
   both: a Gradle user home of 22 GB, and the int8, fp32 and aligner models. The run of `checks`, with
   `./sandbox.sh --workdir`, has the home volume
 * `AGENTS.md` has a unit that changes the text handed to the engine run the tests with the real engine with the model
-  in place, and 0049 is such a unit. Each variant's implementer therefore has to put the model in its home, as the
-  README says under "The speech model", or its run of those tests is skipped. Item 1 below is about this
+  in place, and 0049 is such a unit. Without the model in its home, a variant's implementer has to put it there, as
+  the README says under "The speech model", or its run of those tests is skipped. R7 is about this
+* Of the home volume, read with no network and read-only: `.gradle/caches` is 22 GB, `.gradle/wrapper` 165 MB with
+  Gradle 9.8.1, which the wrapper of the project asks for, and the three model folders 183 MB, 384 MB and 50 MB
 
 Not checked: what `refresh` writes for the extension and the role, that `npm ci` installs the tarball in a clone in
 the sandbox, that `./gradlew test` passes in the temporary clone that `checks` runs in, which holds no
-`.intellijPlatform/`, and that each of the three harnesses is logged in in the sandbox and reaches its model there.
+`.intellijPlatform/`, that each of the three harnesses is logged in in the sandbox and reaches its model there, and,
+for R7, that a build in a variant's home filled so downloads nothing: no sandbox was started to try it.
 
 ## Beyond the request
 
-1. Give each variant the speech models and the Gradle user home before the series, so that no variant downloads
-   IntelliJ IDEA, about 1.5 GB, and the models, 190 MB or more, and none skips the tests with the real engine. It
-   costs finding out how: the homes are directories of the host that the sandbox makes at a variant's first run, and
-   whether it takes one that was filled beforehand is not known, nor is a setting that points Gradle and the tests at
-   a shared folder. Without it each variant downloads what it needs on its first build, which the allowlist admits,
-   and its time counts in `time` for all four alike. A variant that leaves the model out reports the tests as skipped,
-   which the reviewer of its round sees
+1. BTR1: taken, now R7
 2. Run `checks` once by hand before the series, as `./sandbox.sh --workdir <a new clone of master> ./gradlew test`,
    to learn that it passes in a clone without `.intellijPlatform/`. It costs one run of the suite and what it
    downloads. Without it a fault of the command shows at the scoring, as a `checks` of 0 for every variant with the
@@ -117,13 +140,17 @@ the sandbox, that `./gradlew test` passes in the temporary clone that `checks` r
    it, so that a first ranking is there when the series ends. It costs a second file whose criteria have to stay
    those of the first, and a run of the scoring role that the scoring by hand repeats. Without it the developer gives
    the two commands above after the series
-4. Say in `AGENTS.md` that the extension is installed from the tarball in `vendor/`, and how the project moves to a
-   newer one: a new tarball with a raised version, the install, the refresh and one commit. It costs a short
-   paragraph. Without it the README of the extension, in `node_modules/agentrite-variants/`, is where that is read
+4. BTR4: taken, now R6
 
 ## Log
 
 - 2026-12-18T16:45:39Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, wrote the record of the task. The
   status is `draft`
+- 2026-12-18T16:48:05Z [human] took items 1 and 4 of "Beyond the request" into the task: each variant has the speech
+  models and the Gradle caches before the series, and `AGENTS.md` says how the extension is installed and moved to a
+  newer tarball. Items 2 and 3 and the weights of the scoring file are not decided. The status stays `draft`
+- 2026-12-18T16:48:05Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, moved the two items into the record
+  as R6 and R7, after reading in the kit's `SANDBOX.md` and its `container/sandbox.sh` that a variant's home that is
+  there before the first run is taken as it is, and in the home volume what there is to copy. The status is `draft`
 
 ## Amendments
