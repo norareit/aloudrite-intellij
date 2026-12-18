@@ -11,7 +11,7 @@ and the variants scored. This task prepares the project for that series. It star
 and leaves unit 0050 as it is.
 
 It is a task: every file it adds is named below with what it holds, most of it taken over as it stands from the
-extension's repository, and the one choice in it, what the scoring file weighs, is stated in full for the approval.
+extension's repository, and the one choice in it, what the scoring file weighs, is decided and stated in full.
 
 The work is done on the host and not in the sandbox, since the tarball is made in the developer's checkout of the
 extension, `/home/stef/projects/agentrite-variants`, which the sandbox does not hold, and the homes of the variants
@@ -65,10 +65,9 @@ When the task is done, this is true, each item being `R` and its number:
    }
    ```
 
-   The weights and the criteria are those the developer scored the first series with, in agentrite-variants, so that
-   the two series are scored alike. The alternative is the extension's `scoring/default.json`, which weighs neither
-   `tokens` nor `cost` and has two judged criteria. Should the developer want other weights or criteria, they say so at
-   the approval
+   The developer decided that the weights and the criteria are those they scored the first series with, in
+   agentrite-variants, so that the two series are scored alike. The alternative was the extension's
+   `scoring/default.json`, which weighs neither `tokens` nor `cost` and has two judged criteria
 6. **`AGENTS.md` says how the extension is installed**, in a short paragraph after the one on the kit as a
    dependency: agentrite-variants is not on the npm registry and is installed from the tarball committed in `vendor/`,
    and the project moves to a newer one by a tarball with a raised version in `vendor/` in place of the old one,
@@ -152,5 +151,9 @@ for R7, that a build in a variant's home filled so downloads nothing: no sandbox
 - 2026-12-18T16:48:05Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, moved the two items into the record
   as R6 and R7, after reading in the kit's `SANDBOX.md` and its `container/sandbox.sh` that a variant's home that is
   there before the first run is taken as it is, and in the home volume what there is to copy. The status is `draft`
+- 2026-12-18T16:54:45Z [human] decided that the scoring file holds the weights and the criteria of the first series, and
+  left items 2 and 3 of "Beyond the request" out of the task. The status stays `draft`
+- 2026-12-18T16:54:45Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, wrote the weights and the criteria of
+  R5 as the developer's decision. Items 2 and 3 of "Beyond the request" stay as they were written. The status is `draft`
 
 ## Amendments
