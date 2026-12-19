@@ -1,0 +1,99 @@
+# Punctuation in inline code cuts the sentence
+
+## Approach
+
+Both cuts are in `TextPieces.kt`, and see only a text. The words do not know which of their characters are inline code
+once `PartsInARow` has joined them with the number of an item. So the words carry that knowledge, as they carry the
+number of an item in `NumberMark`, and hand it to the cuts:
+
+- `PlacedPart.kt` gets `data class CodeMark(val start: Int, val end: Int)`, the characters of the words that are inline
+  code, from start up to and not including end, and `PlacedWords` gets `code: List<CodeMark> = emptyList()` as its last
+  property. `plus` shifts the marks of the second words by the length of the first. `slice` keeps the part of each mark
+  that lies within the slice, cut to it, and not only the marks that lie wholly within it as `numbers` does, since a
+  selection may start or end inside the code
+- `SpokenMarkdown.addInline` marks the whole literal of a `Code`, and nothing else. A code block and a table are
+  unaffected, and the full stop that `endedAsASentence` adds stays outside the mark
+- In `TextPieces.kt`, `piecesOf` and `sentencesOf` take `code: List<CodeMark> = emptyList()`, whose default keeps the
+  many tests that cut plain text, and `pieceRangesOf` takes it without a default. `piecesAtSentencesAndBlocks` makes a
+  copy of the text, of the same length, in which each character of the code is a letter, and looks for white space,
+  sentence ends, clause ends and closers in that copy. That makes the code a word: its white space offers no cut, its
+  marks end nothing, and looking back past closers stops at its last character
+- The pieces are still cut out of the text itself, and `utf8Length` for `MINIMUM_CLAUSE_BYTES` still measures the text
+  itself and not the copy, whose letters are one byte each. So `endsALongEnoughClause` is split: the mark is looked for
+  in the copy, the length is measured in the text
+- `piecesWithinTheLimit` does not change and gets no code, so the limit still cuts at white space inside the code
+- `pendingSegmentsOf` in `ReadingSegments.kt` passes `words.code` to `pieceRangesOf`. `sentenceStartsOf` in
+  `Sentences.kt` collects the marks of the block's parts, shifted by the text passed, in the loop that already does so
+  for the numbers, and passes them to `sentencesOf`. The highlights and the reading from the caret both use it, so
+  `PartOfTheFile.kt` does not change
+
+`endsWithASentenceEnd`, by which a list item gets its full stop, does not change: it makes no cut, and the guide says
+that an item that ends with `.`, `!` or `?` is handed over as it is. An item that ends with `isReady?` in inline code is
+so read as before.
+
+This approach was tried on the tree at `61f2ca7` and taken out again. The three sentences of the spec came out as it
+asks, and the existing tests of both modules passed without a change to any of them, with the models in place.
+
+## Files
+
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/PlacedPart.kt`: `CodeMark`, and `code` in `PlacedWords`, its `plus`
+  and its `slice`
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/SpokenMarkdown.kt`: the mark on the words of inline code
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/TextPieces.kt`: the cuts pass over the code
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/ReadingSegments.kt`: hands the marks to the cut into pieces
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/Sentences.kt`: hands the marks to the cut into sentences
+- `core/src/test/kotlin/com/ritenoar/aloudrite/core/ReadingSegmentsTest.kt`: the pieces and the sentences
+- `core/src/test/kotlin/com/ritenoar/aloudrite/core/PartOfTheFileTest.kt`: the start from the caret
+- `README.md` and `docs/reading-markdown.md`: the rule on inline code
+
+## Tasks
+
+The tests go through `whatToRead` and `ReadingSegments` and use nothing that is yet to be written, so that they compile
+and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
+
+- [ ] In `ReadingSegmentsTest.kt`, add tests of the three sentences under "Observed behavior" that assert the pieces and
+  the sentences, each in a test of its own. After the fix, the code is one piece, `isReady?`, `a.b. c` and
+  `foo(a, b, ..., t)`, and the whole line is the only sentence. The sentences of `isReady?`, the pieces and the
+  sentences of `a.b. c` and the pieces of the long code fail before the fix, and the other two pass (R1, R2, R4)
+- [ ] In `PartOfTheFileTest.kt`, add tests of the same three sentences, each after a paragraph "Intro.", with the caret
+  in "wait", "then" and "file", that assert a reading from "Call", "Use" and "Write". The first two fail before the fix,
+  and the third passes (R1, R4)
+- [ ] In `ReadingSegmentsTest.kt`, add tests of the code in other places, which fail before the fix:
+    - "1. `foo? bar` is it. Next." gives the first piece "1, foo? bar" and the sentences "1. `foo? bar` is it." and
+      "Next."
+    - the item "- Call `a.b. c`" gives the piece "a.b. c."
+    - a selection from "two" to "three" in "Say `one two. three, four` now." gives the one piece "two. three"
+    - "Run `make test.` Then go." and "Run (`x?`) more." are one sentence each, and so is "Type `say "yes." now` here.",
+      with a closer inside the code
+    - code of `"ab, "` 150 times and then `c` gives two pieces, the first of 400 bytes, which ends in white space
+
+  (R1, R2)
+- [ ] In `ReadingSegmentsTest.kt`, add tests that pass before the fix and after it: "Open `README.md`. Then go." gives
+  the pieces "Open ", "README.md", ". " and "Then go." and two sentences, and "Open `README.md`, then wait." the pieces
+  "Open ", "README.md" and ", then wait." and one sentence (R3)
+- [ ] Run `./gradlew :core:test`, check that exactly the tests named above as failing fail, and commit the tests
+  (R4)
+- [ ] Make the change in `PlacedPart.kt`, `SpokenMarkdown.kt`, `TextPieces.kt`, `ReadingSegments.kt` and `Sentences.kt`
+  as the approach says, with the comments on the two cuts in `TextPieces.kt` saying that inline code is passed over. Run
+  `./gradlew :core:test`, see every test pass with no existing test changed, and commit (R1, R2, R3)
+- [ ] In `README.md`, in the paragraph that begins "What a press reads depends on", after the sentence that says what a
+  sentence is, add that a character inside inline code ends no sentence and no clause, so that a sentence runs through
+  the code (R5)
+- [ ] In `docs/reading-markdown.md`, under "Inline code", add to the "Now" entry that a character inside the code ends
+  no sentence and no clause, and that the code is handed over whole unless it is too long for one piece. Leave
+  the rest of both documents as it is, and commit the two (R5)
+
+## Verification
+
+- [ ] `./gradlew test` passes, with the models in their folders, so that the tests with the real engine run. Only the
+  measurements and `RealModelDownloadTest`, which environment variables switch on, are skipped
+- [ ] `./gradlew buildPlugin` succeeds
+- [ ] `npm run check-changes` passes after the last commit
+- [ ] The steps to reproduce in the spec, which were never tried in the IDE, are handed to the developer as a check for
+  after the run, since the sandbox cannot run `./gradlew runIde`. Linux x64 is enough
+
+## Commit Points
+
+- [ ] `bugfix-0049 Test that inline code ends no sentence and no clause`: the tests, of which those named above fail
+- [ ] `bugfix-0049 Pass over inline code in the cuts`: the code
+- [ ] `bugfix-0049 Describe that inline code ends no sentence and no clause`: `README.md` and `docs/reading-markdown.md`

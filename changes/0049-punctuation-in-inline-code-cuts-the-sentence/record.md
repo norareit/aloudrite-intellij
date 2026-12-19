@@ -39,5 +39,9 @@ timestamp: 2026-12-15T11:54:34Z
   that it ended the IDE. Settled F8 by the decision of the human above: the earlier entry that none of F1 to F6 needed a
   decision of the human was wrong, since the human decides each finding of a spec review. The status stays `draft`
 - 2026-12-15T13:00:07Z [human] approved the spec. The status is `approved`
+- 2026-12-19T12:42:32Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote `plan.md` against `61f2ca7`, since
+  the fix takes regression tests, a change in five files and two descriptions. Tried the approach on that tree and took
+  it out again: the three sentences of the spec came out as it asks, and the existing tests of both modules passed
+  unchanged with the models in place. The status stays `approved`
 
 ## Amendments
