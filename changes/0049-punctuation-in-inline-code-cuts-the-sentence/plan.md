@@ -7,17 +7,21 @@ once `PartsInARow` has joined them with the number of an item. So the words carr
 number of an item in `NumberMark`, and hand it to the cuts:
 
 - `PlacedPart.kt` gets `data class CodeMark(val start: Int, val end: Int)`, the characters of the words that are inline
-  code, from start up to and not including end, and `PlacedWords` gets `code: List<CodeMark> = emptyList()` as its last
-  property. `plus` shifts the marks of the second words by the length of the first. `slice` keeps the part of each mark
-  that lies within the slice, cut to it, and not only the marks that lie wholly within it as `numbers` does, since a
+  code, from start up to and not including end, rejecting negative or inverted bounds at construction and providing
+  `shiftedBy(offset: Int)`. `PlacedWords` gets `code: List<CodeMark> = emptyList()` as its last property. `plus` shifts
+  the marks of the second words by the length of the first via `shiftedBy`. `slice` keeps the part of each mark that
+  lies within the slice, cut to it, and not only the marks that lie wholly within it as `numbers` does, since a
   selection may start or end inside the code
 - `SpokenMarkdown.addInline` marks the whole literal of a `Code`, and nothing else. A code block and a table are
   unaffected, and the full stop that `endedAsASentence` adds stays outside the mark
 - In `TextPieces.kt`, `piecesOf` and `sentencesOf` take `code: List<CodeMark> = emptyList()`, whose default keeps the
-  many tests that cut plain text, and `pieceRangesOf` takes it without a default. `piecesAtSentencesAndBlocks` makes a
-  copy of the text, of the same length, in which each character of the code is a letter, and looks for white space,
-  sentence ends, clause ends and closers in that copy. That makes the code a word: its white space offers no cut, its
-  marks end nothing, and looking back past closers stops at its last character
+  many tests that cut plain text, and `pieceRangesOf` takes it without a default. `piecesAtSentencesAndBlocks` rejects
+  any `CodeMark` extending past the text, then makes a copy of the text of the same length in which each non-white-space
+  character of the code is a letter and each white-space character of the code is a nonbreaking space (`\u00a0`). It
+  looks for white space, sentence ends, clause ends and closers in that copy. Non-white-space code characters become
+  letters so their marks end nothing and looking back past closers stops at the code; white-space code characters become
+  nonbreaking spaces so a sentence end directly before code starting with white space still ends the sentence, while no
+  white space inside code can form a blank line in `holdsABlankLine`
 - The pieces are still cut out of the text itself, and `utf8Length` for `MINIMUM_CLAUSE_BYTES` still measures the text
   itself and not the copy, whose letters are one byte each. So `endsALongEnoughClause` is split: the mark is looked for
   in the copy, the length is measured in the text
@@ -44,6 +48,7 @@ asks, and the existing tests of both modules passed without a change to any of t
 - `core/src/main/kotlin/com/ritenoar/aloudrite/core/Sentences.kt`: hands the marks to the cut into sentences
 - `core/src/test/kotlin/com/ritenoar/aloudrite/core/ReadingSegmentsTest.kt`: the pieces and the sentences
 - `core/src/test/kotlin/com/ritenoar/aloudrite/core/PartOfTheFileTest.kt`: the start from the caret
+- `core/src/test/kotlin/com/ritenoar/aloudrite/core/TextPiecesTest.kt`: invalid and out-of-bounds `CodeMark` ranges
 - `README.md` and `docs/reading-markdown.md`: the rule on inline code
 
 ## Tasks
@@ -82,6 +87,19 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 - [x] In `docs/reading-markdown.md`, under "Inline code", add to the "Now" entry that a character inside the code ends
   no sentence and no clause, and that the code is handed over whole unless it is too long for one piece. Leave
   the rest of both documents as it is, and commit the two (R5)
+- [x] From the review of `d1d9bfd` (`S1`, `C1`, `C2`): add tests in `ReadingSegmentsTest.kt` and `PartOfTheFileTest.kt`
+  for a sentence end directly before inline code starting with a space, add tests in `TextPiecesTest.kt` for invalid and
+  out-of-bounds `CodeMark` ranges, extract `CodeMark.shiftedBy` for `PlacedWords.plus` and `Sentences.kt`, validate
+  `CodeMark` bounds at construction and at `piecesAtSentencesAndBlocks`, and preserve white space inside code when
+  masking
+- [x] From the delta review of `f6806e8` (`S2`): add tests in `ReadingSegmentsTest.kt` and `PartOfTheFileTest.kt` for
+  inline code containing a nonbreaking space (and an ASCII space) between line breaks so it does not create a blank line
+  and split the sentence, and verify they fail before the fix
+- [ ] From the delta review of `f6806e8` (`S2`): mask white space inside inline code to a nonbreaking space (`\u00a0`)
+  in `TextPieces.kt` so it preserves sentence ends before code without letting `holdsABlankLine` treat code white space
+  as a blank line, and verify all tests pass
+- [ ] From the delta review of `f6806e8` (`C3`): rename the mask loop variable `i` to `index` in `TextPieces.kt` in a
+  separate refactoring commit
 
 ## Verification
 

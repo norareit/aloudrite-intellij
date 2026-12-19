@@ -320,4 +320,11 @@ class PartOfTheFileTest {
 
         assertEquals("Then| go.", heard(markdown, caretIn(markdown, "Then")))
     }
+
+    @Test
+    fun aCaretAfterInlineCodeWithANonbreakingSpaceBetweenLineBreaksStartsAtTheSentence() {
+        val markdown = "Intro.\n\nAlpha\n`\u00a0`\nBeta."
+
+        assertEquals("Alpha\n|\u00a0|\nBeta.", heard(markdown, caretIn(markdown, "Beta")))
+    }
 }

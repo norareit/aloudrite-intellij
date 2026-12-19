@@ -439,4 +439,20 @@ class ReadingSegmentsTest {
 
         assertEquals(listOf("Open `README.md`.", "Then` go."), sentencesIn(markdown, segments))
     }
+
+    @Test
+    fun inlineCodeWithANonbreakingSpaceBetweenLineBreaksDoesNotCutTheSentence() {
+        val markdown = "Intro.\n\nAlpha\n`\u00a0`\nBeta."
+        val segments = segmentsOf(markdown)
+
+        assertEquals(listOf("Intro.", "Alpha\n`\u00a0`\nBeta."), sentencesIn(markdown, segments))
+    }
+
+    @Test
+    fun inlineCodeWithASpaceBetweenLineBreaksDoesNotCutTheSentence() {
+        val markdown = "Intro.\n\nAlpha\n` `\nBeta."
+        val segments = segmentsOf(markdown)
+
+        assertEquals(listOf("Intro.", "Alpha\n` `\nBeta."), sentencesIn(markdown, segments))
+    }
 }
