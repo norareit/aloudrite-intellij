@@ -62,13 +62,13 @@ the requirements.
 - [x] Log in `record.md` the full hash of the commit the tarball was made from, and whether it was made in the checkout
   or in a clone (R1)
 - [x] Commit the above as the first commit point
-- [ ] Write `variants/set.json`, `variants/plan.json` and `variants/build.json` from
+- [x] Write `variants/set.json`, `variants/plan.json` and `variants/build.json` from
   `git -C <extension> show c986f61:variants/<file>`. Change a path in `set.json` only where it does not lead to the file
   here. Check the three against every value the bullets of R4 give, and stop and log it where one differs, since R4 then
   contradicts itself (R4)
-- [ ] Write `variants/scoring.json` with exactly the content R5 gives, without the indentation of the list it stands in
+- [x] Write `variants/scoring.json` with exactly the content R5 gives, without the indentation of the list it stands in
   there (R5)
-- [ ] Commit the four files as the second commit point
+- [x] Commit the four files as the second commit point
 - [ ] Prepare the copy. Check that `docker volume inspect aloudrite-intellij-sandbox_agent-home` finds the volume, since
   Docker makes an empty one for a name it does not know, that
   `docker ps --filter volume=aloudrite-intellij-sandbox_agent-home` lists no container, that the disk of `<data>` has at
@@ -130,5 +130,5 @@ the series is the developer's.
 
 - [x] The extension installed and named, the role, what the refresh wrote, the paragraph in `AGENTS.md` and the record's
   entries on them, in one commit
-- [ ] The set file, the two definitions and the scoring file
+- [x] The set file, the two definitions and the scoring file
 - [ ] The record of the copies and of the checks, with the plan ticked

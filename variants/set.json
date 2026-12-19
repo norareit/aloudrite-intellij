@@ -1,0 +1,11 @@
+{
+  "before": [
+    {"name": "plan", "command": "npx agentrite orchestrate {unit} --definition variants/plan.json --skip-permissions"}
+  ],
+  "variants": [
+    {"name": "sonnet", "command": "npx agentrite orchestrate {unit} --definition variants/build.json --skip-permissions --role implementer=claude/claude-sonnet-5-5,medium"},
+    {"name": "opus", "command": "npx agentrite orchestrate {unit} --definition variants/build.json --skip-permissions --role implementer=claude/claude-opus-5-5,medium"},
+    {"name": "sol", "command": "npx agentrite orchestrate {unit} --definition variants/build.json --skip-permissions --role implementer=opencode/openai/gpt-6.2-sol,medium"},
+    {"name": "neon", "command": "npx agentrite orchestrate {unit} --definition variants/build.json --skip-permissions --role implementer=junie/gemini-4-neon,medium"}
+  ]
+}

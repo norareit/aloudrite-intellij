@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "repeat": {
+        "name": "review",
+        "times": 3,
+        "until": "no-findings",
+        "steps": [
+          {
+            "name": "implementer",
+            "role": "implementer",
+            "harness": "claude",
+            "model": "claude-sonnet-5-5",
+            "effort": "medium",
+            "prompt": "From round 2, this definition accepts review findings you agree with. Propose declining others."
+          },
+          {
+            "name": "reviewer",
+            "role": "reviewer",
+            "harness": "opencode",
+            "model": "openai/gpt-6.2-sol",
+            "effort": "high"
+          }
+        ]
+      }
+    }
+  ]
+}

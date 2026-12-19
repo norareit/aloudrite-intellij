@@ -1,0 +1,10 @@
+{
+  "steps": [
+    {
+      "role": "planner",
+      "harness": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium"
+    }
+  ]
+}
