@@ -8,6 +8,7 @@ private const val SENTENCE_ENDS = ".!?"
 private const val SENTENCE_CLOSERS = "\"')]*"
 private const val CLAUSE_ENDS = ",:;"
 private const val CODE_PLACEHOLDER = 'a'
+private const val CODE_WHITE_SPACE = '\u00a0'
 
 // The engine makes a whole piece before any of it plays, so a long sentence after a short one left a silence of
 // seconds at the start of a reading. Ending a piece at a clause as well lets the engine finish its first part sooner.
@@ -70,7 +71,7 @@ private fun maskedForCuts(text: String, code: List<CodeMark>): String {
     val characters = text.toCharArray()
     for (mark in code) {
         for (i in mark.start until mark.end) {
-            characters[i] = if (characters[i].isWhitespace()) ' ' else CODE_PLACEHOLDER
+            characters[i] = if (characters[i].isWhitespace()) CODE_WHITE_SPACE else CODE_PLACEHOLDER
         }
     }
     return String(characters)
