@@ -105,5 +105,10 @@ timestamp: 2026-12-15T11:54:34Z
   aligner models in place (634 tests in `core`, 0 failed, 7 measurement tests skipped; 539 tests in the plugin, 0
   failed, `RealModelDownloadTest` skipped) and `./gradlew buildPlugin` succeeded. Status stays `in-progress`
 - 2026-12-19T21:46:31Z [human] on the variant `neon-junie-3`, decided the proposed decline of `C4`: declined
+- 2026-12-19T21:51:11Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `neon-junie-3`, reviewed
+  the unit at `8fb63b6` as a full review. Returned `P3`, `C5`, `C6` and `C7`. Blocking findings: `P3`, `C5`. The
+  findings are in
+  `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T215106Z-anthropic-claude-opus-5-5.md`.
+  Did not verify the highlights or the start from the caret in a running IDE
 
 ## Amendments
