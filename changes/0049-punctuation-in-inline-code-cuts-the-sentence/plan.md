@@ -17,11 +17,11 @@ number of an item in `NumberMark`, and hand it to the cuts:
 - In `TextPieces.kt`, `piecesOf` and `sentencesOf` take `code: List<CodeMark> = emptyList()`, whose default keeps the
   many tests that cut plain text, and `pieceRangesOf` takes it without a default. `maskedForCuts` rejects any
   `CodeMark` extending past the text and makes a copy of the text of the same length in which each non-white-space
-  character of the code is a letter and each white-space character of the code is a nonbreaking space (`\u00a0`). It
-  looks for white space, sentence ends, clause ends and closers in that copy. Non-white-space code characters become
-  letters so their marks end nothing and looking back past closers stops at the code; white-space code characters become
-  nonbreaking spaces so a sentence end directly before code starting with white space still ends the sentence, while no
-  white space inside code can form a blank line in `holdsABlankLine`
+  character of the code is a letter and each white-space character of the code is a nonbreaking space (`\u00a0`).
+  `piecesAtSentencesAndBlocks` looks for white space, sentence ends, clause ends and closers in that copy.
+  Non-white-space code characters become letters so their marks end nothing and looking back past closers stops at the
+  code; white-space code characters become nonbreaking spaces so a sentence end directly before code starting with white
+  space still ends the sentence, while no white space inside code can form a blank line in `holdsABlankLine`
 - The pieces are still cut out of the text itself, and `utf8Length` for `MINIMUM_CLAUSE_BYTES` still measures the text
   itself and not the copy, whose letters are one byte each. So `endsALongEnoughClause` takes both texts: the mark is
   looked for in the copy, and the length is measured in the text
@@ -106,6 +106,8 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 - [x] From the full review of `8fb63b6` (`P3`): restore the unrelated emoji lines in `docs/reading-markdown.md` and
   record in `record.md` that pre-existing unwrapped lines outside the unit in `README.md` and `docs/reading-markdown.md`
   stay untouched
+- [x] From the delta review of `236d261` (`P4`): name `piecesAtSentencesAndBlocks` as what scans the masked copy in
+  `plan.md`
 
 ## Verification
 

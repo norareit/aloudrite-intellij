@@ -131,5 +131,12 @@ timestamp: 2026-12-15T11:54:34Z
   the unit at `236d261` as a delta review from `8fb63b6`. Returned `P4`. Blocking findings: none. The findings are in
   `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T215648Z-anthropic-claude-opus-5-5.md`.
   Did not verify the highlights or the start from the caret in a running IDE
+- 2026-12-19T21:57:31Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, regression run
+  of `P4`: none, plan wording only
+- 2026-12-19T21:57:31Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, fixed finding
+  `P4` from the delta review of `236d261`, accepted by the definition of the orchestrator: named
+  `piecesAtSentencesAndBlocks` as what scans the masked copy in `plan.md` and added the review task. No code, tests, or
+  product documentation changed since `5646a61` (verified earlier with `./gradlew test --rerun` and
+  `./gradlew buildPlugin`). Status stays `in-progress`
 
 ## Amendments
