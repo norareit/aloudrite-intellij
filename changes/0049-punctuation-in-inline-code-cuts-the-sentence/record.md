@@ -71,5 +71,10 @@ timestamp: 2026-12-15T11:54:34Z
   `maskedForCuts` no longer clamps ranges, with tests in `TextPiecesTest.kt`. `./gradlew test --rerun` passed with the
   speech and aligner models in place (631 tests in `core`, 0 failed, 7 measurement tests skipped; 539 tests in the
   plugin, 0 failed, `RealModelDownloadTest` skipped) and `./gradlew buildPlugin` succeeded. Status stays `in-progress`
+- 2026-12-19T19:36:50Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, on the variant `neon-junie-3`, reviewed the unit
+  at `f6806e8` as a delta review from `d1d9bfd`. Returned `S2`, `P1`, `P2`, `C3` and `C4`. Blocking findings: `S2`,
+  `C3`, `C4`. The findings are in
+  `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T193615Z-openai-gpt-6.2-sol.md`.
+  Did not verify the highlights or caret start in a running IDE
 
 ## Amendments
