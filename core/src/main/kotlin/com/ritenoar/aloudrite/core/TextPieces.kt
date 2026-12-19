@@ -8,6 +8,9 @@ private const val SENTENCE_ENDS = ".!?"
 private const val SENTENCE_CLOSERS = "\"')]*"
 private const val CLAUSE_ENDS = ",:;"
 private const val CODE_PLACEHOLDER = 'a'
+// White space inside inline code is masked as a nonbreaking space so isWhitespace still sees a sentence end directly
+// before code that starts with white space, while holdsABlankLine does not skip it and code between two line breaks
+// makes no blank line
 private const val CODE_WHITE_SPACE = '\u00a0'
 
 // The engine makes a whole piece before any of it plays, so a long sentence after a short one left a silence of
@@ -37,11 +40,6 @@ fun sentencesOf(text: String, code: List<CodeMark> = emptyList()): List<String> 
     piecesAtSentencesAndBlocks(text, code, cutsAtClauses = false)
 
 private fun piecesAtSentencesAndBlocks(text: String, code: List<CodeMark>, cutsAtClauses: Boolean): List<String> {
-    for (mark in code) {
-        require(mark.end <= text.length) {
-            "Code mark ${mark.start}..<${mark.end} extends past text of length ${text.length}"
-        }
-    }
     val scanned = maskedForCuts(text, code)
     val pieces = mutableListOf<String>()
     var pieceStart = 0
@@ -55,7 +53,7 @@ private fun piecesAtSentencesAndBlocks(text: String, code: List<CodeMark>, cutsA
         while (index < scanned.length && scanned[index].isWhitespace()) index++
         val whiteSpace = scanned.substring(whiteSpaceStart, index)
         if (endsASentence(scanned, whiteSpaceStart) ||
-            (cutsAtClauses && endsAClause(scanned, whiteSpaceStart) && utf8Length(text, pieceStart, whiteSpaceStart) >= MINIMUM_CLAUSE_BYTES) ||
+            (cutsAtClauses && endsALongEnoughClause(text, scanned, pieceStart, whiteSpaceStart)) ||
             holdsABlankLine(whiteSpace)
         ) {
             pieces += text.substring(pieceStart, index)
@@ -67,6 +65,11 @@ private fun piecesAtSentencesAndBlocks(text: String, code: List<CodeMark>, cutsA
 }
 
 private fun maskedForCuts(text: String, code: List<CodeMark>): String {
+    for (mark in code) {
+        require(mark.end <= text.length) {
+            "Code mark ${mark.start}..<${mark.end} extends past text of length ${text.length}"
+        }
+    }
     if (code.isEmpty()) return text
     val characters = text.toCharArray()
     for (mark in code) {
@@ -85,9 +88,11 @@ private fun endsASentence(text: String, whiteSpaceStart: Int): Boolean {
     return index >= 0 && text[index] in SENTENCE_ENDS
 }
 
-private fun endsAClause(text: String, whiteSpaceStart: Int): Boolean {
-    val index = lastBeforeTheClosers(text, whiteSpaceStart)
-    return index >= 0 && text[index] in CLAUSE_ENDS
+private fun endsALongEnoughClause(text: String, scanned: String, pieceStart: Int, whiteSpaceStart: Int): Boolean {
+    val index = lastBeforeTheClosers(scanned, whiteSpaceStart)
+    return index >= 0 &&
+        scanned[index] in CLAUSE_ENDS &&
+        utf8Length(text, pieceStart, whiteSpaceStart) >= MINIMUM_CLAUSE_BYTES
 }
 
 private fun lastBeforeTheClosers(text: String, whiteSpaceStart: Int): Int {
