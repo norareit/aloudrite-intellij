@@ -15,6 +15,9 @@ data class NumberedItem(
 // The characters of the words that are the number of an item, from start up to and not including end
 data class NumberMark(val start: Int, val end: Int, val item: NumberedItem)
 
+// The characters of the words that are inline code, from start up to and not including end
+data class CodeMark(val start: Int, val end: Int)
+
 // What a reading is made of, as SpokenPart is, with where in the Markdown of the whole file, front matter included, each
 // thing came from, so that a part of the file can be chosen before the words are made into what the engine is given
 sealed interface PlacedPart
@@ -31,6 +34,7 @@ data class PlacedWords(
     val standsForBlock: SourceRange? = null,
     val numbers: List<NumberMark> = emptyList(),
     val ends: List<Int>? = null,
+    val code: List<CodeMark> = emptyList(),
 ) : PlacedPart {
     // Up to and not including which offset the character of the file reaches. It is the next one for a character read
     // from one of the file, and further for words that stand for a longer source, such as "link" for an address
@@ -43,9 +47,11 @@ data class PlacedWords(
         standsForBlock ?: more.standsForBlock,
         numbers + more.numbers.map { it.copy(start = it.start + text.length, end = it.end + text.length) },
         if (ends == null && more.ends == null) null else List(text.length) { endOf(it) } + List(more.text.length) { more.endOf(it) },
+        code + more.code.map { it.copy(start = it.start + text.length, end = it.end + text.length) },
     )
 
-    // The characters from start up to and not including end, whose number marks are those that lie within them
+    // The characters from start up to and not including end, whose number marks are those that lie within them and whose
+    // code marks are cut to the slice
     fun slice(start: Int, end: Int) = PlacedWords(
         text.substring(start, end),
         offsets.subList(start, end),
@@ -53,6 +59,11 @@ data class PlacedWords(
         standsForBlock,
         numbers.filter { it.start >= start && it.end <= end }.map { it.copy(start = it.start - start, end = it.end - start) },
         ends?.subList(start, end),
+        code.mapNotNull { mark ->
+            val clippedStart = maxOf(mark.start, start)
+            val clippedEnd = minOf(mark.end, end)
+            if (clippedStart < clippedEnd) CodeMark(clippedStart - start, clippedEnd - start) else null
+        },
     )
 }
 

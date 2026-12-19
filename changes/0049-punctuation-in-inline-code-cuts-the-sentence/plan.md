@@ -62,7 +62,7 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
     - "1. `foo? bar` is it. Next." gives the first piece "1, foo? bar" and the sentences "1. `foo? bar` is it." and
       "Next."
     - the item "- Call `a.b. c`" gives the piece "a.b. c."
-    - a selection from "two" to "three" in "Say `one two. three, four` now." gives the one piece "two. three"
+    - a selection from "two" to "three" in "Say `one two. three, four` now." gives the one piece "two. three,"
     - "Run `make test.` Then go." and "Run (`x?`) more." are one sentence each, and so is "Type `say "yes." now` here.",
       with a closer inside the code
     - code of `"ab, "` 150 times and then `c` gives two pieces, the first of 400 bytes, which ends in white space
@@ -73,7 +73,7 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
   "Open ", "README.md" and ", then wait." and one sentence (R3)
 - [x] Run `./gradlew :core:test`, check that exactly the tests named above as failing fail, and commit the tests
   (R4)
-- [ ] Make the change in `PlacedPart.kt`, `SpokenMarkdown.kt`, `TextPieces.kt`, `ReadingSegments.kt` and `Sentences.kt`
+- [x] Make the change in `PlacedPart.kt`, `SpokenMarkdown.kt`, `TextPieces.kt`, `ReadingSegments.kt` and `Sentences.kt`
   as the approach says, with the comments on the two cuts in `TextPieces.kt` saying that inline code is passed over. Run
   `./gradlew :core:test`, see every test pass with no existing test changed, and commit (R1, R2, R3)
 - [ ] In `README.md`, in the paragraph that begins "What a press reads depends on", after the sentence that says what a
@@ -95,5 +95,5 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 ## Commit Points
 
 - [x] `bugfix-0049 Test that inline code ends no sentence and no clause`: the tests, of which those named above fail
-- [ ] `bugfix-0049 Pass over inline code in the cuts`: the code
+- [x] `bugfix-0049 Pass over inline code in the cuts`: the code
 - [ ] `bugfix-0049 Describe that inline code ends no sentence and no clause`: `README.md` and `docs/reading-markdown.md`

@@ -7,6 +7,7 @@ const val MAXIMUM_PIECE_BYTES = 400
 private const val SENTENCE_ENDS = ".!?"
 private const val SENTENCE_CLOSERS = "\"')]*"
 private const val CLAUSE_ENDS = ",:;"
+private const val CODE_PLACEHOLDER = 'a'
 
 // The engine makes a whole piece before any of it plays, so a long sentence after a short one left a silence of
 // seconds at the start of a reading. Ending a piece at a clause as well lets the engine finish its first part sooner.
@@ -17,36 +18,38 @@ private const val MINIMUM_CLAUSE_BYTES = 60
 data class PieceRange(val start: Int, val end: Int)
 
 // Where piecesOf cuts the text, without the pieces of white space only
-fun pieceRangesOf(text: String): List<PieceRange> {
+fun pieceRangesOf(text: String, code: List<CodeMark>): List<PieceRange> {
     var start = 0
-    return piecesOf(text).mapNotNull { piece ->
+    return piecesOf(text, code).mapNotNull { piece ->
         PieceRange(start, start + piece.length).takeUnless { piece.isBlank() }.also { start += piece.length }
     }
 }
 
-// Cuts the text where the engine may pause anyway: after a sentence, after a long enough clause and after a block. The
-// pieces joined give the text exactly, and a piece may be white space only
-fun piecesOf(text: String): List<String> =
-    piecesAtSentencesAndBlocks(text, cutsAtClauses = true).flatMap { piecesWithinTheLimit(it) }
+// Cuts the text where the engine may pause anyway: after a sentence, after a long enough clause and after a block,
+// passing over inline code. The pieces joined give the text exactly, and a piece may be white space only
+fun piecesOf(text: String, code: List<CodeMark> = emptyList()): List<String> =
+    piecesAtSentencesAndBlocks(text, code, cutsAtClauses = true).flatMap { piecesWithinTheLimit(it) }
 
-// Cuts the text where a sentence ends and at a blank line, and not at a clause, which is about making audio sooner and
-// not about where a sentence starts. The sentences joined give the text exactly
-fun sentencesOf(text: String): List<String> = piecesAtSentencesAndBlocks(text, cutsAtClauses = false)
+// Cuts the text where a sentence ends and at a blank line, passing over inline code, and not at a clause, which is
+// about making audio sooner and not about where a sentence starts. The sentences joined give the text exactly
+fun sentencesOf(text: String, code: List<CodeMark> = emptyList()): List<String> =
+    piecesAtSentencesAndBlocks(text, code, cutsAtClauses = false)
 
-private fun piecesAtSentencesAndBlocks(text: String, cutsAtClauses: Boolean): List<String> {
+private fun piecesAtSentencesAndBlocks(text: String, code: List<CodeMark>, cutsAtClauses: Boolean): List<String> {
+    val scanned = maskedForCuts(text, code)
     val pieces = mutableListOf<String>()
     var pieceStart = 0
     var index = 0
-    while (index < text.length) {
-        if (!text[index].isWhitespace()) {
+    while (index < scanned.length) {
+        if (!scanned[index].isWhitespace()) {
             index++
             continue
         }
         val whiteSpaceStart = index
-        while (index < text.length && text[index].isWhitespace()) index++
-        val whiteSpace = text.substring(whiteSpaceStart, index)
-        if (endsASentence(text, whiteSpaceStart) ||
-            (cutsAtClauses && endsALongEnoughClause(text, pieceStart, whiteSpaceStart)) ||
+        while (index < scanned.length && scanned[index].isWhitespace()) index++
+        val whiteSpace = scanned.substring(whiteSpaceStart, index)
+        if (endsASentence(scanned, whiteSpaceStart) ||
+            (cutsAtClauses && endsAClause(scanned, whiteSpaceStart) && utf8Length(text, pieceStart, whiteSpaceStart) >= MINIMUM_CLAUSE_BYTES) ||
             holdsABlankLine(whiteSpace)
         ) {
             pieces += text.substring(pieceStart, index)
@@ -57,6 +60,17 @@ private fun piecesAtSentencesAndBlocks(text: String, cutsAtClauses: Boolean): Li
     return pieces
 }
 
+private fun maskedForCuts(text: String, code: List<CodeMark>): String {
+    if (code.isEmpty()) return text
+    val characters = text.toCharArray()
+    for (mark in code) {
+        val from = maxOf(mark.start, 0)
+        val to = minOf(mark.end, characters.size)
+        if (from < to) characters.fill(CODE_PLACEHOLDER, from, to)
+    }
+    return String(characters)
+}
+
 // Looks past the marks that close a sentence, such as a quote or the asterisks of bold
 fun endsWithASentenceEnd(text: String): Boolean = endsASentence(text, text.length)
 
@@ -65,10 +79,9 @@ private fun endsASentence(text: String, whiteSpaceStart: Int): Boolean {
     return index >= 0 && text[index] in SENTENCE_ENDS
 }
 
-private fun endsALongEnoughClause(text: String, pieceStart: Int, whiteSpaceStart: Int): Boolean {
+private fun endsAClause(text: String, whiteSpaceStart: Int): Boolean {
     val index = lastBeforeTheClosers(text, whiteSpaceStart)
-    if (index < 0 || text[index] !in CLAUSE_ENDS) return false
-    return utf8Length(text, pieceStart, whiteSpaceStart) >= MINIMUM_CLAUSE_BYTES
+    return index >= 0 && text[index] in CLAUSE_ENDS
 }
 
 private fun lastBeforeTheClosers(text: String, whiteSpaceStart: Int): Int {

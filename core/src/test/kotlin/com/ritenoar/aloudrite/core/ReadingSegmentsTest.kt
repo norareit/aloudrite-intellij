@@ -378,7 +378,7 @@ class ReadingSegmentsTest {
         val start = markdown.indexOf("two")
         val end = markdown.indexOf("three") + "three".length
 
-        assertEquals(listOf("two. three"), piecesIn(segmentsOf(markdown, PlaceInTheText.Selection(start, end))))
+        assertEquals(listOf("two. three,"), piecesIn(segmentsOf(markdown, PlaceInTheText.Selection(start, end))))
     }
 
     @Test

@@ -71,7 +71,7 @@ private fun pendingSegmentsOf(parts: List<PlacedPart>, index: Int, words: Placed
     val wordsOfThePart = wordsOf(words)
     // The words and the pieces are both in the order of the text, so the words before a piece are passed once for all
     var firstWordNotBefore = 0
-    return pieceRangesOf(words.text).map { range ->
+    return pieceRangesOf(words.text, words.code).map { range ->
         while (firstWordNotBefore < wordsOfThePart.size && wordsOfThePart[firstWordNotBefore].end <= range.start) {
             firstWordNotBefore++
         }

@@ -197,7 +197,9 @@ class SpokenMarkdown(private val source: String, private val shift: Int) {
             is SoftLineBreak, is HardLineBreak -> parts.add(listOf(lineBreakAt(inline, parts)))
             is Code -> parts.add(listOf(
                 PlacedSilence(PAUSE_AROUND_INLINE_CODE_MILLISECONDS),
-                wordsOf(inline.literal, inline),
+                wordsOf(inline.literal, inline).let {
+                    if (it.text.isEmpty()) it else it.copy(code = listOf(CodeMark(0, it.text.length)))
+                },
                 PlacedSilence(PAUSE_AROUND_INLINE_CODE_MILLISECONDS),
             ))
             is Strikethrough, is TaskListItemMarker -> Unit

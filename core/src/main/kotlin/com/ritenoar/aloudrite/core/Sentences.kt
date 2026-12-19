@@ -20,12 +20,14 @@ internal fun sentenceStartsOf(parts: List<PlacedPart>, blockParts: List<Int>): L
     val words = blockParts.map { parts[it] as PlacedWords }
     val joined = words.joinToString("") { it.text }
     val numberStarts = mutableListOf<IntRange>()
+    val code = mutableListOf<CodeMark>()
     var passed = 0
     for (part in words) {
         part.numbers.forEach { numberStarts += (passed + it.start)..(passed + it.end) }
+        part.code.forEach { code += CodeMark(passed + it.start, passed + it.end) }
         passed += part.text.length
     }
-    return sentencesOf(joined)
+    return sentencesOf(joined, code)
         .runningFold(0) { start, sentence -> start + sentence.length }
         .map { start -> numberStarts.firstOrNull { start > it.first && start <= it.last }?.first ?: start }
 }

@@ -45,5 +45,11 @@ timestamp: 2026-12-15T11:54:34Z
   unchanged with the models in place. The status stays `approved`
 - 2026-12-19T19:13:25Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, began the work.
   The status is `in-progress`
+- 2026-12-19T19:21:34Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, at `2e2dc1d`,
+  before the fix, `./gradlew :core:test` failed in the 13 expected regression tests (11 in `ReadingSegmentsTest` and 2
+  in `PartOfTheFileTest`) and passed the 5 tests that guard cuts already right. Updated the selection test expectation
+  from "two. three" to "two. three," in `ReadingSegmentsTest.kt` and `plan.md` because `wordEnd` includes the comma
+  attached to "three". After applying the fix across `PlacedPart.kt`, `SpokenMarkdown.kt`, `TextPieces.kt`,
+  `ReadingSegments.kt` and `Sentences.kt`, `./gradlew :core:test` passed all 627 tests (0 failed, 7 skipped)
 
 ## Amendments
