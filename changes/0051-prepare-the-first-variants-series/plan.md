@@ -43,25 +43,25 @@ the requirements.
 
 ## Tasks
 
-- [ ] Check that `git -C <extension> rev-parse master` gives a commit that is or descends from `c986f61`, and stop where
+- [x] Check that `git -C <extension> rev-parse master` gives a commit that is or descends from `c986f61`, and stop where
   it does not. Run `mkdir vendor`, and make the tarball with `npm pack --pack-destination <project>/vendor`, run in
   `<extension>` where its `HEAD` is `c986f61` and `git status --porcelain` is empty, and otherwise in a new clone of it
   in a temporary directory, checked out at `c986f61`. Check that the one file made is `agentrite-variants-1.0.0.tgz`,
   that its `package.json` gives version 1.0.0, and that `git -C <extension> status --porcelain` is as it was before (R1)
-- [ ] Run `npm install --save-dev ./vendor/agentrite-variants-1.0.0.tgz`, and check that `package.json` and
+- [x] Run `npm install --save-dev ./vendor/agentrite-variants-1.0.0.tgz`, and check that `package.json` and
   `package-lock.json` name the tarball under `vendor/` by a relative path, and that the kit is still at 9.7.0 (R1)
-- [ ] In `agentrite.json`, set `extensions` to hold `"agentrite-variants": {}`, and add
+- [x] In `agentrite.json`, set `extensions` to hold `"agentrite-variants": {}`, and add
   `"scorer": "node_modules/agentrite-variants/roles/scorer.md"` after the six roles of `roles` (R1, R2)
-- [ ] Run `npx agentrite refresh`, read what it changed and any notice it prints, and log in `record.md` which files it
+- [x] Run `npx agentrite refresh`, read what it changed and any notice it prints, and log in `record.md` which files it
   wrote (R3)
-- [ ] In `AGENTS.md`, add a short paragraph directly after the one that opens with "The kit is a dependency". It says
+- [x] In `AGENTS.md`, add a short paragraph directly after the one that opens with "The kit is a dependency". It says
   that `agentrite-variants` is not on the npm registry and is installed from the tarball committed in `vendor/`, that
   moving to a newer one is a tarball with a raised version in place of the old one, the install of it,
   `npx agentrite refresh` and one commit of the tarball, `package.json`, `package-lock.json` and what the refresh wrote,
   and that the rest is in the extension's README, linked at `node_modules/agentrite-variants/README.md` (R6)
-- [ ] Log in `record.md` the full hash of the commit the tarball was made from, and whether it was made in the checkout
+- [x] Log in `record.md` the full hash of the commit the tarball was made from, and whether it was made in the checkout
   or in a clone (R1)
-- [ ] Commit the above as the first commit point
+- [x] Commit the above as the first commit point
 - [ ] Write `variants/set.json`, `variants/plan.json` and `variants/build.json` from
   `git -C <extension> show c986f61:variants/<file>`. Change a path in `set.json` only where it does not lead to the file
   here. Check the three against every value the bullets of R4 give, and stop and log it where one differs, since R4 then
@@ -128,7 +128,7 @@ the series is the developer's.
 
 ## Commit Points
 
-- [ ] The extension installed and named, the role, what the refresh wrote, the paragraph in `AGENTS.md` and the record's
+- [x] The extension installed and named, the role, what the refresh wrote, the paragraph in `AGENTS.md` and the record's
   entries on them, in one commit
 - [ ] The set file, the two definitions and the scoring file
 - [ ] The record of the copies and of the checks, with the plan ticked

@@ -72,5 +72,19 @@ timestamp: 2026-12-18T16:45:07Z
 - 2026-12-19T11:53:59Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, began the work, on the host in the
   developer's checkout with the unit's branch checked out at `c2fc40d`, as the planner asked. The status is
   `in-progress`
+- 2026-12-19T11:54:31Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, made the tarball
+  `vendor/agentrite-variants-1.0.0.tgz` with `npm pack --pack-destination` in the developer's checkout
+  `/home/stef/projects/agentrite-variants` itself and not in a clone, from the commit
+  `c986f61974d371c6b5cce063e6268d1b6649909e`, which both its `master` and its `HEAD` gave, with `git status --porcelain`
+  empty there before and after. The tarball holds 30 files, its `package.json` gives version 1.0.0, and npm reported the
+  shasum `c30a7afe2331aeb48aca62f33bb21d78ad3c1420`. `npm install --save-dev ./vendor/agentrite-variants-1.0.0.tgz`
+  wrote the dependency in `package.json` and `package-lock.json` as `file:vendor/agentrite-variants-1.0.0.tgz`, and the
+  kit stayed at 9.7.0
+- 2026-12-19T11:54:31Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, named the extension and the role
+  `scorer` in `agentrite.json` and ran `npx agentrite refresh`, which ended with 0 and printed no notice. It wrote the
+  five wrappers `.claude/agents/scorer.md`, `.opencode/agents/scorer.md`, `.codex/agents/scorer.toml`,
+  `.junie/agents/scorer.md` and `.agents/agents/scorer.md`, added the line of `scorer` to `.agentrite/instructions.md`,
+  and reported every other file it checks as up to date. This settles what the spec lists as not verified on what a
+  refresh writes. Added the paragraph of R6 to `AGENTS.md`, after the one on the kit as a dependency
 
 ## Amendments

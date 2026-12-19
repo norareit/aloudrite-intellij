@@ -13,6 +13,11 @@ The kit is a dependency: `npm ci` installs it, on the host or inside the sandbox
 change to `package.json` and `package-lock.json`. An improvement to it is made in the kit repository, never under
 `node_modules/`.
 
+The extension `agentrite-variants` is not on the npm registry, and is installed from the tarball committed in `vendor/`.
+Moving to a newer one is a tarball with a raised version in place of the old one, `npm install --save-dev` of it,
+`npx agentrite refresh` and one commit of the tarball, `package.json`, `package-lock.json` and what the refresh wrote.
+The rest is in [its README](node_modules/agentrite-variants/README.md).
+
 ## Roles
 
 [`.agentrite/instructions.md`](.agentrite/instructions.md) names the file of each of the roles that do the work
