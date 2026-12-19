@@ -12,7 +12,7 @@
   ],
   "devDependencies": {
     "agentrite": "^9.7.0",
-    "agentrite-variants": "file:vendor/agentrite-variants-1.0.0.tgz"
+    "agentrite-variants": "file:vendor/agentrite-variants-1.1.0.tgz"
   },
   "scripts": {
     "check-changes": "node node_modules/agentrite/scripts/check-changes.mjs"

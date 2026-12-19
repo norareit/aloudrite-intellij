@@ -4,10 +4,11 @@
   "measured": {
     "time": 1,
     "review-rounds": 1,
-    "blocking-findings": 1,
+    "blocking-findings": 0,
+    "open-findings": 2,
     "checks": 2,
     "tokens": 1,
-    "cost": 2
+    "cost": 1
   },
   "judged": [
     { "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built", "weight": 4 },
