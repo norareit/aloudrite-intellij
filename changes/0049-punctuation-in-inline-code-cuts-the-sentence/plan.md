@@ -15,16 +15,16 @@ number of an item in `NumberMark`, and hand it to the cuts:
 - `SpokenMarkdown.addInline` marks the whole literal of a `Code`, and nothing else. A code block and a table are
   unaffected, and the full stop that `endedAsASentence` adds stays outside the mark
 - In `TextPieces.kt`, `piecesOf` and `sentencesOf` take `code: List<CodeMark> = emptyList()`, whose default keeps the
-  many tests that cut plain text, and `pieceRangesOf` takes it without a default. `piecesAtSentencesAndBlocks` rejects
-  any `CodeMark` extending past the text, then makes a copy of the text of the same length in which each non-white-space
+  many tests that cut plain text, and `pieceRangesOf` takes it without a default. `maskedForCuts` rejects any
+  `CodeMark` extending past the text and makes a copy of the text of the same length in which each non-white-space
   character of the code is a letter and each white-space character of the code is a nonbreaking space (`\u00a0`). It
   looks for white space, sentence ends, clause ends and closers in that copy. Non-white-space code characters become
   letters so their marks end nothing and looking back past closers stops at the code; white-space code characters become
   nonbreaking spaces so a sentence end directly before code starting with white space still ends the sentence, while no
   white space inside code can form a blank line in `holdsABlankLine`
 - The pieces are still cut out of the text itself, and `utf8Length` for `MINIMUM_CLAUSE_BYTES` still measures the text
-  itself and not the copy, whose letters are one byte each. So `endsALongEnoughClause` is split: the mark is looked for
-  in the copy, the length is measured in the text
+  itself and not the copy, whose letters are one byte each. So `endsALongEnoughClause` takes both texts: the mark is
+  looked for in the copy, and the length is measured in the text
 - `piecesWithinTheLimit` does not change and gets no code, so the limit still cuts at white space inside the code
 - `pendingSegmentsOf` in `ReadingSegments.kt` passes `words.code` to `pieceRangesOf`. `sentenceStartsOf` in
   `Sentences.kt` collects the marks of the block's parts, shifted by the text passed, in the loop that already does so
@@ -100,6 +100,12 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
   as a blank line, and verify all tests pass
 - [x] From the delta review of `f6806e8` (`C3`): rename the mask loop variable `i` to `index` in `TextPieces.kt` in a
   separate refactoring commit
+- [x] From the full review of `8fb63b6` (`C5`, `C6`, `C7`): remove the unreachable empty-code guard in
+  `SpokenMarkdown.kt`, document `CODE_WHITE_SPACE` in `TextPieces.kt`, move `CodeMark` bounds validation into
+  `maskedForCuts`, and restore `endsALongEnoughClause` taking both texts
+- [x] From the full review of `8fb63b6` (`P3`): restore the unrelated emoji lines in `docs/reading-markdown.md` and
+  record in `record.md` that pre-existing unwrapped lines outside the unit in `README.md` and `docs/reading-markdown.md`
+  stay untouched
 
 ## Verification
 

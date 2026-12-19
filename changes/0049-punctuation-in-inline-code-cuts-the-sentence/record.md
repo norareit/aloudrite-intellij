@@ -110,5 +110,22 @@ timestamp: 2026-12-15T11:54:34Z
   findings are in
   `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T215106Z-anthropic-claude-opus-5-5.md`.
   Did not verify the highlights or the start from the caret in a running IDE
+- 2026-12-19T21:54:39Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, regression run
+  of `C5`, `C6` and `C7`: none, removing the unreachable empty-code guard in `SpokenMarkdown.kt`, documenting
+  `CODE_WHITE_SPACE` and extracting `endsALongEnoughClause` with validation in `maskedForCuts` in `TextPieces.kt` are
+  behavior-preserving refactorings
+- 2026-12-19T21:54:39Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, regression run
+  of `P3`: none, documentation formatting only; pre-existing unwrapped lines outside the unit in `README.md` and
+  `docs/reading-markdown.md` stay untouched so the bugfix diff stays scoped to the unit as `plan.md` requires
+- 2026-12-19T21:54:40Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, fixed findings
+  `P3`, `C5`, `C6` and `C7` from the full review of `8fb63b6`, accepted by the definition of the orchestrator. C5, C6
+  and C7 (`5646a61`): removed the unreachable empty-code guard in `SpokenMarkdown.kt`, added a comment on
+  `CODE_WHITE_SPACE` in `TextPieces.kt`, moved `CodeMark` bounds validation into `maskedForCuts`, and restored
+  `endsALongEnoughClause` taking both texts with all lines within 120 characters. P3 (`7c54314`): restored the two
+  unrelated emoji lines in `docs/reading-markdown.md` so the diff against `eadd6bd` touches only "Inline code", and
+  recorded above that pre-existing unwrapped lines outside the unit in `README.md` and `docs/reading-markdown.md` stay
+  untouched. Updated `plan.md` to match. On `5646a61`, `./gradlew test --rerun` passed with the speech and aligner
+  models in place (634 tests in `core`, 0 failed, 7 measurement tests skipped; 539 tests in the plugin, 0 failed,
+  `RealModelDownloadTest` skipped) and `./gradlew buildPlugin` succeeded. Status stays `in-progress`
 
 ## Amendments
