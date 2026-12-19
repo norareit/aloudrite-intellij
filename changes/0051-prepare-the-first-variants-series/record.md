@@ -40,5 +40,11 @@ timestamp: 2026-12-18T16:45:07Z
   read-only and the home, as the developer's uid, while no run of the sandbox of this project is under way. The series
   is then started with `npx agentrite variants 0049 variants/set.json`, and scored with `harness-usage units > <file>`
   and `npx agentrite score-variants 0049 variants/set.json variants/scoring.json --usage <file>`. The status is `draft`
+- 2026-12-19T00:51:11Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` in full
+  at `14cbb314efd2ce14b1d70db47cabf732f76c131f`. Findings F1, F2, F3 and F4 are in
+  `.reviews/0051-prepare-the-first-variants-series/spec-review-2026-12-19T005043Z-openai-gpt-6.3-astra.md`. The
+  installation, refresh, series and scoring were not run. I could not check live logins and model access, the planner’s
+  exit without a plan, downloads and model discovery in a filled home, the scoring clone’s Gradle run or future usage
+  rows for 0049.
 
 ## Amendments
