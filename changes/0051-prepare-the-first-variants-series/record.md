@@ -62,5 +62,12 @@ timestamp: 2026-12-18T16:45:07Z
   The review is in
   `.reviews/0051-prepare-the-first-variants-series/spec-review-2026-12-19T005822Z-openai-gpt-6.3-astra.md`.
 - 2026-12-19T01:02:06Z [human] approved the spec. The status is `approved`
+- 2026-12-19T11:50:44Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote `plan.md` against `73c4b0b`. Every
+  task traces to a requirement and R1 to R8 each have a task. The plan schedules no tests, since the unit adds no code.
+  It was written in the sandbox, where neither the checkout of the extension nor Docker nor the homes of the variants
+  can be reached, so what it says of them is taken from the spec and this record and was not checked, and its commands
+  for them were not run. Blocker for a run of the orchestrator in the sandbox: the spec has the work done on the host,
+  so the step of the implementer cannot do it there. The human is asked to have the implementer run on the host. The
+  status stays `approved`
 
 ## Amendments
