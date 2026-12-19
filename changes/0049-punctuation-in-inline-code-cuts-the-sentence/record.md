@@ -104,5 +104,6 @@ timestamp: 2026-12-15T11:54:34Z
   `S1`, `C1` and `C2` as well as `S2` and `C3`. On `ee71957`, `./gradlew test --rerun` passed with the speech and
   aligner models in place (634 tests in `core`, 0 failed, 7 measurement tests skipped; 539 tests in the plugin, 0
   failed, `RealModelDownloadTest` skipped) and `./gradlew buildPlugin` succeeded. Status stays `in-progress`
+- 2026-12-19T21:46:31Z [human] on the variant `neon-junie-3`, decided the proposed decline of `C4`: declined
 
 ## Amendments
