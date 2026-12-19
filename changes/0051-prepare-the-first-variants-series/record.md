@@ -1,6 +1,6 @@
 ---
 kind: feature
-status: in-progress
+status: implemented
 timestamp: 2026-12-18T16:45:07Z
 ---
 
@@ -130,5 +130,6 @@ timestamp: 2026-12-18T16:45:07Z
   `.reviews/0051-prepare-the-first-variants-series/review-2026-12-19T122947Z-openai-gpt-6.2-sol.md`. Did not run Gradle,
   the live series or scoring, or verify sandbox installation, cache reuse, model discovery, harness access, the no-plan
   planner exit or future usage rows
+- 2026-12-19T12:32:20Z [human] set the unit to implemented, on the review at `db62b2a`. The status is `implemented`
 
 ## Amendments
