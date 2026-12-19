@@ -160,12 +160,10 @@ holds every kind below in a section of its own. Listen to that file again to che
   symbols of three bytes do reach the engine: ⚓ is read as "anchor", ✓ is silent, ❤ is read as "red heart".
 - **Open:** whether all emoji and symbols are made alike, and how. Whether the characters above U+FFFF are read was
   answered in unit 0035: they are.
-- **Now:** since unit 0035, a character above U+FFFF reaches eSpeak NG as it stands in the file, as piper-phonemize
-  1.6.1
+- **Now:** since unit 0035, a character above U+FFFF reaches eSpeak NG as it stands in the file, as piper-phonemize 1.6.1
   reads the text as UTF-16 and hands it eSpeak NG as UTF-8, and is read as eSpeak NG reads it: by its name where its
   data has one, as "grinning face" for 😀, and as "letter" with the digits of its code point where it has none, as
-  "letter 2 0 0 0 0" for U+20000. The Markdown is parsed with the characters as they stand, so four emoji at the start
-  of
+  "letter 2 0 0 0 0" for U+20000. The Markdown is parsed with the characters as they stand, so four emoji at the start of
   a line are still a paragraph and not an indented code block. Each such character is a word of its own for the
   highlight, which falls on it as on any other word. Symbols of three bytes are read as before.
 
