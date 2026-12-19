@@ -76,10 +76,10 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 - [x] Make the change in `PlacedPart.kt`, `SpokenMarkdown.kt`, `TextPieces.kt`, `ReadingSegments.kt` and `Sentences.kt`
   as the approach says, with the comments on the two cuts in `TextPieces.kt` saying that inline code is passed over. Run
   `./gradlew :core:test`, see every test pass with no existing test changed, and commit (R1, R2, R3)
-- [ ] In `README.md`, in the paragraph that begins "What a press reads depends on", after the sentence that says what a
+- [x] In `README.md`, in the paragraph that begins "What a press reads depends on", after the sentence that says what a
   sentence is, add that a character inside inline code ends no sentence and no clause, so that a sentence runs through
   the code (R5)
-- [ ] In `docs/reading-markdown.md`, under "Inline code", add to the "Now" entry that a character inside the code ends
+- [x] In `docs/reading-markdown.md`, under "Inline code", add to the "Now" entry that a character inside the code ends
   no sentence and no clause, and that the code is handed over whole unless it is too long for one piece. Leave
   the rest of both documents as it is, and commit the two (R5)
 
@@ -96,4 +96,4 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 
 - [x] `bugfix-0049 Test that inline code ends no sentence and no clause`: the tests, of which those named above fail
 - [x] `bugfix-0049 Pass over inline code in the cuts`: the code
-- [ ] `bugfix-0049 Describe that inline code ends no sentence and no clause`: `README.md` and `docs/reading-markdown.md`
+- [x] `bugfix-0049 Describe that inline code ends no sentence and no clause`: `README.md` and `docs/reading-markdown.md`

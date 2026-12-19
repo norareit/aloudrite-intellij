@@ -46,7 +46,8 @@ itself is never changed.
 What a press reads depends on the text of the file in the tab. With a selection that is not empty, a press reads what the
 selection covers and nothing else. With no selection, it reads from the beginning of the sentence the caret is in to the
 end of the file, a sentence being one as the plugin cuts the words that are read, without the cut at a comma, colon or
-semicolon. A caret in text that is not read, such as the `#` of a heading, the address of a link or the white space
+semicolon. A character inside inline code ends no sentence and no clause, so that a sentence runs through the code. A
+caret in text that is not read, such as the `#` of a heading, the address of a link or the white space
 between two sentences, starts the reading at the sentence of the next words that are read, and a caret after the last
 word, at the start of the file, or in front matter before the first sentence, reads the whole file. A file that is shown
 only as a preview, without its text, has no caret and is read whole. The part is chosen in the Markdown of the whole file, so
