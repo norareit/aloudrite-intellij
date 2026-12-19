@@ -127,5 +127,9 @@ timestamp: 2026-12-15T11:54:34Z
   untouched. Updated `plan.md` to match. On `5646a61`, `./gradlew test --rerun` passed with the speech and aligner
   models in place (634 tests in `core`, 0 failed, 7 measurement tests skipped; 539 tests in the plugin, 0 failed,
   `RealModelDownloadTest` skipped) and `./gradlew buildPlugin` succeeded. Status stays `in-progress`
+- 2026-12-19T21:56:48Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `neon-junie-3`, reviewed
+  the unit at `236d261` as a delta review from `8fb63b6`. Returned `P4`. Blocking findings: none. The findings are in
+  `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T215648Z-anthropic-claude-opus-5-5.md`.
+  Did not verify the highlights or the start from the caret in a running IDE
 
 ## Amendments
