@@ -138,5 +138,9 @@ timestamp: 2026-12-15T11:54:34Z
   `piecesAtSentencesAndBlocks` as what scans the masked copy in `plan.md` and added the review task. No code, tests, or
   product documentation changed since `5646a61` (verified earlier with `./gradlew test --rerun` and
   `./gradlew buildPlugin`). Status stays `in-progress`
+- 2026-12-19T22:02:16Z [Antigravity CLI, google/gemini-4-neon] as the reviewer, on the variant `neon-junie-3`, reviewed
+  the unit at `6600d5a` as a full review. Returned no findings. Blocking findings: none. The findings are in
+  `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T220152Z-google-gemini-4-neon.md`.
+  Did not verify the highlights or the start from the caret in a running IDE
 
 ## Amendments
