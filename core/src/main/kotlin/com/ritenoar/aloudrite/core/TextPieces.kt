@@ -36,6 +36,11 @@ fun sentencesOf(text: String, code: List<CodeMark> = emptyList()): List<String> 
     piecesAtSentencesAndBlocks(text, code, cutsAtClauses = false)
 
 private fun piecesAtSentencesAndBlocks(text: String, code: List<CodeMark>, cutsAtClauses: Boolean): List<String> {
+    for (mark in code) {
+        require(mark.end <= text.length) {
+            "Code mark ${mark.start}..<${mark.end} extends past text of length ${text.length}"
+        }
+    }
     val scanned = maskedForCuts(text, code)
     val pieces = mutableListOf<String>()
     var pieceStart = 0
@@ -64,9 +69,9 @@ private fun maskedForCuts(text: String, code: List<CodeMark>): String {
     if (code.isEmpty()) return text
     val characters = text.toCharArray()
     for (mark in code) {
-        val from = maxOf(mark.start, 0)
-        val to = minOf(mark.end, characters.size)
-        if (from < to) characters.fill(CODE_PLACEHOLDER, from, to)
+        for (i in mark.start until mark.end) {
+            characters[i] = if (characters[i].isWhitespace()) ' ' else CODE_PLACEHOLDER
+        }
     }
     return String(characters)
 }

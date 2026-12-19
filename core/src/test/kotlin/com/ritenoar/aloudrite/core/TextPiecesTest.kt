@@ -2,6 +2,7 @@ package com.ritenoar.aloudrite.core
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -155,6 +156,21 @@ class TextPiecesTest {
         val text = " Start. Middle, but long enough to need a cut here, and here; and there\n\nEnd "
 
         assertEquals(text, sentencesOf(text).joinToString(""))
+    }
+
+    @Test
+    fun anInvalidCodeMarkIsRejected() {
+        assertThrows(IllegalArgumentException::class.java) { CodeMark(-1, 3) }
+        assertThrows(IllegalArgumentException::class.java) { CodeMark(4, 2) }
+    }
+
+    @Test
+    fun aCodeMarkPastTheEndOfTheTextIsRejected() {
+        val mark = listOf(CodeMark(0, 6))
+
+        assertThrows(IllegalArgumentException::class.java) { piecesOf("short", mark) }
+        assertThrows(IllegalArgumentException::class.java) { sentencesOf("short", mark) }
+        assertThrows(IllegalArgumentException::class.java) { pieceRangesOf("short", mark) }
     }
 
     private fun piecesOfChecked(text: String): List<String> {

@@ -16,7 +16,13 @@ data class NumberedItem(
 data class NumberMark(val start: Int, val end: Int, val item: NumberedItem)
 
 // The characters of the words that are inline code, from start up to and not including end
-data class CodeMark(val start: Int, val end: Int)
+data class CodeMark(val start: Int, val end: Int) {
+    init {
+        require(start in 0..end) { "Code mark $start..<$end is invalid" }
+    }
+
+    fun shiftedBy(offset: Int) = CodeMark(start + offset, end + offset)
+}
 
 // What a reading is made of, as SpokenPart is, with where in the Markdown of the whole file, front matter included, each
 // thing came from, so that a part of the file can be chosen before the words are made into what the engine is given
@@ -47,7 +53,7 @@ data class PlacedWords(
         standsForBlock ?: more.standsForBlock,
         numbers + more.numbers.map { it.copy(start = it.start + text.length, end = it.end + text.length) },
         if (ends == null && more.ends == null) null else List(text.length) { endOf(it) } + List(more.text.length) { more.endOf(it) },
-        code + more.code.map { it.copy(start = it.start + text.length, end = it.end + text.length) },
+        code + more.code.map { it.shiftedBy(text.length) },
     )
 
     // The characters from start up to and not including end, whose number marks are those that lie within them and whose

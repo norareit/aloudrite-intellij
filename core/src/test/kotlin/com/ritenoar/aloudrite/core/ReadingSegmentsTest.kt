@@ -431,4 +431,12 @@ class ReadingSegmentsTest {
         assertEquals(listOf("Open ", "README.md", ", then wait."), piecesIn(segments))
         assertEquals(listOf(markdown), sentencesIn(markdown, segments))
     }
+
+    @Test
+    fun aSentenceEndBeforeInlineCodeStartingWithASpaceStillEndsTheSentence() {
+        val markdown = "Open `README.md`.` Then` go."
+        val segments = segmentsOf(markdown)
+
+        assertEquals(listOf("Open `README.md`.", "Then` go."), sentencesIn(markdown, segments))
+    }
 }

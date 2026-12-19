@@ -313,4 +313,11 @@ class PartOfTheFileTest {
             heard(markdown, caretIn(markdown, "file")),
         )
     }
+
+    @Test
+    fun aCaretInInlineCodeStartingWithASpaceAfterAFullStopStartsAtThatSentence() {
+        val markdown = "Intro.\n\nOpen `README.md`.` Then` go."
+
+        assertEquals("Then| go.", heard(markdown, caretIn(markdown, "Then")))
+    }
 }

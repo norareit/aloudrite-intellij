@@ -61,5 +61,15 @@ timestamp: 2026-12-15T11:54:34Z
   at `d1d9bfd` as a full review. Returned `S1`, `C1` and `C2`. Blocking findings: `S1`, `C1`, `C2`. The findings are in
   `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T192737Z-openai-gpt-6.2-sol.md`.
   Did not verify the highlights or caret start in a running IDE
+- 2026-12-19T19:33:56Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, fixed findings
+  `S1`, `C1` and `C2` from the review of `d1d9bfd`, accepted by the definition of the orchestrator. S1: `maskedForCuts`
+  in `TextPieces.kt` now replaces whitespace inside inline code with a space instead of a letter so that a sentence end
+  directly before inline code starting with whitespace still ends the sentence, with regression tests for the highlight
+  range in `ReadingSegmentsTest.kt` and the caret start in `PartOfTheFileTest.kt`. C1: added `CodeMark.shiftedBy` in
+  `PlacedPart.kt` and used it in both `PlacedWords.plus` and `Sentences.kt`. C2: `CodeMark` now rejects negative or
+  inverted bounds at construction, `piecesAtSentencesAndBlocks` rejects marks extending past the text, and
+  `maskedForCuts` no longer clamps ranges, with tests in `TextPiecesTest.kt`. `./gradlew test --rerun` passed with the
+  speech and aligner models in place (631 tests in `core`, 0 failed, 7 measurement tests skipped; 539 tests in the
+  plugin, 0 failed, `RealModelDownloadTest` skipped) and `./gradlew buildPlugin` succeeded. Status stays `in-progress`
 
 ## Amendments

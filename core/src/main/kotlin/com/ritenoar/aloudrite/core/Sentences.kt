@@ -24,7 +24,7 @@ internal fun sentenceStartsOf(parts: List<PlacedPart>, blockParts: List<Int>): L
     var passed = 0
     for (part in words) {
         part.numbers.forEach { numberStarts += (passed + it.start)..(passed + it.end) }
-        part.code.forEach { code += CodeMark(passed + it.start, passed + it.end) }
+        part.code.forEach { code += it.shiftedBy(passed) }
         passed += part.text.length
     }
     return sentencesOf(joined, code)
