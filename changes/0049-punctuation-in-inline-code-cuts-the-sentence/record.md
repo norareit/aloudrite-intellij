@@ -57,5 +57,9 @@ timestamp: 2026-12-15T11:54:34Z
   (0 failed, `RealModelDownloadTest` skipped), and `./gradlew buildPlugin` succeeded. Did not run `./gradlew runIde` in
   the sandbox; the steps to reproduce in the spec are left for the developer to check in the IDE on Linux x64. Status
   stays `in-progress`
+- 2026-12-19T19:28:18Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, on the variant `neon-junie-3`, reviewed the unit
+  at `d1d9bfd` as a full review. Returned `S1`, `C1` and `C2`. Blocking findings: `S1`, `C1`, `C2`. The findings are in
+  `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T192737Z-openai-gpt-6.2-sol.md`.
+  Did not verify the highlights or caret start in a running IDE
 
 ## Amendments
