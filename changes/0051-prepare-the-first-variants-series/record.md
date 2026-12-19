@@ -46,5 +46,16 @@ timestamp: 2026-12-18T16:45:07Z
   installation, refresh, series and scoring were not run. I could not check live logins and model access, the planner’s
   exit without a plan, downloads and model discovery in a filled home, the scoring clone’s Gradle run or future usage
   rows for 0049.
+- 2026-12-19T00:57:39Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, checked the four findings of the spec
+  review of `14cbb31` against the extension at `c986f61` and the host, found each to hold, and fixed them in `spec.md`,
+  asked by the developer to process them. F1: the usage is exported with `harness-usage units --since <time>`, for a
+  time at or before the start of the series, since without `--since` the command prints its help and ends with 2. The
+  decision on the scoring by hand says so, and the two commands at the end of the entry of 2026-12-18T16:56:40Z are read
+  with it. The README of the extension gives the command without `--since`, which is left to the extension. F2: the
+  decision on the variants says that they are those of the set file of the extension at `c986f61`, the four cloud models
+  of a first series that ran with seven, and names the three left out. F3: BTR3 no longer points to commands the spec
+  does not hold, and keeps its number. F4: R4 names no path. The counterparts are the one set file of the extension and
+  the two definitions it names, `variants/set.json`, `variants/plan.json` and `variants/build.json` there, for the plan.
+  The spec has 2029 words, against 1958 before. The status is `draft`
 
 ## Amendments

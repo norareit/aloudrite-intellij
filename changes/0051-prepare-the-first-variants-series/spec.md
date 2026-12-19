@@ -34,8 +34,8 @@ On 2026-12-18 the project is not ready:
 3. What `npx agentrite refresh` writes for R1 and R2 is committed with them: after a refresh the project has no
    change that is not committed.
 4. The project commits a set file and the two definitions of the orchestrator it names, each with the content of its
-   counterpart in the extension's repository at `c986f61` (`variants/set.json`, `variants/plan.json` and
-   `variants/build.json` there), but for the paths the set file names where they differ here:
+   counterpart in the extension's repository at `c986f61`, its one set file and the two definitions that set file
+   names, but for the paths the set file names where they differ here:
     - The definition that plans has the planner on `claude` with `claude-opus-5-5` at `medium`
     - The definition that builds has up to 3 rounds, until a review has no findings, of the implementer and then the
       reviewer on `opencode` with `openai/gpt-6.2-sol` at `high`
@@ -83,16 +83,19 @@ On 2026-12-18 the project is not ready:
   `variants` command once for unit 0049 with the set file of R4, and scoring with the scoring file of R5 afterwards.
   The requirements hold for that series. R7 holds for those four variants of 0049 on that machine at the moment the
   command is given: a variant of another name or of another unit has another home, which this unit does not fill.
-- The four variants are those of the set the first series ran with, in agentrite-variants, by the developer's
-  decision. All four are cloud models. The harnesses `claude`, `opencode` and `junie`, which the set and the scoring
-  file use, are in `harnesses` of `agentrite.json` already.
+- The four variants are those of the extension's set file at `c986f61`, by the developer's decision: the four cloud
+  models of the first series in agentrite-variants, which ran with seven variants. The other three, `inkling-2-mini`,
+  `qwen-4-35b` and `qwen-3-8-27b`, are not in that set file and not in this series. The harnesses `claude`, `opencode`
+  and `junie`, which the set and the scoring file use, are in `harnesses` of `agentrite.json` already.
 - The weights and the criteria of R5 are those the developer scored the first series with, by the developer's
   decision, so that the two series are scored alike. Only `checks` differs, as this project has no `npm test`.
   Rejected was the extension's default scoring file, which weighs neither `tokens` nor `cost` and has two judged
   criteria.
 - With weights on `tokens` and `cost`, a scoring without `--usage` is refused, so the set has no step of `after` that
   scores. The developer gives the scoring by hand once the variants have ended, with the output of
-  `harness-usage units` as the file of `--usage`. `harness-usage` is on the host.
+  `harness-usage units --since <time>` as the file of `--usage`, for a time at or before the start of the series.
+  Without `--since` that command prints its help and ends with 2, though the extension's README gives it so.
+  `harness-usage` is on the host.
 - The set has no lane. The sandbox gives each container 8 GB and 6 CPUs, and the host has 91 GB and 32 threads, so
   four variants run side by side.
 - Everything this unit commits is on `master` before the series starts. The scoring role must be named at the commit
@@ -144,6 +147,6 @@ On 2026-12-18 the project is not ready:
    scoring role a second time
 3. A second scoring file without weights on `tokens` and `cost`, and a step of `after` in the set that scores with
    it, so that a first ranking is there when the series ends. It costs a second file whose criteria have to stay
-   those of the first, and a run of the scoring role that the scoring by hand repeats. Without it the developer gives
-   the two commands above after the series
+   those of the first, and a run of the scoring role that the scoring by hand repeats. Without it the developer exports
+   the usage and gives the scoring by hand after the series, as the decisions say
 4. BTR4: taken, now R6
