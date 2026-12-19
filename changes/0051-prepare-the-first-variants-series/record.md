@@ -69,5 +69,8 @@ timestamp: 2026-12-18T16:45:07Z
   for them were not run. Blocker for a run of the orchestrator in the sandbox: the spec has the work done on the host,
   so the step of the implementer cannot do it there. The human is asked to have the implementer run on the host. The
   status stays `approved`
+- 2026-12-19T11:53:59Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, began the work, on the host in the
+  developer's checkout with the unit's branch checked out at `c2fc40d`, as the planner asked. The status is
+  `in-progress`
 
 ## Amendments
