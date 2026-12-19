@@ -92,5 +92,38 @@ timestamp: 2026-12-18T16:45:07Z
   here. `diff` against the extension's files at `c986f61` printed nothing for the three, and read against the bullets of
   R4 every value is as R4 gives it. Wrote `variants/scoring.json` with the content of the JSON block of R5, taken from
   `spec.md` without its indentation. The four files parse as JSON
+- 2026-12-19T11:56:23Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, prepared the copy of R7:
+  `docker volume inspect` found the volume `aloudrite-intellij-sandbox_agent-home`, `docker ps --filter volume=` of it
+  listed no container, the disk of `/home/stef/.local/share` had 687 GB free, and
+  `/home/stef/.local/share/agentrite/aloudrite-intellij/variants` did not exist, so none of the four homes held
+  anything. The kit's `container/sandbox.sh` gives a variant's home as `variants/<branch>` in `<data>/agentrite/<name>`,
+  as the plan has it
+- 2026-12-19T11:56:23Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, filled the homes of `sonnet`,
+  `opus`, `sol` and `neon` of 0049, one after the other, each made with `mkdir -p` first and filled by the plan's
+  script, with no run of this project's sandbox started meanwhile. Copied to each, at the path it has in the volume:
+  `.local/share/aloudrite/kokoro-int8-multi-lang-v1_0`, 377 files and 189882497 bytes,
+  `.local/share/aloudrite/kokoro-multi-lang-v1_0`, 377 files and 401239297 bytes,
+  `.local/share/aloudrite/english-mfa-v3.1.0`, 8 files and 51887069 bytes, `.gradle/caches`, 16768 files and 23110077047
+  bytes, and `.gradle/wrapper`, 719 files and 170459142 bytes. In all four homes the script printed the same number of
+  files and the same bytes for the copy as for its source, for each of the five directories, so no copy was made again.
+  `find <home> ! -uid 1000` printed nothing for each home, and `du -sh` gave 23G for each. The disk had 598 GB free
+  afterwards. The homes are outside the checkout, and `git status --porcelain` shows nothing of them
+- 2026-12-19T11:56:23Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, of what the spec lists as not
+  verified, the work settled two points. What a refresh writes is in the entry on the refresh. The agent's uid in the
+  container is the developer's: `id` in a container of the image `aloudrite-intellij-sandbox` run as `1000:1000`, the
+  developer's uid and gid, gave `uid=1000(agent) gid=1000(agent)`. That `npm ci` installs the tarball was seen on the
+  host only, in the checkout, and not in a clone in the sandbox. The other points stay open, as no sandbox was started
+  and no suite of Gradle was run: that a build in a filled home downloads nothing, that the tests find the models there,
+  that `./gradlew test` passes in the clone of `checks`, that the three harnesses are logged in and reach their models,
+  and that the step that plans ends with 0 for a bug that needs no plan
+- 2026-12-19T11:56:23Z [Claude Code, anthropic/claude-fable-5-2] as the implementer, ran the checks of the plan's
+  "Verification" on the tree of `5eb21d4` with the plan ticked and these entries not yet committed. `npm ci` ended with
+  0, left `git status --porcelain` empty and installed agentrite-variants 1.0.0. The tarball was added in `44cf0d2` of
+  this branch. `npx agentrite roles` listed `scorer` after the six roles. `npx agentrite refresh` ended with 0 and left
+  `git status --porcelain` empty. `diff` of `variants/set.json`, `variants/plan.json` and `variants/build.json` against
+  the extension at `c986f61` printed nothing. `variants/scoring.json` was read line for line against the block of R5 and
+  parses as JSON. `npx agentrite wrap --check` passed on `AGENTS.md` and the unit's three documents.
+  `npm run check-changes` passed. No suite of Gradle was run, as the spec decides, and neither `variants` nor
+  `score-variants` was given. The unit is ready for review, which the human runs
 
 ## Amendments

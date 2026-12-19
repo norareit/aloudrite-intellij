@@ -69,13 +69,13 @@ the requirements.
 - [x] Write `variants/scoring.json` with exactly the content R5 gives, without the indentation of the list it stands in
   there (R5)
 - [x] Commit the four files as the second commit point
-- [ ] Prepare the copy. Check that `docker volume inspect aloudrite-intellij-sandbox_agent-home` finds the volume, since
+- [x] Prepare the copy. Check that `docker volume inspect aloudrite-intellij-sandbox_agent-home` finds the volume, since
   Docker makes an empty one for a name it does not know, that
   `docker ps --filter volume=aloudrite-intellij-sandbox_agent-home` lists no container, that the disk of `<data>` has at
   least 100 GB free, and that none of the four homes holds one of the five directories. Where a container runs, wait for
   it or ask the developer, and stop none. Where a home holds one of the directories, ask the developer before removing
   anything (R7)
-- [ ] Fill the four homes, one after the other, with no run of this project's sandbox started meanwhile. Make each home
+- [x] Fill the four homes, one after the other, with no run of this project's sandbox started meanwhile. Make each home
   with `mkdir -p` as the developer first, since Docker would make it as root. Then copy with the script below (R7)
 
   ```bash
@@ -95,33 +95,33 @@ the requirements.
       done'
   ```
 
-- [ ] Compare the printed lines: for each of the five directories of each home, the number of files and the bytes of
+- [x] Compare the printed lines: for each of the five directories of each home, the number of files and the bytes of
   `/target` are those of `/source`. Check that `find "$home" ! -uid "$(id -u)"` prints nothing. Where a copy differs,
   remove that directory of that home alone and copy it again (R7)
-- [ ] Log in `record.md` the five directories copied, with the number of files and the bytes of each, and the size of
+- [x] Log in `record.md` the five directories copied, with the number of files and the bytes of each, and the size of
   each home as `du -sh` gives it (R7)
-- [ ] Log in `record.md` which of the points the spec lists as not verified were settled by the work, and how, and that
+- [x] Log in `record.md` which of the points the spec lists as not verified were settled by the work, and how, and that
   the others stay open
-- [ ] Run the checks under "Verification", log what they reported, and commit the documents as the last commit point
+- [x] Run the checks under "Verification", log what they reported, and commit the documents as the last commit point
   (R8)
 
 ## Verification
 
-- [ ] `npm ci` ends with 0 and leaves `git status --porcelain` empty, and `node_modules/agentrite-variants/package.json`
+- [x] `npm ci` ends with 0 and leaves `git status --porcelain` empty, and `node_modules/agentrite-variants/package.json`
   gives version 1.0.0 (R1)
-- [ ] `git log -1 --format=%H -- vendor/agentrite-variants-1.0.0.tgz` gives a commit of this branch, and `record.md`
+- [x] `git log -1 --format=%H -- vendor/agentrite-variants-1.0.0.tgz` gives a commit of this branch, and `record.md`
   names the commit of the extension (R1)
-- [ ] `npx agentrite roles` lists `scorer` beside the six roles (R2)
-- [ ] After the first two commit points, `npx agentrite refresh` ends with 0, which it does not for an extension at
+- [x] `npx agentrite roles` lists `scorer` beside the six roles (R2)
+- [x] After the first two commit points, `npx agentrite refresh` ends with 0, which it does not for an extension at
   fault, and leaves `git status --porcelain` empty (R1, R3)
-- [ ] `diff <(git -C <extension> show c986f61:variants/<file>) variants/<file>` prints nothing for `plan.json` and
+- [x] `diff <(git -C <extension> show c986f61:variants/<file>) variants/<file>` prints nothing for `plan.json` and
   `build.json`, and for `set.json` nothing but paths (R4)
-- [ ] `variants/scoring.json` is the JSON block of R5 line for line, and parses as JSON (R5)
-- [ ] The paragraph in `AGENTS.md` says each thing R6 lists, and `npx agentrite wrap --check` passes on the Markdown
+- [x] `variants/scoring.json` is the JSON block of R5 line for line, and parses as JSON (R5)
+- [x] The paragraph in `AGENTS.md` says each thing R6 lists, and `npx agentrite wrap --check` passes on the Markdown
   files the unit changed (R6)
-- [ ] The counts, bytes and owner of the copies are as the tasks compare them, in all four homes, and
+- [x] The counts, bytes and owner of the copies are as the tasks compare them, in all four homes, and
   `git status --porcelain` shows nothing of them (R7)
-- [ ] `npm run check-changes` passes on the final commit (R8)
+- [x] `npm run check-changes` passes on the final commit (R8)
 
 No suite of Gradle is run, as the spec decides. The `variants` and `score-variants` commands are not given either, since
 the series is the developer's.
@@ -131,4 +131,4 @@ the series is the developer's.
 - [x] The extension installed and named, the role, what the refresh wrote, the paragraph in `AGENTS.md` and the record's
   entries on them, in one commit
 - [x] The set file, the two definitions and the scoring file
-- [ ] The record of the copies and of the checks, with the plan ticked
+- [x] The record of the copies and of the checks, with the plan ticked
