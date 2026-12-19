@@ -98,7 +98,7 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 - [x] From the delta review of `f6806e8` (`S2`): mask white space inside inline code to a nonbreaking space (`\u00a0`)
   in `TextPieces.kt` so it preserves sentence ends before code without letting `holdsABlankLine` treat code white space
   as a blank line, and verify all tests pass
-- [ ] From the delta review of `f6806e8` (`C3`): rename the mask loop variable `i` to `index` in `TextPieces.kt` in a
+- [x] From the delta review of `f6806e8` (`C3`): rename the mask loop variable `i` to `index` in `TextPieces.kt` in a
   separate refactoring commit
 
 ## Verification

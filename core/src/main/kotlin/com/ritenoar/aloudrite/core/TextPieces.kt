@@ -70,8 +70,8 @@ private fun maskedForCuts(text: String, code: List<CodeMark>): String {
     if (code.isEmpty()) return text
     val characters = text.toCharArray()
     for (mark in code) {
-        for (i in mark.start until mark.end) {
-            characters[i] = if (characters[i].isWhitespace()) CODE_WHITE_SPACE else CODE_PLACEHOLDER
+        for (index in mark.start until mark.end) {
+            characters[index] = if (characters[index].isWhitespace()) CODE_WHITE_SPACE else CODE_PLACEHOLDER
         }
     }
     return String(characters)
