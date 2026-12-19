@@ -85,11 +85,11 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 
 ## Verification
 
-- [ ] `./gradlew test` passes, with the models in their folders, so that the tests with the real engine run. Only the
+- [x] `./gradlew test` passes, with the models in their folders, so that the tests with the real engine run. Only the
   measurements and `RealModelDownloadTest`, which environment variables switch on, are skipped
-- [ ] `./gradlew buildPlugin` succeeds
-- [ ] `npm run check-changes` passes after the last commit
-- [ ] The steps to reproduce in the spec, which were never tried in the IDE, are handed to the developer as a check for
+- [x] `./gradlew buildPlugin` succeeds
+- [x] `npm run check-changes` passes after the last commit
+- [x] The steps to reproduce in the spec, which were never tried in the IDE, are handed to the developer as a check for
   after the run, since the sandbox cannot run `./gradlew runIde`. Linux x64 is enough
 
 ## Commit Points
