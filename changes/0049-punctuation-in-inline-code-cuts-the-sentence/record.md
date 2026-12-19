@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: in-progress
+status: implemented
 timestamp: 2026-12-15T11:54:34Z
 ---
 
@@ -147,5 +147,6 @@ timestamp: 2026-12-15T11:54:34Z
   are in
   `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T220315Z-google-gemini-4-neon.md`.
   Did not verify the highlights or the start from the caret in a running IDE
+- 2026-12-19T23:55:53Z [human] set the unit to implemented, on the review at `2c47ad8`. The status is `implemented`
 
 ## Amendments
