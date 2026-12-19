@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: approved
+status: in-progress
 timestamp: 2026-12-15T11:54:34Z
 ---
 
@@ -43,5 +43,7 @@ timestamp: 2026-12-15T11:54:34Z
   the fix takes regression tests, a change in five files and two descriptions. Tried the approach on that tree and took
   it out again: the three sentences of the spec came out as it asks, and the existing tests of both modules passed
   unchanged with the models in place. The status stays `approved`
+- 2026-12-19T19:13:25Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, began the work.
+  The status is `in-progress`
 
 ## Amendments

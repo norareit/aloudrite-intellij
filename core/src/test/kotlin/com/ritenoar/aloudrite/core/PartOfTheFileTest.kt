@@ -282,4 +282,35 @@ class PartOfTheFileTest {
         assertEquals("After.", heard(code, PlaceInTheText.Caret(code.indexOf("```\n\n") + 3)))
         assertEquals("After.", heard(table, PlaceInTheText.Caret(table.indexOf("2 |") + 3)))
     }
+
+    @Test
+    fun aCaretAfterInlineCodeWithAQuestionMarkStartsAtTheSentenceBeforeTheCode() {
+        val markdown = "Intro.\n\nCall `isReady?` and then wait for the answer before you go on."
+
+        assertEquals(
+            "Call |isReady?| and then wait for the answer before you go on.",
+            heard(markdown, caretIn(markdown, "wait")),
+        )
+    }
+
+    @Test
+    fun aCaretAfterInlineCodeWithFullStopsStartsAtTheSentenceBeforeTheCode() {
+        val markdown = "Intro.\n\nUse `a.b. c` here and then go on with the rest of the sentence."
+
+        assertEquals(
+            "Use |a.b. c| here and then go on with the rest of the sentence.",
+            heard(markdown, caretIn(markdown, "then")),
+        )
+    }
+
+    @Test
+    fun aCaretAfterLongInlineCodeWithCommasStartsAtTheSentenceBeforeTheCode() {
+        val markdown =
+            "Intro.\n\nWrite `foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)` in the file and go on."
+
+        assertEquals(
+            "Write |foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)| in the file and go on.",
+            heard(markdown, caretIn(markdown, "file")),
+        )
+    }
 }

@@ -18,6 +18,9 @@ class ReadingSegmentsTest {
         segments.segments.flatMap { segment -> segment.words.map { markdown.substring(it.sentence.start, it.sentence.end) } }
             .distinct()
 
+    private fun piecesIn(segments: ReadingSegments): List<String> =
+        segments.spoken.filterIsInstance<Words>().map { it.text }
+
     private fun placeOf(markdown: String, text: String, from: Int = 0): SourceRange {
         val start = markdown.indexOf(text, from)
         check(start >= 0) { "\"$text\" is not in the Markdown" }
@@ -300,5 +303,132 @@ class ReadingSegmentsTest {
 
         assertEquals(listOf("Hello.${emoji}World."), sentencesIn(markdown, fromTheCaret))
         assertEquals(listOf("Before.", "Hello.${emoji}World."), sentencesIn(markdown, whole))
+    }
+
+    @Test
+    fun inlineCodeWithAQuestionMarkIsOnePiece() {
+        val markdown = "Call `isReady?` and then wait for the answer before you go on."
+
+        assertEquals(
+            listOf("Call ", "isReady?", " and then wait for the answer before you go on."),
+            piecesIn(segmentsOf(markdown)),
+        )
+    }
+
+    @Test
+    fun inlineCodeWithAQuestionMarkDoesNotEndTheSentence() {
+        val markdown = "Call `isReady?` and then wait for the answer before you go on."
+
+        assertEquals(listOf(markdown), sentencesIn(markdown, segmentsOf(markdown)))
+    }
+
+    @Test
+    fun inlineCodeWithFullStopsIsOnePiece() {
+        val markdown = "Use `a.b. c` here and then go on with the rest of the sentence."
+
+        assertEquals(
+            listOf("Use ", "a.b. c", " here and then go on with the rest of the sentence."),
+            piecesIn(segmentsOf(markdown)),
+        )
+    }
+
+    @Test
+    fun inlineCodeWithFullStopsDoesNotEndTheSentence() {
+        val markdown = "Use `a.b. c` here and then go on with the rest of the sentence."
+
+        assertEquals(listOf(markdown), sentencesIn(markdown, segmentsOf(markdown)))
+    }
+
+    @Test
+    fun longInlineCodeWithCommasIsOnePiece() {
+        val markdown = "Write `foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)` in the file and go on."
+
+        assertEquals(
+            listOf("Write ", "foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)", " in the file and go on."),
+            piecesIn(segmentsOf(markdown)),
+        )
+    }
+
+    @Test
+    fun longInlineCodeWithCommasDoesNotEndTheSentence() {
+        val markdown = "Write `foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)` in the file and go on."
+
+        assertEquals(listOf(markdown), sentencesIn(markdown, segmentsOf(markdown)))
+    }
+
+    @Test
+    fun inlineCodeAtTheStartOfANumberedListItemKeepsItsNumberAndSentence() {
+        val markdown = "1. `foo? bar` is it. Next."
+        val segments = segmentsOf(markdown)
+
+        assertEquals("1, foo? bar", piecesIn(segments).first())
+        assertEquals(listOf("1. `foo? bar` is it.", "Next."), sentencesIn(markdown, segments))
+    }
+
+    @Test
+    fun inlineCodeAtTheEndOfAListItemKeepsTheAddedFullStopWithoutCuttingTheCode() {
+        val markdown = "- Call `a.b. c`"
+
+        assertEquals(listOf("Call ", "a.b. c."), piecesIn(segmentsOf(markdown)))
+    }
+
+    @Test
+    fun aSelectionInsideInlineCodeWithPunctuationIsOnePiece() {
+        val markdown = "Say `one two. three, four` now."
+        val start = markdown.indexOf("two")
+        val end = markdown.indexOf("three") + "three".length
+
+        assertEquals(listOf("two. three"), piecesIn(segmentsOf(markdown, PlaceInTheText.Selection(start, end))))
+    }
+
+    @Test
+    fun inlineCodeEndingWithAFullStopDoesNotEndTheSentence() {
+        val markdown = "Run `make test.` Then go."
+
+        assertEquals(listOf(markdown), sentencesIn(markdown, segmentsOf(markdown)))
+    }
+
+    @Test
+    fun inlineCodeInsideBracketsWithAQuestionMarkDoesNotEndTheSentence() {
+        val markdown = "Run (`x?`) more."
+
+        assertEquals(listOf(markdown), sentencesIn(markdown, segmentsOf(markdown)))
+    }
+
+    @Test
+    fun inlineCodeWithACloserAfterAFullStopDoesNotEndTheSentence() {
+        val markdown = "Type `say \"yes.\" now` here."
+
+        assertEquals(listOf(markdown), sentencesIn(markdown, segmentsOf(markdown)))
+    }
+
+    @Test
+    fun inlineCodeLongerThanThePieceLimitIsCutAtWhiteSpaceWithinTheLimit() {
+        val code = "ab, ".repeat(150) + "c"
+        val markdown = "`$code`"
+        val pieces = piecesIn(segmentsOf(markdown))
+
+        assertEquals(2, pieces.size)
+        assertEquals(MAXIMUM_PIECE_BYTES, pieces[0].toByteArray(Charsets.UTF_8).size)
+        assertEquals(true, pieces[0].last().isWhitespace())
+        assertEquals(code, pieces.joinToString(""))
+    }
+
+    @Test
+    fun aSentenceEndDirectlyAfterInlineCodeStillEndsTheSentence() {
+        val markdown = "Open `README.md`. Then go."
+        val segments = segmentsOf(markdown)
+
+        assertEquals(listOf("Open ", "README.md", ". ", "Then go."), piecesIn(segments))
+        assertEquals(listOf("Open `README.md`.", "Then go."), sentencesIn(markdown, segments))
+    }
+
+    @Test
+    fun aClauseEndDirectlyAfterInlineCodeStaysWithTheWordsAfterIt() {
+        val markdown = "Open `README.md`, then wait."
+        val segments = segmentsOf(markdown)
+
+        assertEquals(listOf("Open ", "README.md", ", then wait."), piecesIn(segments))
+        assertEquals(listOf(markdown), sentencesIn(markdown, segments))
     }
 }

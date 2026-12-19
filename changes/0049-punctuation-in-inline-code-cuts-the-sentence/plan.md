@@ -51,14 +51,14 @@ asks, and the existing tests of both modules passed without a change to any of t
 The tests go through `whatToRead` and `ReadingSegments` and use nothing that is yet to be written, so that they compile
 and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 
-- [ ] In `ReadingSegmentsTest.kt`, add tests of the three sentences under "Observed behavior" that assert the pieces and
+- [x] In `ReadingSegmentsTest.kt`, add tests of the three sentences under "Observed behavior" that assert the pieces and
   the sentences, each in a test of its own. After the fix, the code is one piece, `isReady?`, `a.b. c` and
   `foo(a, b, ..., t)`, and the whole line is the only sentence. The sentences of `isReady?`, the pieces and the
   sentences of `a.b. c` and the pieces of the long code fail before the fix, and the other two pass (R1, R2, R4)
-- [ ] In `PartOfTheFileTest.kt`, add tests of the same three sentences, each after a paragraph "Intro.", with the caret
+- [x] In `PartOfTheFileTest.kt`, add tests of the same three sentences, each after a paragraph "Intro.", with the caret
   in "wait", "then" and "file", that assert a reading from "Call", "Use" and "Write". The first two fail before the fix,
   and the third passes (R1, R4)
-- [ ] In `ReadingSegmentsTest.kt`, add tests of the code in other places, which fail before the fix:
+- [x] In `ReadingSegmentsTest.kt`, add tests of the code in other places, which fail before the fix:
     - "1. `foo? bar` is it. Next." gives the first piece "1, foo? bar" and the sentences "1. `foo? bar` is it." and
       "Next."
     - the item "- Call `a.b. c`" gives the piece "a.b. c."
@@ -68,10 +68,10 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
     - code of `"ab, "` 150 times and then `c` gives two pieces, the first of 400 bytes, which ends in white space
 
   (R1, R2)
-- [ ] In `ReadingSegmentsTest.kt`, add tests that pass before the fix and after it: "Open `README.md`. Then go." gives
+- [x] In `ReadingSegmentsTest.kt`, add tests that pass before the fix and after it: "Open `README.md`. Then go." gives
   the pieces "Open ", "README.md", ". " and "Then go." and two sentences, and "Open `README.md`, then wait." the pieces
   "Open ", "README.md" and ", then wait." and one sentence (R3)
-- [ ] Run `./gradlew :core:test`, check that exactly the tests named above as failing fail, and commit the tests
+- [x] Run `./gradlew :core:test`, check that exactly the tests named above as failing fail, and commit the tests
   (R4)
 - [ ] Make the change in `PlacedPart.kt`, `SpokenMarkdown.kt`, `TextPieces.kt`, `ReadingSegments.kt` and `Sentences.kt`
   as the approach says, with the comments on the two cuts in `TextPieces.kt` saying that inline code is passed over. Run
@@ -94,6 +94,6 @@ and run before the fix. "Pieces" are the texts of the `Words` in `spoken`.
 
 ## Commit Points
 
-- [ ] `bugfix-0049 Test that inline code ends no sentence and no clause`: the tests, of which those named above fail
+- [x] `bugfix-0049 Test that inline code ends no sentence and no clause`: the tests, of which those named above fail
 - [ ] `bugfix-0049 Pass over inline code in the cuts`: the code
 - [ ] `bugfix-0049 Describe that inline code ends no sentence and no clause`: `README.md` and `docs/reading-markdown.md`
