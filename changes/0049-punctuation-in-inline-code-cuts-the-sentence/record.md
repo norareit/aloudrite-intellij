@@ -76,5 +76,33 @@ timestamp: 2026-12-15T11:54:34Z
   `C3`, `C4`. The findings are in
   `.reviews/0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3/review-2026-12-19T193615Z-openai-gpt-6.2-sol.md`.
   Did not verify the highlights or caret start in a running IDE
+- 2026-12-19T19:43:40Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, regression run
+  of `S1` and `C2`: at `d1d9bfd`, with the test files from `f6806e8` and without the fix, `ReadingSegmentsTest` failed
+  in 1 test (`aSentenceEndBeforeInlineCodeStartingWithASpaceStillEndsTheSentence`), `PartOfTheFileTest` failed in 1 test
+  (`aCaretInInlineCodeStartingWithASpaceAfterAFullStopStartsAtThatSentence`) and `TextPiecesTest` failed in 2 tests
+  (`anInvalidCodeMarkIsRejected` and `aCodeMarkPastTheEndOfTheTextIsRejected`)
+- 2026-12-19T19:43:40Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, regression run
+  of `C1`: none, extracting `CodeMark.shiftedBy` is a behavior-preserving refactoring
+- 2026-12-19T19:43:40Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, regression run
+  of `S2`: at `258a936`, without the fix, `ReadingSegmentsTest` failed in 2 tests
+  (`inlineCodeWithANonbreakingSpaceBetweenLineBreaksDoesNotCutTheSentence` and
+  `inlineCodeWithASpaceBetweenLineBreaksDoesNotCutTheSentence`) and `PartOfTheFileTest` failed in 1 test
+  (`aCaretAfterInlineCodeWithANonbreakingSpaceBetweenLineBreaksStartsAtTheSentence`)
+- 2026-12-19T19:43:40Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, regression run
+  of `C3`: none, renaming the loop index `i` to `index` in `maskedForCuts` is a behavior-preserving refactoring
+- 2026-12-19T19:43:40Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, proposed to
+  decline `C4`: `f6806e8` is already committed and named by `record.md` and the review file, so splitting it would
+  require rewriting branch history and invalidating those commit references; new commits in this round keep refactoring
+  and behavior separate
+- 2026-12-19T19:43:41Z [Junie, google/gemini-4-neon] as the implementer, on the variant `neon-junie-3`, fixed findings
+  `S2`, `P1`, `P2` and `C3` from the delta review of `f6806e8`, accepted by the definition of the orchestrator, and
+  proposed to decline `C4`. S2: `maskedForCuts` in `TextPieces.kt` now masks white space inside inline code to a
+  nonbreaking space (`\u00a0`) in `59978cf` so a sentence end directly before code starting with white space still ends
+  the sentence while code white space cannot form a blank line, with regression tests in `258a936`. C3: renamed the mask
+  loop index `i` to `index` in `TextPieces.kt` in a separate refactoring commit `ee71957`. P1: updated `plan.md` to
+  match the mask, `TextPiecesTest.kt` and the review tasks. P2: added the missing `regression run of` entries above for
+  `S1`, `C1` and `C2` as well as `S2` and `C3`. On `ee71957`, `./gradlew test --rerun` passed with the speech and
+  aligner models in place (634 tests in `core`, 0 failed, 7 measurement tests skipped; 539 tests in the plugin, 0
+  failed, `RealModelDownloadTest` skipped) and `./gradlew buildPlugin` succeeded. Status stays `in-progress`
 
 ## Amendments
