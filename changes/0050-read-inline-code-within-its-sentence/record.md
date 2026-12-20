@@ -102,5 +102,9 @@ timestamp: 2026-12-15T12:12:15Z
   at `33b3267` as a delta review from `b2b7ee0`. Returned no findings. Blocking findings: none. The findings are in
   `.reviews/0050-read-inline-code-within-its-sentence--sol/review-2026-12-20T004619Z-google-gemini-4-neon.md`. Did not
   verify how the sentences sound or how the highlights look in a running IDE
+- 2026-12-20T00:50:59Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, on the variant `sol`, reviewed the unit at
+  `a4d9b69` as a full review. Returned `S1`, `S2` and `C5`. Blocking findings: `S1`, `S2`, `C5`. The findings are in
+  `.reviews/0050-read-inline-code-within-its-sentence--sol/review-2026-12-20T005023Z-openai-gpt-6.2-sol.md`. Did not
+  verify how the sentences sound or how the highlights look in a running IDE
 
 ## Amendments
