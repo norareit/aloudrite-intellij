@@ -32,8 +32,8 @@ The units implemented since the tag of 1.0.0, of which those that change the plu
 
    > **Changed**
    >
-   > - Inline code is read within its sentence, without a silence before and after it, so that a sentence with code in
-   >   it sounds like one sentence.
+   > - Inline code is read within its sentence. The plugin no longer adds a silence before and after it, so that a
+   >   sentence with code in it sounds like one sentence.
    > - The plugin no longer uses the deprecated API of the IDE that the JetBrains Marketplace reported for 1.0.0.
    >
    > **Fixed**
@@ -43,7 +43,7 @@ The units implemented since the tag of 1.0.0, of which those that change the plu
 
    The section of 1.0.0 says that it is the first version, and in one sentence what the plugin does.
 3. The change notes in the plugin archive, which the IDE and the Marketplace show as what is new, are the section of the
-   changelog for the version built. The build takes them from the changelog, and they are written nowhere else.
+   changelog for the version built. The changelog is the only source from which the build takes them.
 4. The publishing guide has a part for a version after the first, which holds every step from the merged unit to the
    upload: the checks, the signing with the key and the certificate of 1.0.0, the tag, the release on GitHub with the
    section of the changelog as its notes, the upload on the page of the plugin, and the wait for the review. It says
@@ -71,8 +71,9 @@ The units implemented since the tag of 1.0.0, of which those that change the plu
 - The changelog is written when a version is released and not by every unit as it is built. A unit then need not know
   which version it lands in, and units run in variants do not conflict in one file. The table of the releasing unit is
   what keeps a change from being forgotten.
-- A section holds no date. The day of the publication is not known when the unit is built, and the tag, the release on
-  GitHub and the Marketplace each show it.
+- A section holds no date. The day of the publication is not known when the unit is built, as the review of JetBrains
+  comes after the upload. The Marketplace gives each version a date of its own, and the day can be logged in the unit
+  afterwards.
 - The change notes are made by the Gradle Changelog Plugin of JetBrains, `org.jetbrains.changelog`, a new dependency of
   the build and not of the plugin. On 2026-12-20 the agent tried its version 2.5.0 in a project of its own with Gradle
   9.8.1, the version of this project: it gave the section of one version as HTML, with lists and inline code, and failed

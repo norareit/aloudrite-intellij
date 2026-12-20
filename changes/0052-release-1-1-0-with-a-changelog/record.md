@@ -18,5 +18,13 @@ timestamp: 2026-12-20T12:17:15Z
   `.reviews/0052-release-1-1-0-with-a-changelog/spec-review-2026-12-20T122405Z-openai-gpt-6.3-astra.md`. I could not
   check the live rejection of a duplicate upload, the date the listing first became public or the layout of the 1.1.0
   notes in the IDE and on the Marketplace.
+- 2026-12-20T12:25:04Z [human] left BTR1, the upload with `publishPlugin`, out of the unit, after asking what it would
+  save, and asked for the findings of the spec review to be processed
+- 2026-12-20T12:25:04Z [Claude Code, anthropic/claude-opus-5-5] as the specifier, checked the three findings of the spec
+  review of `051675f`, found each to hold, and fixed them in `spec.md`, for the human to confirm with the approval. F1:
+  the changelog says that the plugin no longer adds a silence around inline code, and not that none is heard. F2: R3
+  says that the changelog is the only source from which the build takes the change notes, and no longer that they are
+  written nowhere else. F3: the decision on the date no longer says that the tag and the release on GitHub show the day
+  of the publication. The status stays `draft`
 
 ## Amendments
