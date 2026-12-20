@@ -51,5 +51,10 @@ timestamp: 2026-12-20T12:17:15Z
   `## Unreleased` in place of `## 1.1.0` `patchPluginXml` failed with "Version is missing: 1.1.0". Against
   `origin/master`, `docs/publishing.md` changes only its introduction and adds part 8. Did not run
   `./gradlew verifyPlugin` or `signPlugin`, and did not try the steps of part 8
+- 2026-12-20T12:41:57Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, reviewed the unit at `2c8324c` as a full review.
+  Returned `S1` and `S2`. Blocking findings: `S1`, `S2`. The findings are in
+  `.reviews/0052-release-1-1-0-with-a-changelog/review-2026-12-20T124128Z-openai-gpt-6.2-sol.md`. Both Gradle test
+  suites and the change check passed, with 8 tests skipped. Verified the unsigned archive and both forms of the release
+  notes. Did not run the Plugin Verifier or verify signing, installation, publication or the display of the notes.
 
 ## Amendments
