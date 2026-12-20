@@ -90,9 +90,9 @@ the models in place.
 - [x] In `ReadingSegmentsTest.kt`, add two tests that pass before and after the change: "Use `npm`-based (`y z`)." has
   the words "Use", "npm", "-based", "(", "y", "z" and ").", by their places and by their `text`, with the weights 3, 3,
   5, 0, 1, 1 and 0, and a selection of "based" in "Use `npm`-based tools." gives "-based" (R2, R4)
-- [ ] Run `./gradlew :core:test`, check that exactly the tests named as failing fail, and commit the tests (R1, R2, R3,
+- [x] Run `./gradlew :core:test`, check that exactly the tests named as failing fail, and commit the tests (R1, R2, R3,
   R4, R5)
-- [ ] Make the change in `QuotedCode.kt`, `SpokenMarkdown.kt`, `PlacedPart.kt`, `ReadingSegments.kt`, `PartOfTheFile.kt`
+- [x] Make the change in `QuotedCode.kt`, `SpokenMarkdown.kt`, `PlacedPart.kt`, `ReadingSegments.kt`, `PartOfTheFile.kt`
   and `Sentences.kt` as the approach says. Run `./gradlew :core:test`, see every test pass, and commit (R1, R2, R3, R4,
   R5)
 - [ ] In `README.md`, in the paragraph that begins "The text is read as Markdown", take inline code out of the sentence
@@ -125,6 +125,6 @@ the models in place.
 ## Commit Points
 
 - [x] `feature-0050 Make the tests independent of the silences of inline code`: the first two tasks, all tests pass
-- [ ] `feature-0050 Test that inline code is read within its sentence`: the tests, of which those named above fail
-- [ ] `feature-0050 Read inline code within its sentence`: the code
+- [x] `feature-0050 Test that inline code is read within its sentence`: the tests, of which those named above fail
+- [x] `feature-0050 Read inline code within its sentence`: the code
 - [ ] `feature-0050 Describe how inline code is read`: `README.md`, the guide and the sample file

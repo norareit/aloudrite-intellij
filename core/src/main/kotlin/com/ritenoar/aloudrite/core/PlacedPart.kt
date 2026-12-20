@@ -29,10 +29,10 @@ data class CodeMark(val start: Int, val end: Int) {
 sealed interface PlacedPart
 
 // offsets holds, for each character of the text, the offset of the character of the file it was read from, and a
-// character that the plugin added takes that of the one next to it. The block is that of the paragraph, heading, code
-// block or other block that the words are of, and the words of the number of an item are of the block of the item's first
-// block. standsForBlock is set where the words stand for a whole block that is not read word by word, such as the
-// words "code example"
+// character that the plugin added takes that of the one next to it. A character without a place has the same offset
+// in offsets and ends. The block is that of the paragraph, heading, code block or other block that the words are of,
+// and the words of the number of an item are of the block of the item's first block. standsForBlock is set where the
+// words stand for a whole block that is not read word by word, such as the words "code example"
 data class PlacedWords(
     val text: String,
     val offsets: List<Int>,
@@ -45,6 +45,10 @@ data class PlacedWords(
     // Up to and not including which offset the character of the file reaches. It is the next one for a character read
     // from one of the file, and further for words that stand for a longer source, such as "link" for an address
     fun endOf(character: Int): Int = ends?.get(character) ?: (offsets[character] + 1)
+
+    internal fun standsForNothing(character: Int): Boolean = offsets[character] == endOf(character)
+
+    internal fun isAtAnEdgeOfCode(character: Int): Boolean = code.any { character == it.start || character == it.end }
 
     operator fun plus(more: PlacedWords) = PlacedWords(
         text + more.text,

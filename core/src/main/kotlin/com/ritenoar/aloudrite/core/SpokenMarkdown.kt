@@ -29,7 +29,6 @@ import org.commonmark.parser.Parser
 
 // The lengths are guesses until they are heard, see the decision on the lengths of the pauses in the spec of unit 0010
 private const val PAUSE_BETWEEN_BLOCKS_MILLISECONDS = 500
-private const val PAUSE_AROUND_INLINE_CODE_MILLISECONDS = 250
 private const val PAUSE_BETWEEN_LIST_ITEMS_MILLISECONDS = 250
 private const val PAUSE_AFTER_A_CODE_BLOCK_MILLISECONDS = 1_000
 
@@ -75,7 +74,8 @@ fun placedPartsOf(markdown: String): PlacedMarkdown {
 fun spokenPartsFrom(placed: List<PlacedPart>): List<SpokenPart> = placedPartsForTheEngine(placed).map(::spokenPartOf)
 
 // The parts as the engine is given them, with the place of each character kept
-fun placedPartsForTheEngine(placed: List<PlacedPart>): List<PlacedPart> = tidied(placed)
+fun placedPartsForTheEngine(placed: List<PlacedPart>): List<PlacedPart> =
+    tidied(placed).map { if (it is PlacedWords) withQuotedCode(it) else it }
 
 fun spokenPartOf(placed: PlacedPart): SpokenPart = when (placed) {
     is PlacedWords -> Words(placed.text)
@@ -144,8 +144,7 @@ class SpokenMarkdown(private val source: String, private val shift: Int) {
             val mark = if (givesNothing(words)) LIST_ITEM_END else NUMBER_COMMA
             parts.add(listOf(numberWords("$number$mark ", item, numberBlock)))
         }
-        // The comma after the number is the pause before an inline code span that begins the item, and a silence there
-        // would cut the number off from the words as a piece of its own
+        // A horizontal rule at the start of an item must not cut the number off as a piece of its own.
         parts.add(if (number == null) words else words.dropWhile { it is PlacedSilence })
         return parts.parts
     }
@@ -196,9 +195,7 @@ class SpokenMarkdown(private val source: String, private val shift: Int) {
             is Text -> parts.add(listOf(wordsOf(inline.literal, inline)))
             is SoftLineBreak, is HardLineBreak -> parts.add(listOf(lineBreakAt(inline, parts)))
             is Code -> parts.add(listOf(
-                PlacedSilence(PAUSE_AROUND_INLINE_CODE_MILLISECONDS),
                 wordsOf(inline.literal, inline).let { it.copy(code = listOf(CodeMark(0, it.text.length))) },
-                PlacedSilence(PAUSE_AROUND_INLINE_CODE_MILLISECONDS),
             ))
             is Strikethrough, is TaskListItemMarker -> Unit
             is HtmlInline -> parts.add(listOf(htmlWordsOf(inline.literal, inline)))

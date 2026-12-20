@@ -86,14 +86,18 @@ private fun PlacedWords.sliceUnlessAWholeBlock(start: Int, end: Int): PlacedWord
 // Back to the start of the word that the character is in, and a character of white space is no word
 private fun wordStart(words: PlacedWords, character: Int): Int {
     var start = character
-    while (start > 0 && !words.text[start].isWhitespace() && !words.text[start - 1].isWhitespace()) start--
+    while (start > 0 && !words.isAtAnEdgeOfCode(start) &&
+        !words.text[start].isWhitespace() && !words.text[start - 1].isWhitespace()
+    ) start--
     return start
 }
 
 // On to the end of the word that the character is in, counted as up to and not including
 private fun wordEnd(words: PlacedWords, character: Int): Int {
     var end = character + 1
-    while (end < words.text.length && !words.text[end - 1].isWhitespace() && !words.text[end].isWhitespace()) end++
+    while (end < words.text.length && !words.isAtAnEdgeOfCode(end) &&
+        !words.text[end - 1].isWhitespace() && !words.text[end].isWhitespace()
+    ) end++
     return end
 }
 

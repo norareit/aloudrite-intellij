@@ -52,5 +52,13 @@ timestamp: 2026-12-15T12:12:15Z
   `approved`
 - 2026-12-20T00:22:11Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Began the work. The
   status is `in-progress`
+- 2026-12-20T00:26:20Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Regression run without
+  the feature: at `e668c60`, `./gradlew :core:test` ran 643 tests and reported the 26 expected failures in the
+  inline-code assertions, with only the seven measurements skipped. The two fixture repairs passed in the preceding core
+  run, and the two selection and word mapping tests that pin existing behavior passed in the regression run.
+- 2026-12-20T00:28:43Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Joined inline code with
+  its surrounding prose before selecting a part to read. After selection, added quotes with empty source ranges, or one
+  space for code of white space only. The core suite passed on the resulting code, including all 26 assertions that
+  failed without the change.
 
 ## Amendments
