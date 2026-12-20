@@ -31,5 +31,9 @@ timestamp: 2026-12-20T12:17:15Z
   The review is in
   `.reviews/0052-release-1-1-0-with-a-changelog/spec-review-2026-12-20T122540Z-openai-gpt-6.3-astra.md`.
 - 2026-12-20T12:26:59Z [human] approved the spec. The status is `approved`
+- 2026-12-20T12:32:13Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote the plan against the head of the
+  unit's branch, after trying the build, the changelog and the test of the notes in a copy of the tree. Found there that
+  the Gradle Changelog Plugin sets the change notes by itself but falls back to an `Unreleased` section, so that the
+  plan sets them in the build, where a version without a section fails
 
 ## Amendments
