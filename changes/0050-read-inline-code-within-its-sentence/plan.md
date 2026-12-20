@@ -55,10 +55,10 @@ the models in place.
 
 ## Tasks
 
-- [ ] In `ReadingSegmentsTest.kt`, repair `theSegmentsAreTheOnesTheServiceCutBefore`: take the parts from
+- [x] In `ReadingSegmentsTest.kt`, repair `theSegmentsAreTheOnesTheServiceCutBefore`: take the parts from
   `whatToRead(markdown, PlaceInTheText.NoText).placedParts`, and cut each `PlacedWords` with
   `pieceRangesOf(part.text, part.code)`. It passes before and after the change (R7)
-- [ ] In `HeardWordEstimateTest.kt`, two tests use inline code of spaces to get a silence. Give
+- [x] In `HeardWordEstimateTest.kt`, two tests use inline code of spaces to get a silence. Give
   `theSecondOfARunOfSilencesFinishesThePieceBeforeTheRun` the parts `Words("encyclopedia a.")`, `Silence(250)`,
   `Silence(250)`, `Words("Next.")`, and `aSilenceBeforeAnyPieceLeavesNoPlaces` the parts `Silence(250)`,
   `Words("Hello.")`, both through `wholeFile(...)` of the test fixtures. They pass before and after the change. Commit
@@ -124,7 +124,7 @@ the models in place.
 
 ## Commit Points
 
-- [ ] `feature-0050 Make the tests independent of the silences of inline code`: the first two tasks, all tests pass
+- [x] `feature-0050 Make the tests independent of the silences of inline code`: the first two tasks, all tests pass
 - [ ] `feature-0050 Test that inline code is read within its sentence`: the tests, of which those named above fail
 - [ ] `feature-0050 Read inline code within its sentence`: the code
 - [ ] `feature-0050 Describe how inline code is read`: `README.md`, the guide and the sample file

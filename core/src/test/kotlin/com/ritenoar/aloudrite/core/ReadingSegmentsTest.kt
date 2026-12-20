@@ -30,12 +30,13 @@ class ReadingSegmentsTest {
     @Test
     fun theSegmentsAreTheOnesTheServiceCutBefore() {
         val markdown = Files.readString(Paths.get("samples/markdown-features.md"))
-        val parts = spokenPartsOf(markdown)
+        val parts = whatToRead(markdown, PlaceInTheText.NoText).placedParts
 
         val before = parts.flatMap { part ->
             when (part) {
-                is Words -> piecesOf(part.text).filterNot { it.isBlank() }.map(::Words)
-                is Silence -> listOf(part)
+                is PlacedWords -> pieceRangesOf(part.text, part.code)
+                    .map { Words(part.text.substring(it.start, it.end)) }
+                is PlacedSilence -> listOf(Silence(part.milliseconds))
             }
         }
 

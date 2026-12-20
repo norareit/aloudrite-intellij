@@ -167,10 +167,11 @@ class HeardWordEstimateTest {
 
     @Test
     fun theSecondOfARunOfSilencesFinishesThePieceBeforeTheRun() {
-        val text = "encyclopedia a. `   ` Next."
-        val segments = ReadingSegments(whatToRead(text, PlaceInTheText.NoText).placedParts).segments
+        val text = "encyclopedia a."
+        val reading = wholeFile(listOf(Words(text), Silence(250), Silence(250), Words("Next.")))
+        val segments = ReadingSegments(reading.placedParts).segments
         assertEquals(listOf(true, false, false, true), segments.map { it.words.isNotEmpty() })
-        val estimate = estimateOf(text)
+        val estimate = HeardWordEstimate(segments)
         estimate.heard(0, 30, 0.9)
 
         estimate.heard(2, 5, 0.1)
@@ -191,9 +192,9 @@ class HeardWordEstimateTest {
 
     @Test
     fun aSilenceBeforeAnyPieceLeavesNoPlaces() {
-        val text = "`   ` Hello."
-        val estimate = estimateOf(text)
-        val segments = ReadingSegments(whatToRead(text, PlaceInTheText.NoText).placedParts).segments
+        val reading = wholeFile(listOf(Silence(250), Words("Hello.")))
+        val segments = ReadingSegments(reading.placedParts).segments
+        val estimate = HeardWordEstimate(segments)
         assertEquals(false, segments.first().words.isNotEmpty())
 
         estimate.heard(0, 5, 0.1)
