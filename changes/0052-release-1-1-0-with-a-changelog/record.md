@@ -35,5 +35,7 @@ timestamp: 2026-12-20T12:17:15Z
   unit's branch, after trying the build, the changelog and the test of the notes in a copy of the tree. Found there that
   the Gradle Changelog Plugin sets the change notes by itself but falls back to an `Unreleased` section, so that the
   plan sets them in the build, where a version without a section fails
+- 2026-12-20T12:32:50Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
+  `in-progress`
 
 ## Amendments
