@@ -59,5 +59,12 @@ timestamp: 2026-12-20T12:17:15Z
 - 2026-12-20T12:42:27Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, took the findings `S1` and `S2` of
   the review of `2c8324c` as accepted by the definition of the orchestrator, not by a decision of the human, and added
   their fixes to the plan
+- 2026-12-20T12:44:00Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, fixed `S1` and `S2` in part 8 of
+  `docs/publishing.md`, at `8cfb106`: the checks run `checkModelSources`, and a version that changes a library prepares
+  its sources before the one command that makes its release with them. Both are settled in the documents alone, so
+  neither has a regression test. At `8cfb106`, `./gradlew :test --rerun :core:test --rerun` ran 1190 tests with no
+  failure and 8 skipped, `npm run check-changes` passed, `./gradlew checkModelSources` found the commits of 3 models
+  served, and parts 1 to 7 of the guide differ from `origin/master` only in the introduction above them. Did not try the
+  path for a changed library
 
 ## Amendments
