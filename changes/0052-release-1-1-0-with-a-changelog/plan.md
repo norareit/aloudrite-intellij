@@ -38,7 +38,7 @@ where `./gradlew test` passed with the changes to the build, the changelog and t
   uploaded with the button "Upload Update" on the page of the plugin, with the file, a channel, `Stable` by default, and
   a flag to hide it. JetBrains reviews it, and asks to be written to when no notification came within 2 business days.
 
-No unit changes native code, the audio or the download here, so no check on macOS is needed.
+The unit changes no native code, audio output or model download, so it needs no check on macOS.
 
 ## Files
 
