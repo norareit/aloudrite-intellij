@@ -112,14 +112,14 @@ the models in place.
 
 ## Verification
 
-- [ ] `./gradlew test --parallel --continue` passes with the models in their folders, so that the tests with the real
+- [x] `./gradlew test --parallel --continue` passes with the models in their folders, so that the tests with the real
   engine run, since this unit changes the text handed to the engine. Only the measurements and `RealModelDownloadTest`,
   which environment variables switch on, are skipped
-- [ ] `./gradlew buildPlugin` succeeds
-- [ ] Each of the ten sentences of R7 is in its section of `samples/markdown-features.md`, compared with the line breaks
+- [x] `./gradlew buildPlugin` succeeds
+- [x] Each of the ten sentences of R7 is in its section of `samples/markdown-features.md`, compared with the line breaks
   taken as spaces
-- [ ] `npm run check-changes` passes after the last commit
-- [ ] The developer is handed a check for after the run, on Linux x64: listen to the two sections on inline code in the
+- [x] `npm run check-changes` passes after the last commit
+- [x] The developer is handed a check for after the run, on Linux x64: listen to the two sections on inline code in the
   sandbox IDE, and see that the highlights follow in the editor and in the preview with no quotation mark in either
 
 ## Commit Points

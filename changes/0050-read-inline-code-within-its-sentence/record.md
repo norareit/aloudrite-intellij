@@ -63,5 +63,13 @@ timestamp: 2026-12-15T12:12:15Z
 - 2026-12-20T00:29:48Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Updated the README,
   Markdown guide and listening samples. Ran `npx agentrite wrap` on those files and restored the pre-existing line
   breaks it changed outside the inline-code edits in the README and guide, as the plan requires.
+- 2026-12-20T00:32:44Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Verified `31bbaed` with
+  `./gradlew test --parallel --continue buildPlugin`, then forced `./gradlew :core:test --rerun` because the combined
+  run reused the core result and the sample file had changed. Core reported 643 tests with no failures and only seven
+  measurements skipped; the real engine and aligner tests ran with their models in place. The plugin suite reported 539
+  tests with no failures and only `RealModelDownloadTest` skipped. The plugin archive built. Compared the ten sample
+  sentences with R7 after normalizing line breaks and checked that every code span stayed on one line. The Linux x64
+  listening and highlight check is handed to the developer; the sandbox IDE was not opened. The status stays
+  `in-progress`.
 
 ## Amendments
