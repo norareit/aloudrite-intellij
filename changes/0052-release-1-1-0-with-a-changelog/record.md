@@ -1,6 +1,6 @@
 ---
 kind: feature
-status: in-progress
+status: implemented
 timestamp: 2026-12-20T12:17:15Z
 ---
 
@@ -71,5 +71,6 @@ timestamp: 2026-12-20T12:17:15Z
   `.reviews/0052-release-1-1-0-with-a-changelog/review-2026-12-20T124550Z-openai-gpt-6.2-sol.md`. Both Gradle test
   suites passed with 8 tests skipped, and the change check and model source check passed. Did not run the Plugin
   Verifier or verify signing, installation, release asset upload, publication or the display of the notes.
+- 2026-12-20T12:48:38Z [human] set the unit to implemented, on the review at `269ca8b`. The status is `implemented`
 
 ## Amendments
