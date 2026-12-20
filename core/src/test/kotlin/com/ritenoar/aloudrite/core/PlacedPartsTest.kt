@@ -50,8 +50,10 @@ class PlacedPartsTest {
 
         val words = wordsOf(markdown)
 
-        assertEquals(listOf("Call ", "run now", " today."), words.map { it.text })
-        assertEquals("run now", sourceOf(markdown, words[1]))
+        val paragraph = words.single()
+        val mark = paragraph.code.single()
+        assertEquals("Call run now today.", paragraph.text)
+        assertEquals("run now", sourceOf(markdown, paragraph.slice(mark.start, mark.end)))
     }
 
     @Test

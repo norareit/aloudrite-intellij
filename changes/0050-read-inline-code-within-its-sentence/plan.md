@@ -63,7 +63,7 @@ the models in place.
   `Silence(250)`, `Words("Next.")`, and `aSilenceBeforeAnyPieceLeavesNoPlaces` the parts `Silence(250)`,
   `Words("Hello.")`, both through `wholeFile(...)` of the test fixtures. They pass before and after the change. Commit
   these two tasks (R1)
-- [ ] Update the assertions of the existing tests that state the silences or the separate pieces. Each fails until the
+- [x] Update the assertions of the existing tests that state the silences or the separate pieces. Each fails until the
   code is written (R1, R2, R3, R5):
     - `ReadingSegmentsTest.kt`: "Call “isReady?” and then wait for the answer before you go on.", the sentences of
       `a.b. c` and of `foo(a, b, ..., t)` alike, each one piece. "1, “foo? bar” is it. " as the first piece of the
@@ -77,7 +77,7 @@ the models in place.
       constant `INLINE_CODE`
     - `PlacedPartsTest.kt`: `inlineCodeTakesTheOffsetsOfItsLiteral` gives the single words "Call run now today.", since
       `placedPartsOf` adds no marks
-- [ ] In `ReadingSegmentsTest.kt`, add tests that fail until the code is written:
+- [x] In `ReadingSegmentsTest.kt`, add tests that fail until the code is written:
     - each of the ten sentences of R7 is one piece, with “ and ” in place of its backticks (R1, R2, R3)
     - "one` `two" and the same with three spaces in the code give "one two" (R5)
     - "Run ` a` now." gives "Run “ a” now." and the words "Run", "a" and "now." (R2, R4)
@@ -87,7 +87,7 @@ the models in place.
       (R3)
     - selections: "pm" in "Use `npm`-based tools." gives "“npm”", "m`-b" gives "“npm”-based", "two" in "Say `one
       two` now." gives "“two”", and "x" in "- Call `x`" gives "“x”." (R2)
-- [ ] In `ReadingSegmentsTest.kt`, add two tests that pass before and after the change: "Use `npm`-based (`y z`)." has
+- [x] In `ReadingSegmentsTest.kt`, add two tests that pass before and after the change: "Use `npm`-based (`y z`)." has
   the words "Use", "npm", "-based", "(", "y", "z" and ").", by their places and by their `text`, with the weights 3, 3,
   5, 0, 1, 1 and 0, and a selection of "based" in "Use `npm`-based tools." gives "-based" (R2, R4)
 - [ ] Run `./gradlew :core:test`, check that exactly the tests named as failing fail, and commit the tests (R1, R2, R3,

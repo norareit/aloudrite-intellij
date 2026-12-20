@@ -288,7 +288,7 @@ class PartOfTheFileTest {
         val markdown = "Intro.\n\nCall `isReady?` and then wait for the answer before you go on."
 
         assertEquals(
-            "Call |isReady?| and then wait for the answer before you go on.",
+            "Call “isReady?” and then wait for the answer before you go on.",
             heard(markdown, caretIn(markdown, "wait")),
         )
     }
@@ -298,7 +298,7 @@ class PartOfTheFileTest {
         val markdown = "Intro.\n\nUse `a.b. c` here and then go on with the rest of the sentence."
 
         assertEquals(
-            "Use |a.b. c| here and then go on with the rest of the sentence.",
+            "Use “a.b. c” here and then go on with the rest of the sentence.",
             heard(markdown, caretIn(markdown, "then")),
         )
     }
@@ -309,7 +309,7 @@ class PartOfTheFileTest {
             "Intro.\n\nWrite `foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)` in the file and go on."
 
         assertEquals(
-            "Write |foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)| in the file and go on.",
+            "Write “foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)” in the file and go on.",
             heard(markdown, caretIn(markdown, "file")),
         )
     }
@@ -318,13 +318,13 @@ class PartOfTheFileTest {
     fun aCaretInInlineCodeStartingWithASpaceAfterAFullStopStartsAtThatSentence() {
         val markdown = "Intro.\n\nOpen `README.md`.` Then` go."
 
-        assertEquals("Then| go.", heard(markdown, caretIn(markdown, "Then")))
+        assertEquals("“Then” go.", heard(markdown, caretIn(markdown, "Then")))
     }
 
     @Test
     fun aCaretAfterInlineCodeWithANonbreakingSpaceBetweenLineBreaksStartsAtTheSentence() {
         val markdown = "Intro.\n\nAlpha\n`\u00a0`\nBeta."
 
-        assertEquals("Alpha\n|\u00a0|\nBeta.", heard(markdown, caretIn(markdown, "Beta")))
+        assertEquals("Alpha\n \nBeta.", heard(markdown, caretIn(markdown, "Beta")))
     }
 }

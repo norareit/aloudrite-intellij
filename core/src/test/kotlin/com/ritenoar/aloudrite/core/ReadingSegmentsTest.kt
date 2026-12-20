@@ -173,7 +173,7 @@ class ReadingSegmentsTest {
     }
 
     @Test
-    fun aSentenceWithInlineCodeInItIsOneSentenceAcrossTheSilences() {
+    fun aSentenceWithInlineCodeInItKeepsItsWordsAndRange() {
         val markdown = "Call `run` now."
 
         val segments = segmentsOf(markdown)
@@ -311,7 +311,7 @@ class ReadingSegmentsTest {
         val markdown = "Call `isReady?` and then wait for the answer before you go on."
 
         assertEquals(
-            listOf("Call ", "isReady?", " and then wait for the answer before you go on."),
+            listOf("Call “isReady?” and then wait for the answer before you go on."),
             piecesIn(segmentsOf(markdown)),
         )
     }
@@ -328,7 +328,7 @@ class ReadingSegmentsTest {
         val markdown = "Use `a.b. c` here and then go on with the rest of the sentence."
 
         assertEquals(
-            listOf("Use ", "a.b. c", " here and then go on with the rest of the sentence."),
+            listOf("Use “a.b. c” here and then go on with the rest of the sentence."),
             piecesIn(segmentsOf(markdown)),
         )
     }
@@ -345,7 +345,7 @@ class ReadingSegmentsTest {
         val markdown = "Write `foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)` in the file and go on."
 
         assertEquals(
-            listOf("Write ", "foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)", " in the file and go on."),
+            listOf("Write “foo(a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s, t)” in the file and go on."),
             piecesIn(segmentsOf(markdown)),
         )
     }
@@ -362,7 +362,7 @@ class ReadingSegmentsTest {
         val markdown = "1. `foo? bar` is it. Next."
         val segments = segmentsOf(markdown)
 
-        assertEquals("1, foo? bar", piecesIn(segments).first())
+        assertEquals("1, “foo? bar” is it. ", piecesIn(segments).first())
         assertEquals(listOf("1. `foo? bar` is it.", "Next."), sentencesIn(markdown, segments))
     }
 
@@ -370,7 +370,7 @@ class ReadingSegmentsTest {
     fun inlineCodeAtTheEndOfAListItemKeepsTheAddedFullStopWithoutCuttingTheCode() {
         val markdown = "- Call `a.b. c`"
 
-        assertEquals(listOf("Call ", "a.b. c."), piecesIn(segmentsOf(markdown)))
+        assertEquals(listOf("Call “a.b. c”."), piecesIn(segmentsOf(markdown)))
     }
 
     @Test
@@ -379,7 +379,7 @@ class ReadingSegmentsTest {
         val start = markdown.indexOf("two")
         val end = markdown.indexOf("three") + "three".length
 
-        assertEquals(listOf("two. three,"), piecesIn(segmentsOf(markdown, PlaceInTheText.Selection(start, end))))
+        assertEquals(listOf("“two. three,”"), piecesIn(segmentsOf(markdown, PlaceInTheText.Selection(start, end))))
     }
 
     @Test
@@ -410,9 +410,9 @@ class ReadingSegmentsTest {
         val pieces = piecesIn(segmentsOf(markdown))
 
         assertEquals(2, pieces.size)
-        assertEquals(MAXIMUM_PIECE_BYTES, pieces[0].toByteArray(Charsets.UTF_8).size)
+        assertEquals(399, pieces[0].toByteArray(Charsets.UTF_8).size)
         assertEquals(true, pieces[0].last().isWhitespace())
-        assertEquals(code, pieces.joinToString(""))
+        assertEquals("“$code”", pieces.joinToString(""))
     }
 
     @Test
@@ -420,16 +420,16 @@ class ReadingSegmentsTest {
         val markdown = "Open `README.md`. Then go."
         val segments = segmentsOf(markdown)
 
-        assertEquals(listOf("Open ", "README.md", ". ", "Then go."), piecesIn(segments))
+        assertEquals(listOf("Open “README.md”. ", "Then go."), piecesIn(segments))
         assertEquals(listOf("Open `README.md`.", "Then go."), sentencesIn(markdown, segments))
     }
 
     @Test
-    fun aClauseEndDirectlyAfterInlineCodeStaysWithTheWordsAfterIt() {
+    fun aCommaDirectlyAfterInlineCodeStaysInThePiece() {
         val markdown = "Open `README.md`, then wait."
         val segments = segmentsOf(markdown)
 
-        assertEquals(listOf("Open ", "README.md", ", then wait."), piecesIn(segments))
+        assertEquals(listOf("Open “README.md”, then wait."), piecesIn(segments))
         assertEquals(listOf(markdown), sentencesIn(markdown, segments))
     }
 
@@ -455,5 +455,103 @@ class ReadingSegmentsTest {
         val segments = segmentsOf(markdown)
 
         assertEquals(listOf("Intro.", "Alpha\n` `\nBeta."), sentencesIn(markdown, segments))
+    }
+
+    @Test
+    fun eachListeningSampleIsOnePieceWithItsCodeQuoted() {
+        val samples = listOf(
+            "Run `npm` to install the kit, then open `README.md` in the editor.",
+            "The function `parseConfig` returns null when the file is missing.",
+            "Set `defaultBranch` in the configuration file and commit it.",
+            "Pass `--dry-run` to see what would change.",
+            "Each unit has a `record.md`, and a feature also has a `spec.md` and a `plan.md`.",
+            "Run `npm ci` before you build the plugin.",
+            "Commit with `git commit -m` and a short message.",
+            "The check is `npm run check-changes`, which runs the script of the kit.",
+            "Call `readFile(path, encoding)` to get the text of the file.",
+            "Set `max_threads = 6` in the file and start it again.",
+        )
+        val backtickedCode = Regex("`([^`]+)`")
+
+        assertEquals(
+            samples.map { listOf(it.replace(backtickedCode, "“$1”")) },
+            samples.map { piecesIn(segmentsOf(it)) },
+        )
+    }
+
+    @Test
+    fun inlineCodeOfWhiteSpaceOnlyKeepsTheWordsApartWithOneSpace() {
+        assertEquals(
+            listOf(listOf("one two"), listOf("one two")),
+            listOf("one` `two", "one`   `two").map { piecesIn(segmentsOf(it)) },
+        )
+    }
+
+    @Test
+    fun leadingWhiteSpaceWithinASentenceIsQuotedWithTheCode() {
+        val markdown = "Run ` a` now."
+        val segments = segmentsOf(markdown)
+
+        assertEquals(listOf("Run “ a” now."), piecesIn(segments))
+        assertEquals(listOf("Run", "a", "now."), wordsIn(markdown, segments))
+    }
+
+    @Test
+    fun leadingWhiteSpaceAfterASentenceEndStaysWithThePreviousSentence() {
+        val markdown = "Open `README.md`.` Then` go."
+
+        assertEquals(listOf("Open “README.md”. ", "“Then” go."), piecesIn(segmentsOf(markdown)))
+    }
+
+    @Test
+    fun curlyQuotesInCodeArePreservedInsideTheAddedQuotes() {
+        assertEquals(listOf("Use ““x”” now."), piecesIn(segmentsOf("Use `“x”` now.")))
+    }
+
+    @Test
+    fun punctuationAfterInlineCodeIsSplitOffOnlyWhenItDoesNotFit() {
+        val fits = "a".repeat(393)
+        val fills = "a".repeat(394)
+
+        assertEquals(listOf("“$fits”.", "Go."), piecesIn(segmentsOf("`$fits`. Go.")))
+        assertEquals(listOf("“$fills”", ". ", "Go."), piecesIn(segmentsOf("`$fills`. Go.")))
+    }
+
+    @Test
+    fun aSelectionQuotesTheCodeWordsItTouches() {
+        val cases = listOf(
+            "Use `npm`-based tools." to "pm",
+            "Use `npm`-based tools." to "m`-b",
+            "Say `one two` now." to "two",
+            "- Call `x`" to "x",
+        )
+
+        assertEquals(
+            listOf(listOf("“npm”"), listOf("“npm”-based"), listOf("“two”"), listOf("“x”.")),
+            cases.map { (markdown, selected) ->
+                val range = placeOf(markdown, selected)
+                piecesIn(segmentsOf(markdown, PlaceInTheText.Selection(range.start, range.end)))
+            },
+        )
+    }
+
+    @Test
+    fun codeAndItsNeighborsKeepTheirOwnWordsAndWeights() {
+        val markdown = "Use `npm`-based (`y z`)."
+        val segments = segmentsOf(markdown)
+        val words = segments.segments.flatMap { it.words }
+        val expected = listOf("Use", "npm", "-based", "(", "y", "z", ").")
+
+        assertEquals(expected, wordsIn(markdown, segments))
+        assertEquals(expected, words.map { it.text })
+        assertEquals(listOf(3, 3, 5, 0, 1, 1, 0), words.map { it.weight })
+    }
+
+    @Test
+    fun aSelectionOfTheWordNextToCodeDoesNotReadTheCode() {
+        val markdown = "Use `npm`-based tools."
+        val range = placeOf(markdown, "based")
+
+        assertEquals(listOf("-based"), piecesIn(segmentsOf(markdown, PlaceInTheText.Selection(range.start, range.end))))
     }
 }

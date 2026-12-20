@@ -100,7 +100,7 @@ class SpokenMarkdownTest {
         for (delimiter in listOf(".", ")")) {
             val parts = spokenPartsOf("1$delimiter `Climb` the stairs.")
 
-            assertEquals(parts.toString(), "1, Climb", (parts.first() as Words).text.trimEnd())
+            assertEquals(parts.toString(), listOf(Words("1, “Climb” the stairs.")), parts)
         }
     }
 
@@ -170,13 +170,13 @@ class SpokenMarkdownTest {
     }
 
     @Test
-    fun inlineCodeHasAPauseBeforeAndAfterIt() {
-        assertHeard(listOf("Call ", INLINE_CODE, "x", INLINE_CODE, " now."), "Call `x` now.")
+    fun inlineCodeIsQuotedWithinItsSentence() {
+        assertHeard(listOf("Call “x” now."), "Call `x` now.")
     }
 
     @Test
     fun inlineCodeAtTheStartOfAParagraphGivesOnlyThePauseBetweenBlocks() {
-        assertHeard(listOf("Before.", PARAGRAPH, "x", INLINE_CODE, " starts."), "Before.\n\n`x` starts.")
+        assertHeard(listOf("Before.", PARAGRAPH, "“x” starts."), "Before.\n\n`x` starts.")
     }
 
     @Test
@@ -258,7 +258,7 @@ class SpokenMarkdownTest {
 
     @Test
     fun aCommentInCodeIsCode() {
-        assertHeard(listOf("Use ", INLINE_CODE, "<!-- x -->", INLINE_CODE, " here."), "Use `<!-- x -->` here.")
+        assertHeard(listOf("Use “<!-- x -->” here."), "Use `<!-- x -->` here.")
         assertHeard(listOf("code example"), "```\n<!-- x -->\n```")
     }
 
@@ -338,7 +338,6 @@ class SpokenMarkdownTest {
 
     private companion object {
         const val PARAGRAPH = "<silence 500 ms>"
-        const val INLINE_CODE = "<silence 250 ms>"
         const val LIST_ITEM = "<silence 250 ms>"
         const val CODE_BLOCK = "<silence 1000 ms>"
         val GRINNING_FACE = String(Character.toChars(0x1F600))
