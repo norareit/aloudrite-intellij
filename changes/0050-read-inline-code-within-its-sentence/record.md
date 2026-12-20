@@ -71,5 +71,9 @@ timestamp: 2026-12-15T12:12:15Z
   sentences with R7 after normalizing line breaks and checked that every code span stayed on one line. The Linux x64
   listening and highlight check is handed to the developer; the sandbox IDE was not opened. The status stays
   `in-progress`.
+- 2026-12-20T00:35:55Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `sol`, reviewed the unit
+  at `cfa313a` as a full review. Returned `C1`, `C2`, `C3` and `C4`. Blocking findings: `C1`. The findings are in
+  `.reviews/0050-read-inline-code-within-its-sentence--sol/review-2026-12-20T003555Z-claude-opus-5-5.md`. Did not verify
+  how the sentences sound, nor how the highlights look in a running IDE
 
 ## Amendments
