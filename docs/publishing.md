@@ -219,8 +219,14 @@ and these steps follow once it is implemented and merged.
    ```
 
    While the libraries in the archive are those of 1.0.0, their source archives stay in the release `v1.0.0`, which is
-   never deleted, and the new release carries none. A version that changes a library needs the sources in a release of
-   its own, made as part 2 says, and `THIRD-PARTY.md` has to name that release before the tag is made.
+   never deleted, and the new release carries none. A version that changes a library needs the sources of every library
+   in its archive in a release of its own, which is the release `v<version>` of step 7:
+
+   * The unit of the version brings `scripts/third-party-sources.tsv` up to date, and has `THIRD-PARTY.md`, which the
+     archive ships, name the release `v<version>` and the version and commit of ONNX Runtime
+   * Prepare the archives and `SHA256SUMS` by steps 2 to 4 of part 2, with that version and commit of ONNX Runtime in
+     place of 1.28.2 and `33ca962`
+   * Make no release yet: step 7 makes it, with these files
 
 3. Run the checks. The verifier has to answer as part 3 asks of it:
 
@@ -228,6 +234,7 @@ and these steps follow once it is implemented and merged.
    npm run check-changes
    ./gradlew test
    ./gradlew verifyPlugin
+   ./gradlew checkModelSources
    ```
 
 4. Sign the archive with the key of 1.0.0. Put the encrypted key and the certificate of 1.0.0 back in `.signing/` from
@@ -259,6 +266,9 @@ and these steps follow once it is implemented and merged.
    ./gradlew getChangelog --no-header --output-file=build/release-notes.md
    gh release create v<version> --verify-tag --title "AloudRite <version>" --notes-file build/release-notes.md
    ```
+
+   For a version that changes a library, end the second command with `build/third-party-sources/*`, so that the release
+   is made with the sources as its assets
 
 8. On the page of the plugin on the Marketplace, signed in, choose "Upload Update", and give
    `build/distributions/aloudrite-intellij-<version>-signed.zip` and the channel `Stable`, not hidden. The change notes

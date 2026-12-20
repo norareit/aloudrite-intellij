@@ -115,6 +115,12 @@ The unit changes no native code, audio output or model download, so it needs no 
   changes the plugin archive, and that the section of the version in `CHANGELOG.md` covers each unit that does. Add that
   the changelog is written in that unit only, for users, without numbers of units and without a date (R5)
 
+### The review findings
+
+- [x] In part 8 of `docs/publishing.md`, add `./gradlew checkModelSources` to the checks (`S1`, R4)
+- [x] In part 8, say that the sources of a version that changes a library are assets of its own release
+  `v<version>`, how they are prepared, and that the one command that makes that release attaches them (`S2`, R4)
+
 ## Verification
 
 - [x] `./gradlew test` passes, with the skipped tests named in the record
