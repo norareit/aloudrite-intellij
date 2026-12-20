@@ -50,5 +50,7 @@ timestamp: 2026-12-15T12:12:15Z
   out of the unit a bug that was there before it: an item of a numbered list without words shares its block number with
   the next item, so a reading from the caret in "2. x z." after an empty "1." starts at the number 1. The status stays
   `approved`
+- 2026-12-20T00:22:11Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Began the work. The
+  status is `in-progress`
 
 ## Amendments
