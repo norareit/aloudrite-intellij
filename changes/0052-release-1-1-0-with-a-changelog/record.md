@@ -74,3 +74,10 @@ timestamp: 2026-12-20T12:17:15Z
 - 2026-12-20T12:48:38Z [human] set the unit to implemented, on the review at `269ca8b`. The status is `implemented`
 
 ## Amendments
+
+- 2026-12-20T14:30:00Z [Claude Code, anthropic/claude-opus-5-5] recorded that 1.1.0 was published on the JetBrains
+  Marketplace on 2026-12-20. The developer signed the archive with the key of 1.0.0, installed it and listened to it,
+  pushed the tag `v1.1.0` at `577cd6f`, made the release on GitHub, uploaded the archive and reported the approval of
+  JetBrains. Checked that the Marketplace lists 1.1.0 as approved and not hidden, that its change notes there are the
+  section of the changelog, and that the archive it serves holds the same files as the one the developer signed. Did not
+  look at how the IDE lays out the notes
