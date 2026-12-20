@@ -110,5 +110,11 @@ timestamp: 2026-12-15T12:12:15Z
   `C5` from the review of `a4d9b69` by the definition of the orchestrator. Planned to preserve marked white space when
   ending list items, keep code-leading white space inside the quote without hiding ordinary boundaries, and add an IDE
   action test at the engine call boundary.
+- 2026-12-20T00:53:53Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `S1`
+  and `S2`: at `ee3aeea`, without the fixes, the focused `ReadingSegmentsTest` and `PartOfTheFileTest` run failed in the
+  two list whitespace cases and the three sentence, clause and caret whitespace cases, with 91 other tests passing.
+- 2026-12-20T00:53:53Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C5`:
+  at `bb35189` with `ReadFromTheCaretTest.kt` from `ee3aeea`, the focused IDE action test failed because the stand-in
+  engine received separate unquoted calls instead of the quoted sentence in one call.
 
 ## Amendments

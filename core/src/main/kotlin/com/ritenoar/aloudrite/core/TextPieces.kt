@@ -40,7 +40,7 @@ fun sentencesOf(text: String, code: List<CodeMark> = emptyList()): List<String> 
     piecesAtSentencesAndBlocks(text, code, cutsAtClauses = false)
 
 private fun piecesAtSentencesAndBlocks(text: String, code: List<CodeMark>, cutsAtClauses: Boolean): List<String> {
-    val scanned = maskedForCuts(text, code)
+    val (scanned, leadingCodeStarts) = maskedForCuts(text, code)
     val pieces = mutableListOf<String>()
     var pieceStart = 0
     var index = 0
@@ -56,29 +56,44 @@ private fun piecesAtSentencesAndBlocks(text: String, code: List<CodeMark>, cutsA
             (cutsAtClauses && endsALongEnoughClause(text, scanned, pieceStart, whiteSpaceStart)) ||
             holdsABlankLine(whiteSpace)
         ) {
-            pieces += text.substring(pieceStart, index)
-            pieceStart = index
+            // On a cut, the next piece takes the leading white space of nonblank code with its opening quote
+            val cut = (whiteSpaceStart until index).firstOrNull { it in leadingCodeStarts } ?: index
+            if (cut > pieceStart) pieces += text.substring(pieceStart, cut)
+            pieceStart = cut
         }
     }
     if (pieceStart < text.length) pieces += text.substring(pieceStart)
     return pieces
 }
 
-private fun maskedForCuts(text: String, code: List<CodeMark>): String {
+private data class CutText(val scanned: String, val leadingCodeStarts: Set<Int> = emptySet())
+
+private fun maskedForCuts(text: String, code: List<CodeMark>): CutText {
     for (mark in code) {
         require(mark.end <= text.length) {
             "Code mark ${mark.start}..<${mark.end} extends past text of length ${text.length}"
         }
     }
-    if (code.isEmpty()) return text
+    if (code.isEmpty()) return CutText(text)
     val characters = text.toCharArray()
+    val leadingCodeStarts = mutableSetOf<Int>()
     for (mark in code) {
         for (index in mark.start until mark.end) {
             characters[index] = if (characters[index].isWhitespace()) CODE_WHITE_SPACE else CODE_PLACEHOLDER
         }
+        if (hasLeadingCodeSpace(text, mark)) {
+            val start = if (mark.hasOpeningQuote) mark.start - 1 else mark.start
+            // Let the scanner see the code's white space even when a quote stands in front of it
+            characters[start] = CODE_WHITE_SPACE
+            leadingCodeStarts += start
+        }
     }
-    return String(characters)
+    return CutText(String(characters), leadingCodeStarts)
 }
+
+private fun hasLeadingCodeSpace(text: String, mark: CodeMark): Boolean =
+    mark.start < mark.end && text[mark.start].isWhitespace() &&
+        (mark.start until mark.end).any { !text[it].isWhitespace() }
 
 // Looks past the marks that close a sentence, such as a quote or the asterisks of bold
 fun endsWithASentenceEnd(text: String): Boolean = endsASentence(text, text.length)

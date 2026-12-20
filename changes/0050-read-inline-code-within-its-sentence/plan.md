@@ -14,9 +14,8 @@ is chosen, so that a selection or a caret inside the code has cut its mark first
     - Code of white space only becomes one U+0020 at the offset of its first character, and keeps its `CodeMark`, so
       that code between two line breaks still makes no blank line
     - Other code gets U+201C before it and U+201D after it. The `CodeMark` covers the code and not the quotation marks
-    - Where the words before the code, as quoted so far, end a sentence by `endsWithASentenceEnd`, and the code starts
-      with white space, the left mark goes after that white space, where the cut of unit 0049 falls. "Open
-      `README.md`.` Then` go." so gives "Open “README.md”. " and "“Then” go.", and no mark is cut off from its code
+    - At a sentence or clause cut before nonblank code, leading white space stays inside the quotes. "Open
+      `README.md`.` Then` go." gives "Open “README.md”." and "“ Then” go."
 - An added quotation mark takes the offset of the character of the code next to it, and an `ends` equal to that offset,
   so that its place in the file is empty. `PlacedWords.standsForNothing(character)` says so, and `wordsOf` in
   `ReadingSegments.kt` treats such a character as it treats white space. The marks are then in no word, no highlight and
@@ -25,7 +24,8 @@ is chosen, so that a selection or a caret inside the code has cut its mark first
 - In `PartOfTheFile.kt`, `wordStart` and `wordEnd` stop at the start and the end of a code mark, by
   `PlacedWords.isAtAnEdgeOfCode(character)`. Today the parts end there. Without it, a selection of "based" in
   "`npm`-based" would read the code
-- `TextPieces.kt` does not change. The quotation marks are in neither `SENTENCE_ENDS` nor `SENTENCE_CLOSERS`, and count
+- `TextPieces.kt` scans past an added opening quote when nonblank code starts with white space. If the scanner cuts
+  there, the next piece takes the opening quote and the code's leading white space. The quotation marks count
   in the limit of a piece as any character does
 
 `partsOfTheBlock`, `positionIn` and the block numbers stay as they are, though the words of one block are now nearly
@@ -49,8 +49,11 @@ the models in place.
 - `core/src/main/kotlin/com/ritenoar/aloudrite/core/ReadingSegments.kt`: `wordsOf` passes over the added marks
 - `core/src/main/kotlin/com/ritenoar/aloudrite/core/PartOfTheFile.kt`: a word ends at the edge of code
 - `core/src/main/kotlin/com/ritenoar/aloudrite/core/Sentences.kt`: the comment on `partsOfTheBlock`
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/TextPieces.kt`: preserve code-leading white space at sentence and
+  clause cuts
 - `core/src/test/kotlin/com/ritenoar/aloudrite/core/`: `ReadingSegmentsTest.kt`, `PartOfTheFileTest.kt`,
   `SpokenMarkdownTest.kt`, `PlacedPartsTest.kt` and `HeardWordEstimateTest.kt`
+- `src/test/kotlin/com/ritenoar/aloudrite/ReadFromTheCaretTest.kt`: the IDE action's speech call for a quoted sentence
 - `README.md`, `docs/reading-markdown.md` and `samples/markdown-features.md`
 
 ## Tasks
@@ -81,7 +84,7 @@ the models in place.
     - each of the ten sentences of R7 is one piece, with “ and ” in place of its backticks (R1, R2, R3)
     - "one` `two" and the same with three spaces in the code give "one two" (R5)
     - "Run ` a` now." gives "Run “ a” now." and the words "Run", "a" and "now." (R2, R4)
-    - "Open `README.md`.` Then` go." gives the pieces "Open “README.md”. " and "“Then” go." (R1, R2, R4)
+    - "Open `README.md`.` Then` go." gives the pieces "Open “README.md”." and "“ Then” go." (R1, R2, R4)
     - "Use `“x”` now." gives "Use ““x”” now." (R2)
     - code of "a" 393 times before ". Go." gives two pieces, and 394 times gives the code in its marks, ". " and "Go."
       (R3)
@@ -117,12 +120,12 @@ the models in place.
 - [x] Remove the empty-code guard from `quotedCode`: parsed code spans are nonempty and slicing drops empty marks
   (C3)
 - [x] Align the changed pause table row with its neighbors (C4)
-- [ ] Preserve marked trailing white space while adding list punctuation, and test the literal and white-space-only
+- [x] Preserve marked trailing white space while adding list punctuation, and test the literal and white-space-only
   cases (S1)
-- [ ] Keep the leading white space of a nonblank code span inside its quotes, on the new piece's side of any sentence
+- [x] Keep the leading white space of a nonblank code span inside its quotes, on the new piece's side of any sentence
   or clause cut. Mark the opening quote separately from the code range so the ordinary cut scanner can look through
   it. Test the sentence, clause and caret cases (S2)
-- [ ] Start a Markdown reading through the IDE action and assert the quoted sentence reaches the stand-in engine in
+- [x] Start a Markdown reading through the IDE action and assert the quoted sentence reaches the stand-in engine in
   one call (C5)
 
 ## Verification

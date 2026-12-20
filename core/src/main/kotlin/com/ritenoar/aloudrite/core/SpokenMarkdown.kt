@@ -321,7 +321,8 @@ private fun endedAsASentence(parts: List<PlacedPart>): List<PlacedPart> {
     val words = parts[lastWords] as PlacedWords
     val text = words.text.trimEnd()
     if (endsWithASentenceEnd(text)) return parts
-    val ended = words.slice(0, text.length) + PlacedWords(LIST_ITEM_END, listOf(words.offsets[text.length - 1]), words.block)
+    val end = maxOf(text.length, words.code.lastOrNull()?.end ?: 0)
+    val ended = words.slice(0, end) + PlacedWords(LIST_ITEM_END, listOf(words.offsets[end - 1]), words.block)
     return parts.toMutableList().also { it[lastWords] = ended }
 }
 

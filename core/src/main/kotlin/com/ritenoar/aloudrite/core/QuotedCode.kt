@@ -8,21 +8,17 @@ internal fun withQuotedCode(words: PlacedWords): PlacedWords {
     for (mark in words.code) {
         quoted += words.slice(passed, mark.start)
         val code = words.slice(mark.start, mark.end)
-        quoted += quotedCode(code, endsWithASentenceEnd(quoted.text))
+        quoted += quotedCode(code)
         passed = mark.end
     }
     return quoted + words.slice(passed, words.text.length)
 }
 
-private fun quotedCode(code: PlacedWords, afterSentence: Boolean): PlacedWords {
-    val firstNonBlank = code.text.indexOfFirst { !it.isWhitespace() }
-    if (firstNonBlank < 0) return code.slice(0, 1).copy(text = " ")
+private fun quotedCode(code: PlacedWords): PlacedWords {
+    if (code.text.isBlank()) return code.slice(0, 1).copy(text = " ")
 
-    // Let the sentence cut take the intervening white space, but not the opening quote
-    val opening = if (afterSentence) firstNonBlank else 0
-    val closing = code.text.lastIndex
-    return code.slice(0, opening) + quoteAt("“", code, opening) +
-        code.slice(opening, code.text.length) + quoteAt("”", code, closing)
+    val quoted = quoteAt("“", code, 0) + code + quoteAt("”", code, code.text.lastIndex)
+    return quoted.copy(code = listOf(quoted.code.single().copy(hasOpeningQuote = true)))
 }
 
 private fun quoteAt(quote: String, code: PlacedWords, neighbor: Int): PlacedWords {

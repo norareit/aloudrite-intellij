@@ -15,13 +15,14 @@ data class NumberedItem(
 // The characters of the words that are the number of an item, from start up to and not including end
 data class NumberMark(val start: Int, val end: Int, val item: NumberedItem)
 
-// The characters of the words that are inline code, from start up to and not including end
-data class CodeMark(val start: Int, val end: Int) {
+// The characters of the words that are inline code, from start up to and not including end. An added opening quote
+// is immediately before start, outside the range
+data class CodeMark(val start: Int, val end: Int, val hasOpeningQuote: Boolean = false) {
     init {
-        require(start in 0..end) { "Code mark $start..<$end is invalid" }
+        require(start in 0..end && (!hasOpeningQuote || start > 0)) { "Code mark $start..<$end is invalid" }
     }
 
-    fun shiftedBy(offset: Int) = CodeMark(start + offset, end + offset)
+    fun shiftedBy(offset: Int) = copy(start = start + offset, end = end + offset)
 }
 
 // What a reading is made of, as SpokenPart is, with where in the Markdown of the whole file, front matter included, each
@@ -72,7 +73,9 @@ data class PlacedWords(
         code.mapNotNull { mark ->
             val clippedStart = maxOf(mark.start, start)
             val clippedEnd = minOf(mark.end, end)
-            if (clippedStart < clippedEnd) CodeMark(clippedStart - start, clippedEnd - start) else null
+            if (clippedStart < clippedEnd) {
+                CodeMark(clippedStart - start, clippedEnd - start, mark.hasOpeningQuote && start < mark.start)
+            } else null
         },
     )
 }
