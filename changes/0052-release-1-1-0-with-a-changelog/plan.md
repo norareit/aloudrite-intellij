@@ -55,16 +55,16 @@ The unit changes no native code, audio output or model download, so it needs no 
 
 ### The tests
 
-- [ ] Add `ChangeNotesTest` with two tests: the version of the first `## ` section of `CHANGELOG.md` is the version of
+- [x] Add `ChangeNotesTest` with two tests: the version of the first `## ` section of `CHANGELOG.md` is the version of
   the loaded plugin, and the words of that section, without its heading and the Markdown markers, are the words of the
   plugin's change notes without their HTML tags (R1, R2, R3)
-- [ ] In `PublishingDocumentsTest`, add `CHANGELOG.md` to the documents that the README links, and add a test that the
+- [x] In `PublishingDocumentsTest`, add `CHANGELOG.md` to the documents that the README links, and add a test that the
   README holds no match of `aloudrite-(intellij|core)-\d` (R6)
-- [ ] In `PublishingDocumentsTest`, add a test that the text of `docs/publishing.md` from `## 8.` on holds
+- [x] In `PublishingDocumentsTest`, add a test that the text of `docs/publishing.md` from `## 8.` on holds
   `signPlugin verifyPluginSignature`, `verifyPlugin`, `git tag`, `getChangelog`, `--notes-file`, `Upload Update`,
   `` release `v1.0.0` `` and `THIRD-PARTY.md`. Change the comment of the class, which speaks of a first publication
   only, to cover later versions (R4)
-- [ ] Run the two classes, and see the new and changed tests fail for the missing changelog, link, names and part, and
+- [x] Run the two classes, and see the new and changed tests fail for the missing changelog, link, names and part, and
   the others pass (R2, R3, R4, R6)
 
 ### The version and its notes
@@ -130,6 +130,6 @@ The unit changes no native code, audio output or model download, so it needs no 
 
 ## Commit Points
 
-- [ ] The tests, of which only the new and changed ones fail
+- [x] The tests, of which only the new and changed ones fail
 - [ ] The changelog, the version and the change notes, after which `ChangeNotesTest` passes
 - [ ] The README, the guide and `AGENTS.md`, after which every test passes

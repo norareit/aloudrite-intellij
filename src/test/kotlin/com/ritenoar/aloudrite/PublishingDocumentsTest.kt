@@ -6,7 +6,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-// The facts that the documents for a first publication on the JetBrains Marketplace state, which drift from the code and from each other
+// The facts that the documents for publishing on the JetBrains Marketplace, a first version and a later one, state, which drift from the
+// code and from each other
 class PublishingDocumentsTest {
 
     private val eula = File("EULA.md").readText()
@@ -28,9 +29,14 @@ class PublishingDocumentsTest {
     }
 
     @Test
-    fun theReadmeLinksTheChecklistTheEulaAndThePrivacyNotice() {
-        listOf("docs/publishing.md", "EULA.md", "PRIVACY.md")
+    fun theReadmeLinksTheChecklistTheEulaThePrivacyNoticeAndTheChangelog() {
+        listOf("docs/publishing.md", "EULA.md", "PRIVACY.md", "CHANGELOG.md")
             .forEach { document -> assertTrue(document, readme.contains("]($document)")) }
+    }
+
+    @Test
+    fun theReadmeNamesNoArchiveByAVersionNumber() {
+        assertFalse(Regex("""aloudrite-(intellij|core)-\d""").containsMatchIn(readme))
     }
 
     @Test
@@ -76,5 +82,15 @@ class PublishingDocumentsTest {
 
         assertTrue(signingCommands.isNotEmpty())
         signingCommands.forEach { line -> assertFalse(line, line.contains("--info") || line.contains("--debug")) }
+    }
+
+    @Test
+    fun theChecklistHoldsTheStepsOfAVersionAfterTheFirst() {
+        val laterVersion = checklist.substringAfter("\n## 8.", "")
+
+        listOf(
+            "signPlugin verifyPluginSignature", "verifyPlugin", "git tag", "getChangelog", "--notes-file", "Upload Update",
+            "release `v1.0.0`", "THIRD-PARTY.md",
+        ).forEach { fact -> assertTrue(fact, laterVersion.contains(fact)) }
     }
 }
