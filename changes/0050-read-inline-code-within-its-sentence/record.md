@@ -44,5 +44,11 @@ timestamp: 2026-12-15T12:12:15Z
   `.reviews/0050-read-inline-code-within-its-sentence/spec-review-2026-12-15T130952Z-openai-gpt-6.3-astra.md`. Could not
   verify the listening impressions of the developer or the lengths of code spans in listeners’ own files.
 - 2026-12-15T13:14:15Z [human] approved the spec. The status is `approved`
+- 2026-12-20T00:21:08Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote `plan.md` against `bb35189`, after
+  trying its approach on that tree and taking it out again. Found that `theSegmentsAreTheOnesTheServiceCutBefore`
+  already fails at `bb35189`, which added a sentence to the sample file, and planned its repair as the first task. Left
+  out of the unit a bug that was there before it: an item of a numbered list without words shares its block number with
+  the next item, so a reading from the caret in "2. x z." after an empty "1." starts at the number 1. The status stays
+  `approved`
 
 ## Amendments
