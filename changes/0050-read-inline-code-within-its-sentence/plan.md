@@ -95,18 +95,18 @@ the models in place.
 - [x] Make the change in `QuotedCode.kt`, `SpokenMarkdown.kt`, `PlacedPart.kt`, `ReadingSegments.kt`, `PartOfTheFile.kt`
   and `Sentences.kt` as the approach says. Run `./gradlew :core:test`, see every test pass, and commit (R1, R2, R3, R4,
   R5)
-- [ ] In `README.md`, in the paragraph that begins "The text is read as Markdown", take inline code out of the sentence
+- [x] In `README.md`, in the paragraph that begins "The text is read as Markdown", take inline code out of the sentence
   on the silences, and say that inline code is read within its sentence, between quotation marks that the plugin adds
   and that are neither in the file nor in the preview (R6)
-- [ ] In `docs/reading-markdown.md`, change the row "Before and after inline code" of the table of the pauses to say
+- [x] In `docs/reading-markdown.md`, change the row "Before and after inline code" of the table of the pauses to say
   that there is none, since the code is read within its sentence between added quotation marks. Under "Inline code",
   keep the entries of unit 0006 and the decision on the symbols. Turn the silence in "Now" into "Until unit 0050", add
   "Heard in unit 0050" with what the spec records for each of the five ways and why the silence was dropped, and write
   "Now" with the quotation marks, the one space for code of white space only, and the cuts of unit 0049, which stay (R6)
-- [ ] In `samples/markdown-features.md`, add the five sentences with code of one word as a paragraph at the end of
+- [x] In `samples/markdown-features.md`, add the five sentences with code of one word as a paragraph at the end of
   "Inline code", and the five with code with spaces at the end of "Inline code that is code", in the words of R7 and
   with no code broken over two lines. Keep what the two sections hold (R7)
-- [ ] Run `npx agentrite wrap` on the three files, and commit them. It also rewraps old lines of `README.md` and
+- [x] Run `npx agentrite wrap` on the three files, and commit them. It also rewraps old lines of `README.md` and
   `docs/reading-markdown.md` that this unit does not touch: put those back, as unit 0049 did for its finding `P3`, and
   record it in `record.md` (R6, R7)
 
@@ -127,4 +127,4 @@ the models in place.
 - [x] `feature-0050 Make the tests independent of the silences of inline code`: the first two tasks, all tests pass
 - [x] `feature-0050 Test that inline code is read within its sentence`: the tests, of which those named above fail
 - [x] `feature-0050 Read inline code within its sentence`: the code
-- [ ] `feature-0050 Describe how inline code is read`: `README.md`, the guide and the sample file
+- [x] `feature-0050 Describe how inline code is read`: `README.md`, the guide and the sample file

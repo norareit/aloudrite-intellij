@@ -92,11 +92,23 @@ The answer was in [the old register][register], which he had read twice.
 
 Call `recordFoundBoat` once for every boat, and never change the `date` by hand.
 
+Run `npm` to install the kit, then open `README.md` in the editor.
+The function `parseConfig` returns null when the file is missing.
+Set `defaultBranch` in the configuration file and commit it.
+Pass `--dry-run` to see what would change.
+Each unit has a `record.md`, and a feature also has a `spec.md` and a `plan.md`.
+
 ## Inline code that is code
 
 Set `config.timeout = 30` before you call `boats.map { it.name }`, and check that `count >= 1 && name != null`. The
 logbook is kept in `src/main/kotlin/Logbook.kt`, and `Logbook.write("lamp lit")` adds a line to it.
 Call `a.b. c` and don't wait too long.
+
+Run `npm ci` before you build the plugin.
+Commit with `git commit -m` and a short message.
+The check is `npm run check-changes`, which runs the script of the kit.
+Call `readFile(path, encoding)` to get the text of the file.
+Set `max_threads = 6` in the file and start it again.
 
 ## Code block
 

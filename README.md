@@ -32,9 +32,10 @@ The text is read as Markdown, without its markers: the `#` of a heading, the ast
 of list items, the boxes of a task list and the backslash of an escaped character are left out, and so are struck out
 text, the address of a link, the definition of a reference link, front matter at the top of the file and HTML comments.
 A code block is read as "code example" followed by one second of silence, a table as "see table", and an address
-without text of its own as "link". Silence is added where the structure asks for a pause: half a second between two
-blocks, such as two paragraphs, and in place of a horizontal rule, and a quarter of a second before and after inline
-code. Each item of a list ends as a sentence does, with a full stop added where it has none of its own, and a quarter of
+without text of its own as "link". Inline code is read within its sentence, between quotation marks the plugin adds
+for speech only, not to the file or the preview. Silence is added where the structure asks for a pause: half a second
+between two blocks, such as two paragraphs, and in place of a horizontal rule.
+Each item of a list ends as a sentence does, with a full stop added where it has none of its own, and a quarter of
 a second of silence comes between two items. These lengths are those at the speed of 1.0×, and follow the speed.
 Characters above U+FFFF, among them most emoji, are read as eSpeak NG reads them: by their names where its data has one,
 such as "grinning face" for 😀, and as "letter" followed by the digits of their code point where it has none, such as

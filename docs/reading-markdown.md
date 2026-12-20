@@ -20,7 +20,7 @@ are:
 |--------------------------------------------|------------------------------------------------------------|
 | Between two blocks, such as two paragraphs | half a second, beyond the pause at the end of the sentence |
 | In place of a horizontal rule              | half a second, the same as between two blocks              |
-| Before and after inline code               | a quarter of a second                                      |
+| Before and after inline code               | none; read within the sentence between added quotes       |
 | After "code example"                       | one second in all                                          |
 | Between two items of a list                | a quarter of a second, beyond the end of the sentence      |
 
@@ -118,9 +118,25 @@ holds every kind below in a section of its own. Listen to that file again to che
 - **Decided:** the pause is silence the plugin adds, not a comma, which would give the melody of an aside. The symbols
   of code are read as the engine reads them, and not named, since naming them is a dictionary of its own for every
   language.
-- **Now:** a quarter of a second of silence before and after the code, which is handed to the engine as it is. A
-  character inside the code ends no sentence and no clause, and the code is handed over whole unless it is too long for
-  one piece.
+- **Until unit 0050:** a quarter of a second of silence before and after the code, which was handed to the engine as
+  it was. A character inside the code ended no sentence and no clause, and the code was handed over whole unless it
+  was too long for one piece.
+- **Heard in unit 0050:** the developer listened to ten sentences with code of one word or with spaces, made with the
+  fp32 model, the default voice and the speed at 1.0×:
+    - With the silences, the sentence sounded disjointed, worst when it held several code spans and the "a" before
+      each sounded wrong. The silences were dropped because they made the engine read a single sentence as several
+      utterances.
+    - With the code as plain text in one call, the reading sounded much smoother and the "a" sounded right.
+    - With straight quotes in one call, it was difficult to tell from plain text, but sounded a little more natural.
+    - With curly quotes in one call, it sounded the same as with straight quotes. These two sounded best. Curly quotes
+      were chosen because straight quotes can close a sentence and often appear in code. The developer heard no pause
+      added by the quotes, and a short pause within the sentence was not measured.
+    - With 80 or 160 milliseconds of silence inserted into the audio of one call at the boundaries found by the
+      aligner, the pauses sounded wrong where the code held a dot, worse at 160. The aligner also misplaced some
+      boundaries, needs its own download, and would have to align each piece before it plays.
+- **Now:** inline code is read within its sentence, between curly double quotation marks added for speech only. Code
+  of white space only is read as one space, without quotes. As since unit 0049, characters inside the code end no
+  sentence and no clause. The sentence is still cut at the usual limits of a piece.
 
 ### Code blocks
 
