@@ -26,5 +26,9 @@ timestamp: 2026-12-20T12:17:15Z
   says that the changelog is the only source from which the build takes the change notes, and no longer that they are
   written nowhere else. F3: the decision on the date no longer says that the tag and the release on GitHub show the day
   of the publication. The status stays `draft`
+- 2026-12-20T12:25:53Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `959132165f3ce9cedd6a38c7de1d10bc90ba082f` as a delta from `051675f6e3c6aa79d7e81ddac33a8fdad1101be9`. No findings.
+  The review is in
+  `.reviews/0052-release-1-1-0-with-a-changelog/spec-review-2026-12-20T122540Z-openai-gpt-6.3-astra.md`.
 
 ## Amendments
