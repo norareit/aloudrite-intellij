@@ -89,5 +89,10 @@ timestamp: 2026-12-15T12:12:15Z
   tests with only `RealModelDownloadTest` skipped, no failures, and the plugin archive built. The real speech and
   aligner tests ran with their models. The Linux x64 listening and highlight check is still outstanding. The status
   stays `in-progress`.
+- 2026-12-20T00:40:19Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `sol`, reviewed the unit
+  at `a06beb9` as a delta review from `cfa313a`. Returned no findings, and saw `C1`, `C2`, `C3` and `C4` corrected in
+  the diff. Blocking findings: none. The findings are in
+  `.reviews/0050-read-inline-code-within-its-sentence--sol/review-2026-12-20T004019Z-claude-opus-5-5.md`. Did not verify
+  how the sentences sound, nor how the highlights look in a running IDE
 
 ## Amendments
