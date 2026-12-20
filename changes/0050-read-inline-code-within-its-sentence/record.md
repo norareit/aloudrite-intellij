@@ -75,5 +75,12 @@ timestamp: 2026-12-15T12:12:15Z
   at `cfa313a` as a full review. Returned `C1`, `C2`, `C3` and `C4`. Blocking findings: `C1`. The findings are in
   `.reviews/0050-read-inline-code-within-its-sentence--sol/review-2026-12-20T003555Z-claude-opus-5-5.md`. Did not verify
   how the sentences sound, nor how the highlights look in a running IDE
+- 2026-12-20T00:36:28Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Accepted `C1`, `C2`,
+  `C3` and `C4` from the review of `cfa313a` by the definition of the orchestrator. The plan now records the follow-up:
+  match the local comment style, document the block indices, remove the guard for empty code outside the parsed Markdown
+  path, and align the table row. None changes the reading of supported Markdown.
+- 2026-12-20T00:36:48Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C3`:
+  none, the removed branch handled only empty code marks. CommonMark does not emit empty code spans, and slicing drops
+  marks that do not overlap its result, so no reading of supported Markdown can distinguish the two versions.
 
 ## Amendments

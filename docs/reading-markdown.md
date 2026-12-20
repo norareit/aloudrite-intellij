@@ -20,7 +20,7 @@ are:
 |--------------------------------------------|------------------------------------------------------------|
 | Between two blocks, such as two paragraphs | half a second, beyond the pause at the end of the sentence |
 | In place of a horizontal rule              | half a second, the same as between two blocks              |
-| Before and after inline code               | none; read within the sentence between added quotes       |
+| Before and after inline code               | none; read within the sentence between added quotes        |
 | After "code example"                       | one second in all                                          |
 | Between two items of a list                | a quarter of a second, beyond the end of the sentence      |
 

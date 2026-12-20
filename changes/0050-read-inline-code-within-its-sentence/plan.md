@@ -110,6 +110,14 @@ the models in place.
   `docs/reading-markdown.md` that this unit does not touch: put those back, as unit 0049 did for its finding `P3`, and
   record it in `record.md` (R6, R7)
 
+## Review follow-up
+
+- [x] Match the Kotlin comment style and clarify that `partsOfTheBlock` returns the indices of the word parts in
+  the block (C1, C2)
+- [x] Remove the empty-code guard from `quotedCode`: parsed code spans are nonempty and slicing drops empty marks
+  (C3)
+- [x] Align the changed pause table row with its neighbors (C4)
+
 ## Verification
 
 - [x] `./gradlew test --parallel --continue` passes with the models in their folders, so that the tests with the real

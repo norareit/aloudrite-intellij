@@ -1,6 +1,6 @@
 package com.ritenoar.aloudrite.core
 
-// A silence between two parts of one block does not split its sentences.
+// The indices of the word parts in the block of the part at that place, skipping any intervening silence
 internal fun partsOfTheBlock(parts: List<PlacedPart>, place: Int): List<Int> {
     val block = (parts[place] as PlacedWords).block
     fun isOfTheBlock(index: Int) = (parts.getOrNull(index) as? PlacedWords)?.let { it.block == block } == true

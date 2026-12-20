@@ -144,7 +144,7 @@ class SpokenMarkdown(private val source: String, private val shift: Int) {
             val mark = if (givesNothing(words)) LIST_ITEM_END else NUMBER_COMMA
             parts.add(listOf(numberWords("$number$mark ", item, numberBlock)))
         }
-        // A horizontal rule at the start of an item must not cut the number off as a piece of its own.
+        // A horizontal rule at the start of an item must not cut the number off as a piece of its own
         parts.add(if (number == null) words else words.dropWhile { it is PlacedSilence })
         return parts.parts
     }

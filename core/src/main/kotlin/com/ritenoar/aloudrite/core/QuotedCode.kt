@@ -1,6 +1,6 @@
 package com.ritenoar.aloudrite.core
 
-// Quote after choosing the part to read, so the marks surround only the code that part includes.
+// Quote after choosing the part to read, so the marks surround only the code that part includes
 internal fun withQuotedCode(words: PlacedWords): PlacedWords {
     if (words.code.isEmpty()) return words
     var quoted = words.slice(0, 0)
@@ -15,11 +15,10 @@ internal fun withQuotedCode(words: PlacedWords): PlacedWords {
 }
 
 private fun quotedCode(code: PlacedWords, afterSentence: Boolean): PlacedWords {
-    if (code.text.isEmpty()) return code
     val firstNonBlank = code.text.indexOfFirst { !it.isWhitespace() }
     if (firstNonBlank < 0) return code.slice(0, 1).copy(text = " ")
 
-    // Let the sentence cut take the intervening white space, but not the opening quote.
+    // Let the sentence cut take the intervening white space, but not the opening quote
     val opening = if (afterSentence) firstNonBlank else 0
     val closing = code.text.lastIndex
     return code.slice(0, opening) + quoteAt("“", code, opening) +
