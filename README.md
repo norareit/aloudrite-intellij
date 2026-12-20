@@ -17,10 +17,12 @@ the icons that switch between editor and preview. Its icon is a person speaking,
 front with two sound waves beside the head, in the green of the IDE's Run icon. The plugin's buttons on the tab stand
 together on a grey background of their own, a color of the IDE's theme, which sets them apart from the icons beside
 them. Pressing "Read Aloud" reads the file from its
-beginning to its end, or the part of it that the selection or the caret chooses as described below, through the default audio output of the machine, as the editor holds it at the moment of the
+beginning to its end, or the part of it that the selection or the caret chooses as described below, through the default
+audio output of the machine, as the editor holds it at the moment of the
 press, changes that are not saved included. What is read stays the text of that moment: a change made to the file
 while it is read does not change what is heard. The speech is made on the machine itself by the Kokoro model, in the
-voice chosen as described below, at the speed described below, and the first sound comes before the whole file is turned into
+voice chosen as described below, at the speed described below, and the first sound comes before the whole file is turned
+into
 audio. The engine
 makes the audio on half the processors the IDE may use, rounded down, at least 1 and at most 6 threads, so that the
 number follows from the machine and leaves the rest of it to the IDE, and the IDE's log gives the number each time
@@ -44,28 +46,35 @@ read by their names. How each kind of Markdown
 is read, and how it sounded before, is described in [docs/reading-markdown.md](docs/reading-markdown.md). The file
 itself is never changed.
 
-What a press reads depends on the text of the file in the tab. With a selection that is not empty, a press reads what the
+What a press reads depends on the text of the file in the tab. With a selection that is not empty, a press reads what
+the
 selection covers and nothing else. With no selection, it reads from the beginning of the sentence the caret is in to the
 end of the file, a sentence being one as the plugin cuts the words that are read, without the cut at a comma, colon or
 semicolon. A character inside inline code ends no sentence and no clause, so that a sentence runs through the code. A
 caret in text that is not read, such as the `#` of a heading, the address of a link or the white space
 between two sentences, starts the reading at the sentence of the next words that are read, and a caret after the last
 word, at the start of the file, or in front matter before the first sentence, reads the whole file. A file that is shown
-only as a preview, without its text, has no caret and is read whole. The part is chosen in the Markdown of the whole file, so
+only as a preview, without its text, has no caret and is read whole. The part is chosen in the Markdown of the whole
+file, so
 that it is read as the whole file would read it there: a code block or a table that the selection touches, wholly or in
 part, is read whole as "code example" or "see table", and a caret in one starts the reading at those words; a part that
 begins in an item of a numbered list after its number is read with the number first; a word that the selection cuts is
 read whole; a link by reference is read by its text also when its definition lies outside the part; and a selection of
 front matter or of nothing but white space reads nothing and shows the notification that there is nothing to read. Only
-the primary caret and its selection count: with several carets, or a block selection over several lines, a press reads by the
-primary caret and its selection as it does with one, which may sound odd, and the plugin works as before. The caret and the
+the primary caret and its selection count: with several carets, or a block selection over several lines, a press reads
+by the
+primary caret and its selection as it does with one, which may sound odd, and the plugin works as before. The caret and
+the
 selection are not changed. The key "Read Aloud, Pause or Resume", while nothing is read, reads what a press on the
 "Read Aloud" button of the selected editor would read. Like the text, the part is fixed at the press, also while the
 reading is paused and resumed. While nothing of the file is read, the tooltip of the button is "Read Aloud" whichever of
-these a press will read, with the key in the IDE's grey where the tooltip names one, as described below, and the icon the
+these a press will read, with the key in the IDE's grey where the tooltip names one, as described below, and the icon
+the
 person speaking. While a selection is read or paused, the tool window shows
-"Selection" in a line of its own under the name of the file, while a reading from the caret is read or paused "From the caret",
-and while a whole file is read neither. That line stays the same for the whole reading, also when the selection or the caret
+"Selection" in a line of its own under the name of the file, while a reading from the caret is read or paused "From the
+caret",
+and while a whole file is read neither. That line stays the same for the whole reading, also when the selection or the
+caret
 changes meanwhile.
 
 While a file is read, the button on its tab shows the IDE's pause icon and the tooltip "Pause Reading", and pressing
@@ -88,46 +97,60 @@ empty or holds only white space, or nothing but front matter, HTML comments or s
 a notification that there is nothing to read. A file of nothing but a code block reads "code example". When the speech
 fails during a reading, also a paused one, the reading ends, a message says so, and the next press works.
 
-While a file is read, every text editor of the file in an open project shows two highlights, the text editor of a Markdown
+While a file is read, every text editor of the file in an open project shows two highlights, the text editor of a
+Markdown
 file shown with its preview beside it among them. A light highlight covers the whole sentence that is heard, a sentence
 being one as the plugin cuts the words that are read, without the cut at a comma, colon or semicolon, so that a long
 sentence that is made into audio in two pieces is one highlight. A strong highlight covers the word that is heard within
 it. The speech engine gives the time of each piece it makes, a sentence or the part of a long sentence up to a comma,
 colon or semicolon, and none for the words in it, so the plugin finds the words in the audio. Once the engine has made a
-whole piece, the plugin aligns that audio with the words of the piece, by the forced aligner of sherpa-onnx and its model
-`english-mfa-v3.1.0`, which gives the time at which each word starts. It does so on a thread of its own, so that a reading
-never waits for it. A word is highlighted a fixed time after the start the aligner gives for it, `WORD_DELAY_MILLISECONDS`
+whole piece, the plugin aligns that audio with the words of the piece, by the forced aligner of sherpa-onnx and its
+model
+`english-mfa-v3.1.0`, which gives the time at which each word starts. It does so on a thread of its own, so that a
+reading
+never waits for it. A word is highlighted a fixed time after the start the aligner gives for it,
+`WORD_DELAY_MILLISECONDS`
 in `HeardWordChoice.kt`, since the aligner places a word earlier than it is heard, and it stays highlighted through the
 silence between two words. While a piece has no alignment, the word is estimated instead: the piece has none yet, as the
-first piece of a reading, whose audio starts to play before it can be aligned, or the aligner model is not on the machine,
+first piece of a reading, whose audio starts to play before it can be aligned, or the aligner model is not on the
+machine,
 or the aligner did not give a start for each word of the piece, or it failed. A failure is logged and ends neither the
 reading nor the highlights. The estimate chooses the word by the share of the audio of the piece that has been heard, as
-that share of the characters of the piece that are neither white space nor punctuation, so that a comma does not push the
+that share of the characters of the piece that are neither white space nor punctuation, so that a comma does not push
+the
 highlight ahead. The first word of a piece is highlighted when its audio begins, and with the estimate its last word by
 the time its audio ends, and within one piece the estimate only moves forward. The audio decides where the piece is, so
-an estimated word may be highlighted a little early or late, which is least noticeable at the speed of 1.0×. "Code example" highlights the whole code block, "see table" the whole table, and "link" the address it is read for,
-each with the strong highlight, and the sentence they are part of with the light one. The highlights are updated at least
+an estimated word may be highlighted a little early or late, which is least noticeable at the speed of 1.0×. "Code
+example" highlights the whole code block, "see table" the whole table, and "link" the address it is read for,
+each with the strong highlight, and the sentence they are part of with the light one. The highlights are updated at
+least
 ten times a second. They stay as they were through a silence the plugin adds, such as the half second between two
-paragraphs, and while the reading is paused. At a resume, and at a change of the speed, the strong highlight goes back to
+paragraphs, and while the reading is paused. At a resume, and at a change of the speed, the strong highlight goes back
+to
 the first word of the piece that plays again, with the audio, and a resume that goes on at the piece after a silence
 highlights its first word. They stay on the words they were made for when the file is changed during the reading, since
 the editor moves them with the text, and a word whose characters were all deleted is not highlighted. A reading that
 starts after a download of the model, during which the file was changed, shows none, since the text that is read is then
-not the text of the editor. An editor that is opened during a reading shows them from its next update on. Both highlights
+not the text of the editor. An editor that is opened during a reading shows them from its next update on. Both
+highlights
 are gone from every editor within half a second of the end of the reading, whether it ended by itself, by a stop, by
 another reading or by a failure. The editor scrolls by itself to keep the highlighted word in view, without moving the
 caret or the selection, and stops doing so in an editor once the user scrolls that editor or moves its caret there. It
 follows the reading again in that editor from the next resume or the next reading on. The highlights are drawn below the
-selection and leave the text and the caret as they are. Their colours come from the colour scheme in use, through the keys
+selection and leave the text and the caret as they are. Their colours come from the colour scheme in use, through the
+keys
 `ALOUDRITE_HEARD_SENTENCE` and `ALOUDRITE_HEARD_WORD`, which fall back to the colours of the identifier under the caret
-and of a search result, so that they suit a light and a dark theme. They change neither the file, its undo history nor the
+and of a search result, so that they suit a light and a dark theme. They change neither the file, its undo history nor
+the
 editor's own highlighting. Four checkboxes under Settings › Tools › AloudRite choose what is shown. "Highlight in the
 text editor" turns off both highlights in every text editor, and the scrolling by itself with them. "Highlight in the
 preview" does the same in every preview and leaves the text editor as it is. "Highlight the sentence being read" turns
 off the light highlight in every view, and "Highlight the word being read" the strong one. All four are checked until
 they are cleared, so that a reading shows the sentence and the word until the user clears one, and the word is estimated
-while the aligner model is not on the machine, as the section on the aligner model describes. A view that shows the sentence and not the word scrolls by itself to keep
-the sentence in view, stopping and starting again at the moments given above for the word, and a view that shows neither does
+while the aligner model is not on the machine, as the section on the aligner model describes. A view that shows the
+sentence and not the word scrolls by itself to keep
+the sentence in view, stopping and starting again at the moments given above for the word, and a view that shows neither
+does
 not scroll by itself. While both "Highlight in the text editor" and "Highlight in the preview" are cleared, the boxes of
 the sentence and the word are greyed out and cannot be changed, and they keep their check marks, which come back to use
 once either of the first two is checked again. One choice of each holds for the whole IDE, in every project, and is kept
@@ -136,17 +159,23 @@ reading goes on as it was.
 
 Every preview of the file that is read, in an open project, shows the same two highlights, whether it is shown alone or
 beside the text editor, at the same moments and for the same sentence and word as the editor, and they follow the pause,
-the resume, the silences, the change of the speed and the end of the reading as in the editor. They are drawn on the text
+the resume, the silences, the change of the speed and the end of the reading as in the editor. They are drawn on the
+text
 as the preview shows it: a word in bold, in italics, in inline code or in the text of a link is highlighted on its
 letters without the marks around it, and a sentence that runs through several elements is highlighted in each of them.
-"Code example" and "see table" highlight the text of the code block and of the table, and "link" the text of the link that
+"Code example" and "see table" highlight the text of the code block and of the table, and "link" the text of the link
+that
 is read for its address. An image or a diagram holds no text to highlight, so the strong highlight is an outline around
-it. The highlights are drawn with the highlights of the browser of the preview, so the page is not changed: no element is
-added and no text is changed, and copying text from the preview gives the same text as without them. They come back within
+it. The highlights are drawn with the highlights of the browser of the preview, so the page is not changed: no element
+is
+added and no text is changed, and copying text from the preview gives the same text as without them. They come back
+within
 half a second after the preview is updated by a change of the file or shown again after it was hidden. A preview that is
-opened during a reading shows them from its next update on. The preview scrolls by itself to keep the highlighted word in
+opened during a reading shows them from its next update on. The preview scrolls by itself to keep the highlighted word
+in
 view, or the sentence where the word is not shown, a sentence taller than the preview having its top put at the top of
-the preview, stops doing so once the user scrolls that preview, with the wheel, a key or the scroll bar, and follows again from
+the preview, stops doing so once the user scrolls that preview, with the wheel, a key or the scroll bar, and follows
+again from
 the next resume or the next reading on. With the editor and the preview side by side, each follows by itself, so that
 the scroll of one does not stop the other. The colours are those of the same two keys, taken from the colour scheme that
 the preview takes its own colours from, so that they suit the light and the dark theme of the preview and leave its text
@@ -154,8 +183,10 @@ readable. The checkbox "Highlight in the preview", described above, turns them o
 second, and the checkboxes of the sentence and the word choose which of the two the preview shows.
 
 The plugin depends on the Markdown plugin that comes with the IDE only optionally, and the preview of that plugin is the
-only one that shows the highlights. Without the Markdown plugin, and with a version of it whose preview holds no positions
-of the file in its page or lacks the extension point or the pipe that the plugin uses, the plugin loads and reads as before,
+only one that shows the highlights. Without the Markdown plugin, and with a version of it whose preview holds no
+positions
+of the file in its page or lacks the extension point or the pipe that the plugin uses, the plugin loads and reads as
+before,
 shows the highlights in the text editor, shows the user no error and writes one line to the IDE's log, saying that the
 preview shows no highlights and why.
 
@@ -166,7 +197,8 @@ is also under View › Tool Windows. It does not open by itself, also not when a
 user puts it, docked on any side, floating or in a window of its own, as any tool window does. While nothing is read,
 it says so, and that a reading is started with "Read Aloud" on the tab of a Markdown file. While a file is read, it
 shows the name of the file and the name of its project when that is another one. Its pane is in three groups, the
-reading, the speed under a titled separator "Reading speed" and the model and the voice under one "Speech model", each separator
+reading, the speed under a titled separator "Reading speed" and the model and the voice under one "Speech model", each
+separator
 with a line to the right edge of the pane, and the reading has no title. The elements of the pane start at one left
 edge. In the title bar of the tool window, beside the IDE's own buttons of it, are two icon buttons: the first shows the
 IDE's pause icon and pauses the reading as the button on the tab does, and the second shows the IDE's stop icon and
@@ -189,7 +221,8 @@ within that half second. A resume and a change of the speed start the piece that
 so the time left then rises by what of that piece is heard again. The bar shows the share of the text of the file that
 has been read, not of the time, so that it only grows: it is empty at the start, moves with the audio of the piece that
 plays, stands still while the reading is paused, and never moves back, also after a change of the speed or of the
-estimate. While nothing is read, the bar and the line of the times are not shown. When a reading reaches its end by itself, the IDE's log holds one
+estimate. While nothing is read, the bar and the line of the times are not shown. When a reading reaches its end by
+itself, the IDE's log holds one
 line, `Read <file> to the end in <time>, first estimated at <time>`, with the time from the first sound to the end and
 the whole as it was estimated when the first piece was made. The sandbox IDE of `./gradlew runIde` writes its log to
 `.intellijPlatform/sandbox/aloudrite-intellij/<IDE>/log_runIde/idea.log`, whose path `./gradlew runIde` prints after
@@ -218,13 +251,17 @@ second and one and a third seconds. Under the speed, the tool window shows the s
 under the separator "Speech model", at all times and in every project, with a link "Settings…" at the right edge of the
 row that opens the page "AloudRite" under Settings › Tools. It is read-only: the model is chosen, downloaded and
 removed only on that page. A model chosen there that is not in place
-yet shows in the tool window once it is in use, and not before. Under the row of the model, in the same group, a row "Voice:"
+yet shows in the tool window once it is in use, and not before. Under the row of the model, in the same group, a row
+"Voice:"
 shows the name of the voice, also read-only: while a file is read or paused it shows the voice of that reading, and
-otherwise the voice chosen, within a second of the choice being applied on the settings page. The voice is chosen only on
+otherwise the voice chosen, within a second of the choice being applied on the settings page. The voice is chosen only
+on
 that page.
 
-The plugin offers 13 voices, which come with either model without a download. The list under Settings › Tools › AloudRite
-holds them in this order, in a row "Voice:" directly under the row of the speed and above the checkboxes of the highlights:
+The plugin offers 13 voices, which come with either model without a download. The list under Settings › Tools ›
+AloudRite
+holds them in this order, in a row "Voice:" directly under the row of the speed and above the checkboxes of the
+highlights:
 Heart, Bella, Kore, Sarah, Aoede and Nicole, which are American English and female, with Nicole whispering, then Puck,
 Fenrir and Michael, American English and male, then Emma and Isabella, British English and female, then Fable and
 George, British English and male. Each name is shown with its accent and sex, as "Heart (American English, female)". One
@@ -270,8 +307,10 @@ the tool window and the settings page show the reading and the speed as after a 
 the buttons name the key that does what the button does, in the IDE's grey after the text: "Read Aloud", "Pause Reading"
 and "Resume Reading" on the tab that of "Read Aloud, Pause or Resume", and "Stop Reading" that of "Stop Reading". On the
 tab of another Markdown file while a file is read, "Read Aloud" names no key, since there the button reads its own file
-and the key pauses the other. In the title bar of the tool window, the first button has the tooltips "Pause Reading" and "Resume
-Reading" with the key of "Read Aloud, Pause or Resume", the second has "Stop Reading" with its key, and in the pane "Slower" and
+and the key pauses the other. In the title bar of the tool window, the first button has the tooltips "Pause Reading" and
+"Resume
+Reading" with the key of "Read Aloud, Pause or Resume", the second has "Stop Reading" with its key, and in the pane
+"Slower" and
 "Faster" name those of "Read Slower" and "Read Faster". The keys are changed or removed under Settings › Keymap, where
 the actions are found by their names, and a tooltip then names the first key the action has in the keymap in use, or
 none. The actions can also be run from Find Action. A key that the desktop or another application takes for itself, or
@@ -294,7 +333,8 @@ model. The button appears only where the IDE's Markdown plugin is enabled.
 
 ## Requirements
 
-JDK 25 or newer is the only thing that has to be installed. The Gradle wrapper in the repository downloads Gradle itself.
+JDK 25 or newer is the only thing that has to be installed. The Gradle wrapper in the repository downloads Gradle
+itself.
 
 The first build also downloads IntelliJ IDEA, about 1.5 GB, to compile against and to run the plugin in. It is kept
 in the Gradle user home and in `.intellijPlatform/`, which git ignores. It also fetches the three jars of
@@ -311,9 +351,11 @@ carries it without that data and eSpeak NG reads the `espeak-ng-data` of the mod
 
 The native libraries of piper-phonemize 1.6.1 are the ones the release publishes, for Linux x64 and for macOS on Apple
 Silicon. The release builds the Linux one in the manylinux2014 container images, so that it needs no symbol version of
-glibc newer than 2.14, as `objdump -T` shows for the library in its jar. The libraries of sherpa-onnx 2.0.2 for Linux x64
+glibc newer than 2.14, as `objdump -T` shows for the library in its jar. The libraries of sherpa-onnx 2.0.2 for Linux
+x64
 need 2.16 at most, by the same command, so the plugin needs glibc 2.16 or newer on Linux, which Debian 12, Ubuntu 22.04
-and RHEL 9 have, with 2.36, 2.35 and 2.34. Release 1.5.9 of piper-phonemize did not load there, since its library needed glibc 2.38, and
+and RHEL 9 have, with 2.36, 2.35 and 2.34. Release 1.5.9 of piper-phonemize did not load there, since its library needed
+glibc 2.38, and
 the project then built the library itself, until unit 0035 moved to 1.6.1. Moving to another release of piper-phonemize
 is checked by the same command, since a later release may need a newer glibc. The `objdump -T` of the Linux library is
 recorded in unit 0035 under `changes/`.
@@ -363,11 +405,13 @@ A press on "Read Aloud" when the model in use is not in place asks whether to do
   the next press
 * It downloads the files of the model one by one, eight at a time, from the repository on Hugging Face at the commit
   below, over HTTPS and using the proxy settings of the IDE. Each file is checked against the size and the SHA-256 that
-  the plugin carries for it, and the files arrive into the model folder as they are, with nothing to unpack. The space the
+  the plugin carries for it, and the files arrive into the model folder as they are, with nothing to unpack. The space
+  the
   model takes is all it needs: 190 MB for the int8 model and 401 MB for the fp32 model
 * Hugging Face limits an anonymous address to 3,000 requests for files per 5 minutes, and a model costs about 450 of
   them. When it answers that it limits the requests, the whole download pauses for the time the answer gives, at most 5
-  minutes, or a minute where the answer gives none. The progress then says that Hugging Face limits the downloads for the
+  minutes, or a minute where the answer gives none. The progress then says that Hugging Face limits the downloads for
+  the
   moment and counts down the time until it continues, and cancelling it ends the download as at any other moment. The
   files that arrived are kept and the others follow after the pause. When the first request after a pause is refused
   as well, the download fails with a message that says that Hugging Face limits the downloads from this address for the
@@ -385,7 +429,8 @@ A press on "Read Aloud" when the model in use is not in place asks whether to do
 * One download runs at a time, across both models and across IDE windows: the plugin takes a lock on that file before
   it asks or touches anything. While another IDE window holds it, a press starts no download, asks nothing, and says
   that a download is already running in another IDE window. A removal takes the same lock
-* A failure shows a notification that says what went wrong and offers to try again. When the size or the checksum of a file
+* A failure shows a notification that says what went wrong and offers to try again. When the size or the checksum of a
+  file
   does not match, the file at the address is not the one this version of the plugin was built for, and putting a model
   in place by hand, as described below, keeps working
 * A model folder that exists, is not empty and does not hold a complete model is not touched, since the plugin did
@@ -398,7 +443,8 @@ The repositories of the maintainer of sherpa-onnx on Hugging Face, at the commit
 files besides `.gitattributes`, which the plugin does not download:
 
 * int8: `csukuangfj/kokoro-int8-multi-lang-v1_0`, 190 MB (189,881,734 bytes)
-    * Address: https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/tree/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2
+    * Address:
+      https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/tree/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2
     * It is the model with the fix of issue 4086 of sherpa-onnx, which makes the int8 model give audio on macOS on Apple
       Silicon where it gave only NaN. The model before the fix is at commit `2a36069`, and is not downloaded
 * fp32: `csukuangfj/kokoro-multi-lang-v1_0`, 401 MB (401,239,297 bytes)
@@ -407,7 +453,8 @@ files besides `.gitattributes`, which the plugin does not download:
 The files, with the size and the SHA-256 of each, are listed in
 `core/src/main/resources/com/ritenoar/aloudrite/core/speech-model-files.tsv`, which the download reads, and so does the
 check below. The plugin used to download an archive from the GitHub release `tts-models` of sherpa-onnx, and
-the maintainer replaced both archives on 2026-10-26 under the same names, which made every new installation fail. A file at a
+the maintainer replaced both archives on 2026-10-26 under the same names, which made every new installation fail. A file
+at a
 commit of Hugging Face does not change when the repository does, so the same download keeps working. What still can
 break it is the maintainer deleting a repository or rewriting its history, which the check below looks for.
 
@@ -485,22 +532,28 @@ within the audio of the piece.
 
 ### The aligner model
 
-The highlight of the word also uses the aligner model `english-mfa-v3.1.0` of sherpa-onnx, a model of the Montreal Forced
+The highlight of the word also uses the aligner model `english-mfa-v3.1.0` of sherpa-onnx, a model of the Montreal
+Forced
 Aligner under the license CC BY 4.0, which finds the times of the words in the audio of a piece. It is a download of
 47,567,475 bytes, 48 MB, from
-`https://huggingface.co/csukuangfj/fa-models/resolve/39914ed8514a568e2d24a5e785608e1abb429133/english-mfa-v3.1.0.tar.bz2`, with the SHA-256
+`https://huggingface.co/csukuangfj/fa-models/resolve/39914ed8514a568e2d24a5e785608e1abb429133/english-mfa-v3.1.0.tar.bz2`,
+with the SHA-256
 `86235e50fc9a8d9351c5622756c2cacd5164e3211fcbdf84bedbd00c98e916da`, and takes 52 MB on disk. It unpacks to the folder
 `english-mfa-v3.1.0`, beside the folders of the speech models.
 
-The address is the archive `english-mfa-v3.1.0.tar.bz2` of the repository `csukuangfj/fa-models` on Hugging Face at commit
+The address is the archive `english-mfa-v3.1.0.tar.bz2` of the repository `csukuangfj/fa-models` on Hugging Face at
+commit
 `39914ed8514a568e2d24a5e785608e1abb429133`, which the workflow `upload-fa-models.yaml` of sherpa-onnx fills with the
-archives it also uploads to the release `fa-models`. The plugin downloads it from the commit because an asset of a release
+archives it also uploads to the release `fa-models`. The plugin downloads it from the commit because an asset of a
+release
 can be replaced under the same name.
 
 It is downloaded together with a speech model, in the same attempt, where it is not on the machine yet, and the question
 before the download of a speech model states its size, in the size of the download. A failure of its download, after the
-speech model is in place, leaves the speech model in place, lets a reading that waited for it start, and is reported with
-"Try Again", which downloads the aligner model alone. Where a speech model is in place and the aligner model is not, as for
+speech model is in place, leaves the speech model in place, lets a reading that waited for it start, and is reported
+with
+"Try Again", which downloads the aligner model alone. Where a speech model is in place and the aligner model is not, as
+for
 a listener who downloaded a speech model before the aligner model was used, the page "AloudRite" under Settings › Tools
 has a row "Word timing (english-mfa-v3.1.0)" under the speech models, with its sizes and whether it is on the machine or
 downloading, and a "Download" button, which is enabled only then. The reading estimates the word until it is in place.
@@ -532,7 +585,8 @@ echo "86235e50fc9a8d9351c5622756c2cacd5164e3211fcbdf84bedbd00c98e916da  english-
 tar -xjf english-mfa-v3.1.0.tar.bz2 -C ~/Library/Application\ Support/AloudRite
 ```
 
-The plugin counts it as in place when its folder holds `final.alimdl`, `lda.mat`, `tree`, `phones.txt`, `lexicon.txt` and
+The plugin counts it as in place when its folder holds `final.alimdl`, `lda.mat`, `tree`, `phones.txt`, `lexicon.txt`
+and
 `meta.json`. It looks at nothing more.
 
 ## License
@@ -541,10 +595,15 @@ Copyright (C) 2026 Stef Klaassen
 
 The plugin is licensed under GPL-3.0-or-later, see [LICENSE](LICENSE). It ships piper-phonemize, which is licensed
 under GPL-3.0 and whose native library contains espeak-ng, licensed under GPL-3.0-or-later, so the plugin as a whole has
-to be offered under the GPL. sherpa-onnx 2.0 dropped espeak-ng for that reason, and 1.13.8 contained it. The third-party software the plugin ships or uses, with the license of each, is listed in
-[THIRD-PARTY.md](THIRD-PARTY.md), and the plugin archive holds all four of [LICENSE](LICENSE), [THIRD-PARTY.md](THIRD-PARTY.md), [EULA.md](EULA.md) and [PRIVACY.md](PRIVACY.md).
+to be offered under the GPL. sherpa-onnx 2.0 dropped espeak-ng for that reason, and 1.13.8 contained it. The third-party
+software the plugin ships or uses, with the license of each, is listed in
+[THIRD-PARTY.md](THIRD-PARTY.md), and the plugin archive holds all four of [LICENSE](LICENSE),
+[THIRD-PARTY.md](THIRD-PARTY.md), [EULA.md](EULA.md) and [PRIVACY.md](PRIVACY.md).
 
-[EULA.md](EULA.md) is the Developer EULA that the JetBrains Marketplace asks of a plugin. It is a notice beside the GPL and adds no restriction to it. [PRIVACY.md](PRIVACY.md) says that the plugin collects no data and what a model download shows to Hugging Face. How the plugin is signed and published on the Marketplace is in [docs/publishing.md](docs/publishing.md).
+[EULA.md](EULA.md) is the Developer EULA that the JetBrains Marketplace asks of a plugin. It is a notice beside the GPL
+and adds no restriction to it. [PRIVACY.md](PRIVACY.md) says that the plugin collects no data and what a model download
+shows to Hugging Face. How the plugin is signed and published on the Marketplace is in
+[docs/publishing.md](docs/publishing.md).
 
 ## Building
 
@@ -562,7 +621,8 @@ read, with their ranges in the file, the choice of what a press reads from the c
 the cutting into pieces, the phonemes, the engine with its models and voices, the reading speed, the audio made ahead,
 played and resumed, the estimate of the word heard and the reading time, and `ReadingAloud`, the class that reads a text
 to the end of its audio with pause, resume, stop and the change of the speed and of the model. `ReadingAloud` knows what
-is read only as a value of a type its caller chooses, and takes the thread pool, the scheduler, the settings, the reports
+is read only as a value of a type its caller chooses, and takes the thread pool, the scheduler, the settings, the
+reports
 and the notice of a change from its caller.
 
 `core` has no dependency on the IntelliJ Platform, neither for its code nor for its tests, so that another JVM
@@ -641,7 +701,8 @@ needs that host as well.
 otherwise. It downloads both speech models from Hugging Face, through the installer of the plugin and over the network,
 into the folder `aloudrite` in it, prints how long each took, and checks that each model holds exactly the files of its
 list. It is also how a machine gets the models for the tests that run the real engine, which look in the folder that
-`XDG_DATA_HOME` names on Linux. Put the aligner model `english-mfa-v3.1.0` in the same folder as well for `RealAlignerTest`,
+`XDG_DATA_HOME` names on Linux. Put the aligner model `english-mfa-v3.1.0` in the same folder as well for
+`RealAlignerTest`,
 and run the tests with `XDG_DATA_HOME` set to that folder. Gradle does not take the variable as an input, so `--rerun`
 makes the test run again:
 
@@ -683,7 +744,8 @@ and it took 35 minutes on a machine with 6 processors:
 ALOUDRITE_MEASURE_READING_TIME=1 ./gradlew :core:cleanTest :core:test --tests com.ritenoar.aloudrite.core.ReadingTimeMeasurement
 ```
 
-`EngineLengthsMeasurement` runs only with `ALOUDRITE_MEASURE_ENGINE_LENGTHS` set and the int8 model in its folder, and is
+`EngineLengthsMeasurement` runs only with `ALOUDRITE_MEASURE_ENGINE_LENGTHS` set and the int8 model in its folder, and
+is
 reported as skipped otherwise. It makes the sentences that unit 0030 compares with sherpa-onnx 1.13.8 with the real
 engine, and writes the number of samples of each to `build/engine-lengths.txt`:
 
@@ -703,23 +765,34 @@ that is never in place, and writes them with their medians to `build/first-write
 ALOUDRITE_MEASURE_FIRST_AUDIO=1 ./gradlew :core:cleanTest :core:test --tests com.ritenoar.aloudrite.core.FirstAudioMeasurement
 ```
 
-`HighlightFollowingMeasurement` runs only with `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING` set, on a platform with speech and
+`HighlightFollowingMeasurement` runs only with `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING` set, on a platform with speech
+and
 with the fp32 model in its folder, and is reported as skipped otherwise. For every piece of words of
-`samples/markdown-features.md` and for the 11 sentences of the trial of unit 0028, each read as a file of its own, read in
-Heart with the fp32 model at 1.0× and at 1.5×, it measures how often the word that the highlight shows is the word that is
-heard, counting every 10 ms within the words only. The word shown is that of the estimate of the plugin and, beside it in the
-same run and on the same audio, the word that the alignment of the engine's audio of each piece with its words gives, shown
+`samples/markdown-features.md` and for the 11 sentences of the trial of unit 0028, each read as a file of its own, read
+in
+Heart with the fp32 model at 1.0× and at 1.5×, it measures how often the word that the highlight shows is the word that
+is
+heard, counting every 10 ms within the words only. The word shown is that of the estimate of the plugin and, beside it
+in the
+same run and on the same audio, the word that the alignment of the engine's audio of each piece with its words gives,
+shown
 with no delay and with the delay of `WORD_DELAY_MILLISECONDS`, as unit 0028 builds it. That needs the aligner model
 `english-mfa-v3.1.0` in the folder of the speech models, unpacked from
-`https://huggingface.co/csukuangfj/fa-models/resolve/39914ed8514a568e2d24a5e785608e1abb429133/english-mfa-v3.1.0.tar.bz2` (47,567,475 bytes, SHA-256
-`86235e50fc9a8d9351c5622756c2cacd5164e3211fcbdf84bedbd00c98e916da`); without it the table gives the shares by the estimate
+`https://huggingface.co/csukuangfj/fa-models/resolve/39914ed8514a568e2d24a5e785608e1abb429133/english-mfa-v3.1.0.tar.bz2`
+(47,567,475 bytes, SHA-256
+`86235e50fc9a8d9351c5622756c2cacd5164e3211fcbdf84bedbd00c98e916da`); without it the table gives the shares by the
+estimate
 alone and says so. A piece that the aligner does not place word for word counts by the estimate for the alignment and is
 named with the reason. The word heard is
 the one that the model says at the moment, by the durations that `model.onnx` itself gives for its tokens, run with ONNX
-Runtime for Java and carried through the rule by which sherpa-onnx 2.0.2 shortens the silences of its audio. Words that eSpeak
-NG joins into one phoneme word count as a group, which is right where the word shown is any word of it. A piece is left out
-and named with the reason where its words cannot be matched with the phoneme words, or where the audio of `model.onnx` so
-shortened differs from the engine's by more than 1% in length or 10% in level. It writes the share of each set and speed and of each piece to
+Runtime for Java and carried through the rule by which sherpa-onnx 2.0.2 shortens the silences of its audio. Words that
+eSpeak
+NG joins into one phoneme word count as a group, which is right where the word shown is any word of it. A piece is left
+out
+and named with the reason where its words cannot be matched with the phoneme words, or where the audio of `model.onnx`
+so
+shortened differs from the engine's by more than 1% in length or 10% in level. It writes the share of each set and speed
+and of each piece to
 `build/highlight-following.txt`:
 
 ```sh
