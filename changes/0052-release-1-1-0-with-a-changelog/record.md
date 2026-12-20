@@ -37,5 +37,19 @@ timestamp: 2026-12-20T12:17:15Z
   plan sets them in the build, where a version without a section fails
 - 2026-12-20T12:32:50Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
   `in-progress`
+- 2026-12-20T12:37:25Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, built the plan. The five new or
+  changed tests of `ChangeNotesTest` and `PublishingDocumentsTest` failed at `3d3e8c0`, before the changelog and the
+  documents. Added to the plan a commit that only wraps the lines of `README.md`, since `agentrite wrap` wraps the whole
+  file, so that the change of content stays readable
+- 2026-12-20T12:37:25Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, verified the work. At `6e99388`,
+  `./gradlew :test --rerun :core:test --rerun` ran 1190 tests with no failure and 8 skipped: `RealModelDownloadTest` and
+  the measurements `ReadingTimeMeasurement`, `EngineSilenceMeasurement`, `EngineLengthsMeasurement`,
+  `HighlightFollowingMeasurement`, `FirstAudioMeasurement` (two tests) and `EngineThreadsMeasurement`.
+  `npm run check-changes` passed there. With the build files and the changelog as committed there,
+  `./gradlew buildPlugin` made `aloudrite-intellij-1.1.0.zip` with both jars at 1.1.0, the `<change-notes>` in it held
+  the section of 1.1.0 and nothing of 1.0.0, `getChangelog` wrote that section without its heading, and with
+  `## Unreleased` in place of `## 1.1.0` `patchPluginXml` failed with "Version is missing: 1.1.0". Against
+  `origin/master`, `docs/publishing.md` changes only its introduction and adds part 8. Did not run
+  `./gradlew verifyPlugin` or `signPlugin`, and did not try the steps of part 8
 
 ## Amendments

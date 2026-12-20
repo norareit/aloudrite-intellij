@@ -77,6 +77,7 @@ The unit changes no native code, audio output or model download, so it needs no 
 
 ### The documents
 
+- [x] Wrap the over-long lines that `README.md` had before, in a commit of their own with no change of words
 - [x] In `README.md`, replace `1.0.0` in the five names of archives, under "Building", "The two modules", "Signing the
   archive" and "Installing in an IDE", by `<version>`, and say at the first that it is the version in
   `build.gradle.kts`. Leave `Kokoro v1.0` as it is (R6)
