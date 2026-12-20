@@ -1,6 +1,6 @@
 ---
 kind: feature
-status: in-progress
+status: implemented
 timestamp: 2026-12-15T12:12:15Z
 ---
 
@@ -129,5 +129,6 @@ timestamp: 2026-12-15T12:12:15Z
   Blocking findings: none. The findings are in
   `.reviews/0050-read-inline-code-within-its-sentence--sol/review-2026-12-20T005930Z-openai-gpt-6.2-sol.md`. Did not
   verify how the sentences sound or how the highlights look in a running IDE
+- 2026-12-20T01:51:03Z [human] set the unit to implemented, on the review at `198d195`. The status is `implemented`
 
 ## Amendments
