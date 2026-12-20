@@ -611,7 +611,9 @@ shows to Hugging Face. How the plugin is signed and published on the Marketplace
 ./gradlew buildPlugin
 ```
 
-This builds the installable plugin archive, `build/distributions/aloudrite-intellij-1.0.0.zip`.
+This builds the installable plugin archive, `build/distributions/aloudrite-intellij-<version>.zip`, where `<version>` is
+the version in `build.gradle.kts`. What is new in each version is in [CHANGELOG.md](CHANGELOG.md). The build takes the
+change notes of the plugin from the section there for the version built, and fails without one.
 
 ### The two modules
 
@@ -627,7 +629,7 @@ and the notice of a change from its caller.
 
 `core` has no dependency on the IntelliJ Platform, neither for its code nor for its tests, so that another JVM
 application can use it. It expects the Kotlin standard library from its user, which the IDE is for the plugin, and the
-plugin archive carries it as the jar `aloudrite-core-1.0.0.jar` in `lib/`.
+plugin archive carries it as the jar `aloudrite-core-<version>.jar` in `lib/`.
 
 The plugin, the root project, holds the package `com.ritenoar.aloudrite` and adds to `core` what belongs to the IDE: the
 actions, the tool window, the settings, the highlights in the editor and in the preview, and the download of the models.
@@ -636,11 +638,13 @@ actions, the tool window, the settings, the highlights in the editor and in the 
 ./gradlew :core:build
 ```
 
-This builds `core` alone, into `core/build/libs/aloudrite-core-1.0.0.jar`, and `./gradlew :core:test` tests it alone.
+This builds `core` alone, into `core/build/libs/aloudrite-core-<version>.jar`, and `./gradlew :core:test` tests it
+alone.
 
 ## Signing the archive
 
-`./gradlew signPlugin` makes `build/distributions/aloudrite-intellij-1.0.0-signed.zip` when the environment variables
+`./gradlew signPlugin` makes `build/distributions/aloudrite-intellij-<version>-signed.zip` when the environment
+variables
 `CERTIFICATE_CHAIN`, `PRIVATE_KEY` and `PRIVATE_KEY_PASSWORD` hold the certificate chain, the encrypted private key and
 its password, and `./gradlew verifyPluginSignature` checks the result. Without them `signPlugin` is skipped, and
 `./gradlew buildPlugin` and the tests work as before. The build refuses `--info` and `--debug` for `signPlugin`, since
@@ -806,7 +810,7 @@ It needs nothing but the model and what Gradle fetches.
 1. Build the archive with `./gradlew buildPlugin`
 2. In the IDE, open Settings, then Plugins
 3. Click the gear icon and choose "Install Plugin from Disk..."
-4. Select `build/distributions/aloudrite-intellij-1.0.0.zip` and restart the IDE when it asks
+4. Select `build/distributions/aloudrite-intellij-<version>.zip` and restart the IDE when it asks
 
 The archive installs in IDEs of version 2026.2 and later.
 

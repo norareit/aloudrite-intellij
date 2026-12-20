@@ -34,6 +34,11 @@ one role file and holds no instructions of its own:
 
 The change check is `npm run check-changes`, which runs the kit's script.
 
+A version is released by a unit of its own, whose spec, or record for a task, lists the units implemented since the tag
+of the version before and says of each whether it changes the plugin archive. The section of the version in
+[CHANGELOG.md](CHANGELOG.md) covers each unit that does. The changelog is written in that unit only, for users, without
+numbers of units and without a date. The steps after the unit are in [docs/publishing.md](docs/publishing.md).
+
 ## Specific to this project
 
 <!--

@@ -77,14 +77,14 @@ The unit changes no native code, audio output or model download, so it needs no 
 
 ### The documents
 
-- [ ] In `README.md`, replace `1.0.0` in the five names of archives, under "Building", "The two modules", "Signing the
+- [x] In `README.md`, replace `1.0.0` in the five names of archives, under "Building", "The two modules", "Signing the
   archive" and "Installing in an IDE", by `<version>`, and say at the first that it is the version in
   `build.gradle.kts`. Leave `Kokoro v1.0` as it is (R6)
-- [ ] In `README.md`, under "Building", say that what is new in each version is in `CHANGELOG.md`, with a link, and that
+- [x] In `README.md`, under "Building", say that what is new in each version is in `CHANGELOG.md`, with a link, and that
   the build takes the change notes from its section for the version built and fails without one (R3, R6)
-- [ ] In `docs/publishing.md`, say in the introduction that parts 1 to 7 are for the first publication and part 8 for
+- [x] In `docs/publishing.md`, say in the introduction that parts 1 to 7 are for the first publication and part 8 for
   each later version. Change nothing in parts 1 to 7, the names with `1.0.0` included (R4)
-- [ ] In `docs/publishing.md`, add "## 8. A version after the first", with these steps in this order (R4):
+- [x] In `docs/publishing.md`, add "## 8. A version after the first", with these steps in this order (R4):
     1. On the host, check out `master` with the unit of the version merged and nothing uncommitted, and see that
        `build.gradle.kts` and the first section of `CHANGELOG.md` name the version
     2. Compare the libraries with those of the version before, with
@@ -109,27 +109,27 @@ The unit changes no native code, audio output or model download, so it needs no 
        do after a refusal: a fix in a unit of its own and a new version number, as part 7 says. Once published, look at
        the change notes on the page of the plugin, and have the day logged as an amendment in the record of the unit of
        the version
-- [ ] In `AGENTS.md`, under "Changes in this project", say that a version is released by a unit of its own, whose spec,
+- [x] In `AGENTS.md`, under "Changes in this project", say that a version is released by a unit of its own, whose spec,
   or record for a task, lists the units implemented since the tag of the version before and says of each whether it
   changes the plugin archive, and that the section of the version in `CHANGELOG.md` covers each unit that does. Add that
   the changelog is written in that unit only, for users, without numbers of units and without a date (R5)
 
 ## Verification
 
-- [ ] `./gradlew test` passes, with the skipped tests named in the record
-- [ ] `./gradlew buildPlugin` makes `build/distributions/aloudrite-intellij-1.1.0.zip`, with
+- [x] `./gradlew test` passes, with the skipped tests named in the record
+- [x] `./gradlew buildPlugin` makes `build/distributions/aloudrite-intellij-1.1.0.zip`, with
   `aloudrite-intellij-1.1.0.jar` and `aloudrite-core-1.1.0.jar` in its `lib/`
-- [ ] The `<change-notes>` of `META-INF/plugin.xml` in `aloudrite-intellij-1.1.0.jar` of that archive hold the text of
+- [x] The `<change-notes>` of `META-INF/plugin.xml` in `aloudrite-intellij-1.1.0.jar` of that archive hold the text of
   R2, with `isReady?` as code, and nothing of the section of 1.0.0
-- [ ] With the heading `## 1.1.0` changed to `## Unreleased` and not committed, `./gradlew patchPluginXml` fails with
+- [x] With the heading `## 1.1.0` changed to `## Unreleased` and not committed, `./gradlew patchPluginXml` fails with
   "Version is missing: 1.1.0". The heading is put back afterwards
-- [ ] `./gradlew getChangelog --no-header --output-file=build/release-notes.md` writes the section of 1.1.0 without its
+- [x] `./gradlew getChangelog --no-header --output-file=build/release-notes.md` writes the section of 1.1.0 without its
   heading
-- [ ] `git diff master -- docs/publishing.md` changes nothing in parts 1 to 7
-- [ ] `npm run check-changes` passes
+- [x] `git diff master -- docs/publishing.md` changes nothing in parts 1 to 7
+- [x] `npm run check-changes` passes
 
 ## Commit Points
 
 - [x] The tests, of which only the new and changed ones fail
 - [x] The changelog, the version and the change notes, after which `ChangeNotesTest` passes
-- [ ] The README, the guide and `AGENTS.md`, after which every test passes
+- [x] The README, the guide and `AGENTS.md`, after which every test passes

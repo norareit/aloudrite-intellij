@@ -1,7 +1,8 @@
 # Publishing AloudRite on the JetBrains Marketplace
 
-This is the checklist for the first publication of the plugin, written for the developer. It holds what only the
-developer can do. What the repository can prepare was prepared in unit 0044 under `changes/`, and the reasons are in
+This is the checklist for publishing the plugin, written for the developer. Parts 1 to 7 are for the first publication,
+and part 8 is for each later version. It holds what only the developer can do. What the repository can prepare was
+prepared in unit 0044 under `changes/`, and the reasons are in
 its `spec.md`. The pages of JetBrains it follows were read on 2026-11-23, and they change, so read the page of a step
 again where it matters.
 
@@ -196,3 +197,76 @@ and unhiding cannot be undone.
   [plugin updates](https://plugins.jetbrains.com/docs/marketplace/plugin-updates.html) says
 * Publishing asks that the plugin follows changes to the Approval Guidelines within 30 days, that the notices that
   JetBrains sends to the account's address are read, and that you do not solicit reviews
+
+## 8. A version after the first
+
+`<version>` is the version that is published, and `<previous>` the one before it. A unit of its own prepares a version,
+and these steps follow once it is implemented and merged.
+
+1. On the host, check out `master` with the unit of the version merged and nothing uncommitted, and see that
+   `build.gradle.kts` and the first section of `CHANGELOG.md` name `<version>`:
+
+   ```sh
+   git switch master
+   git pull
+   git status
+   ```
+
+2. Compare the libraries with those of the version before:
+
+   ```sh
+   git diff v<previous> -- core/build.gradle.kts THIRD-PARTY.md scripts/third-party-sources.tsv
+   ```
+
+   While the libraries in the archive are those of 1.0.0, their source archives stay in the release `v1.0.0`, which is
+   never deleted, and the new release carries none. A version that changes a library needs the sources in a release of
+   its own, made as part 2 says, and `THIRD-PARTY.md` has to name that release before the tag is made.
+
+3. Run the checks. The verifier has to answer as part 3 asks of it:
+
+   ```sh
+   npm run check-changes
+   ./gradlew test
+   ./gradlew verifyPlugin
+   ```
+
+4. Sign the archive with the key of 1.0.0. Put the encrypted key and the certificate of 1.0.0 back in `.signing/` from
+   the password manager, as `private_encrypted.pem` and `chain.crt`, and make no new ones. Set the variables as step 5
+   of part 1 says, with no `--info` or `--debug`, and run:
+
+   ```sh
+   ./gradlew signPlugin verifyPluginSignature
+   ```
+
+   Then `unset CERTIFICATE_CHAIN PRIVATE_KEY PRIVATE_KEY_PASSWORD` and remove the `.signing/` folder. The sandbox mounts
+   the project directory, so do not start it while the folder exists.
+
+5. Install `build/distributions/aloudrite-intellij-<version>-signed.zip` from disk in a clean IDE under Settings ›
+   Plugins › the gear › Install Plugin from Disk. The IDE must not warn that the plugin is unsigned. Read a Markdown
+   file
+   with it
+
+6. Make the tag at the commit the archive was built from, and push it:
+
+   ```sh
+   git tag -a v<version> -m "AloudRite <version>" <commit>
+   git push origin v<version>
+   ```
+
+7. Write the section of the version in `CHANGELOG.md` to a file, and make the release with it as its notes:
+
+   ```sh
+   ./gradlew getChangelog --no-header --output-file=build/release-notes.md
+   gh release create v<version> --verify-tag --title "AloudRite <version>" --notes-file build/release-notes.md
+   ```
+
+8. On the page of the plugin on the Marketplace, signed in, choose "Upload Update", and give
+   `build/distributions/aloudrite-intellij-<version>-signed.zip` and the channel `Stable`, not hidden. The change notes
+   are in the archive. The Marketplace refuses a version that it already has
+
+9. Wait for the review of JetBrains. Write to marketplace@jetbrains.com when no notification came within 2 business
+   days,
+   as the page on [plugin updates](https://plugins.jetbrains.com/docs/marketplace/plugin-updates.html) says. After a
+   refusal, fix what it names in a unit of its own and upload under a new version number, as part 7 says. Once the
+   version is published, look at its change notes on the page of the plugin, and have the day logged as an amendment in
+   the record of the unit of the version
