@@ -69,11 +69,11 @@ The unit changes no native code, audio output or model download, so it needs no 
 
 ### The version and its notes
 
-- [ ] Write `CHANGELOG.md`, with the section of 1.1.0 word for word as R2 gives it, and a section of 1.0.0 that says it
+- [x] Write `CHANGELOG.md`, with the section of 1.1.0 word for word as R2 gives it, and a section of 1.0.0 that says it
   is the first version and in one sentence what the plugin does (R2)
-- [ ] In `build.gradle.kts`, apply the Changelog Plugin, set the version to `1.1.0` and set `changeNotes` as under
+- [x] In `build.gradle.kts`, apply the Changelog Plugin, set the version to `1.1.0` and set `changeNotes` as under
   Approach, with its comment (R1, R3)
-- [ ] Run `ChangeNotesTest` and see it pass (R1, R3)
+- [x] Run `ChangeNotesTest` and see it pass (R1, R3)
 
 ### The documents
 
@@ -131,5 +131,5 @@ The unit changes no native code, audio output or model download, so it needs no 
 ## Commit Points
 
 - [x] The tests, of which only the new and changed ones fail
-- [ ] The changelog, the version and the change notes, after which `ChangeNotesTest` passes
+- [x] The changelog, the version and the change notes, after which `ChangeNotesTest` passes
 - [ ] The README, the guide and `AGENTS.md`, after which every test passes

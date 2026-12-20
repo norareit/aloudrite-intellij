@@ -1,15 +1,17 @@
+import org.jetbrains.changelog.Changelog
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 
 plugins {
     id("org.jetbrains.kotlin.jvm") version "2.4.21"
     id("org.jetbrains.intellij.platform") version "2.19.0"
+    id("org.jetbrains.changelog") version "2.5.0"
 }
 
 val archiveSizeLimitInBytes = 30_000_000L
 
 allprojects {
     group = "com.ritenoar"
-    version = "1.0.0"
+    version = "1.1.0"
 
     repositories {
         mavenCentral()
@@ -95,6 +97,11 @@ intellijPlatform {
     pluginConfiguration {
         ideaVersion {
             sinceBuild = "262"
+        }
+        // Set here although the Changelog Plugin sets the notes by itself, as it falls back to an "Unreleased" section, and
+        // a version without a section of its own has to fail the build
+        changeNotes = provider {
+            changelog.renderItem(changelog.get(project.version.toString()).withHeader(false), Changelog.OutputType.HTML)
         }
     }
     signing {
