@@ -111,6 +111,15 @@ class ReadFromTheCaretTest {
     }
 
     @Test
+    fun aPressSendsInlineCodeAndItsSurroundingProseToTheEngineInOneCall() {
+        val inlineCodeFile = markdownFile("Open `README.md`, then wait.")
+        pressTheButtonOn(action, inlineCodeFile, null, editors.textEditorOf(inlineCodeFile))
+        standIns.runKeptWorks()
+
+        assertEquals(listOf("Open “README.md”, then wait."), standIns.textsMade)
+    }
+
+    @Test
     fun anEmptySelectionReadsFromTheCaret() {
         val editor = editors.textEditorWithCaretAt(file, offsetOf("Third", 1))
         runInEdtAndWait { editor.editor.selectionModel.setSelection(offsetOf("Third", 1), offsetOf("Third", 1)) }

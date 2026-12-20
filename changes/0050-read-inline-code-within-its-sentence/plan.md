@@ -117,6 +117,13 @@ the models in place.
 - [x] Remove the empty-code guard from `quotedCode`: parsed code spans are nonempty and slicing drops empty marks
   (C3)
 - [x] Align the changed pause table row with its neighbors (C4)
+- [ ] Preserve marked trailing white space while adding list punctuation, and test the literal and white-space-only
+  cases (S1)
+- [ ] Keep the leading white space of a nonblank code span inside its quotes, on the new piece's side of any sentence
+  or clause cut. Mark the opening quote separately from the code range so the ordinary cut scanner can look through
+  it. Test the sentence, clause and caret cases (S2)
+- [ ] Start a Markdown reading through the IDE action and assert the quoted sentence reaches the stand-in engine in
+  one call (C5)
 
 ## Verification
 

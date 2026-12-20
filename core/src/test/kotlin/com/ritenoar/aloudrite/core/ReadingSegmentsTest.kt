@@ -374,6 +374,16 @@ class ReadingSegmentsTest {
     }
 
     @Test
+    fun endingAListItemKeepsTrailingWhiteSpaceInsideTheCodeQuotes() {
+        assertEquals(listOf("Run “x ”."), piecesIn(segmentsOf("- Run `x `")))
+    }
+
+    @Test
+    fun endingAListItemKeepsWhiteSpaceOnlyCodeAsOneSpace() {
+        assertEquals(listOf("one ."), piecesIn(segmentsOf("- one`   `")))
+    }
+
+    @Test
     fun aSelectionInsideInlineCodeWithPunctuationIsOnePiece() {
         val markdown = "Say `one two. three, four` now."
         val start = markdown.indexOf("two")
@@ -497,10 +507,20 @@ class ReadingSegmentsTest {
     }
 
     @Test
-    fun leadingWhiteSpaceAfterASentenceEndStaysWithThePreviousSentence() {
+    fun leadingWhiteSpaceAfterASentenceEndStaysInsideTheCodeQuotes() {
         val markdown = "Open `README.md`.` Then` go."
 
-        assertEquals(listOf("Open “README.md”. ", "“Then” go."), piecesIn(segmentsOf(markdown)))
+        assertEquals(listOf("Open “README.md”.", "“ Then” go."), piecesIn(segmentsOf(markdown)))
+    }
+
+    @Test
+    fun leadingWhiteSpaceInCodeStillAllowsAnOrdinaryClauseCut() {
+        val clause = "This is a very long clause with enough words to reach the normal threshold,"
+        val markdown = "$clause` next` please."
+        val segments = segmentsOf(markdown)
+
+        assertEquals(listOf(clause, "“ next” please."), piecesIn(segments))
+        assertEquals(listOf(markdown), sentencesIn(markdown, segments))
     }
 
     @Test

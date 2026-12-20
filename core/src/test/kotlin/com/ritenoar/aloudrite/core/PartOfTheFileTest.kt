@@ -318,7 +318,7 @@ class PartOfTheFileTest {
     fun aCaretInInlineCodeStartingWithASpaceAfterAFullStopStartsAtThatSentence() {
         val markdown = "Intro.\n\nOpen `README.md`.` Then` go."
 
-        assertEquals("“Then” go.", heard(markdown, caretIn(markdown, "Then")))
+        assertEquals("“ Then” go.", heard(markdown, caretIn(markdown, "Then")))
     }
 
     @Test
