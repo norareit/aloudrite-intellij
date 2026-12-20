@@ -116,5 +116,13 @@ timestamp: 2026-12-15T12:12:15Z
 - 2026-12-20T00:53:53Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C5`:
   at `bb35189` with `ReadFromTheCaretTest.kt` from `ee3aeea`, the focused IDE action test failed because the stand-in
   engine received separate unquoted calls instead of the quoted sentence in one call.
+- 2026-12-20T00:57:30Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Fixed `S1` and `S2` in
+  `2439dcc`: list endings keep marked white space, and the opening quote stays with the literal leading space on the
+  code side of a sentence or clause cut. The opening quote flag follows the mark when offsets shift. The IDE action test
+  for `C5` in `ee3aeea` passes with the feature. After the fixes, the focused core tests and
+  `./gradlew test --parallel --continue buildPlugin` passed. Core reported 646 tests with seven measurements skipped,
+  plugin reported 540 with only `RealModelDownloadTest` skipped, and neither suite had failures. The real speech and
+  aligner tests ran with their models, and the plugin archive built. The Linux x64 listening and highlight check is
+  still outstanding. The status stays `in-progress`.
 
 ## Amendments
