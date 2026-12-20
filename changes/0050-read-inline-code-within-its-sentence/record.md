@@ -82,5 +82,12 @@ timestamp: 2026-12-15T12:12:15Z
 - 2026-12-20T00:36:48Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C3`:
   none, the removed branch handled only empty code marks. CommonMark does not emit empty code spans, and slicing drops
   marks that do not overlap its result, so no reading of supported Markdown can distinguish the two versions.
+- 2026-12-20T00:38:40Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Fixed `C1`, `C2`, `C3`
+  and `C4` in `1fed8b1`. Checked that the four comments match the surrounding punctuation style and that the pause table
+  pipe columns align; left the unrelated guide line breaks unchanged after wrapping. On `1fed8b1`,
+  `./gradlew test --parallel --continue buildPlugin` passed: 643 core tests with seven measurements skipped, 539 plugin
+  tests with only `RealModelDownloadTest` skipped, no failures, and the plugin archive built. The real speech and
+  aligner tests ran with their models. The Linux x64 listening and highlight check is still outstanding. The status
+  stays `in-progress`.
 
 ## Amendments
