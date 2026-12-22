@@ -193,5 +193,8 @@ timestamp: 2026-12-22T15:24:53Z
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T172717Z-openai-gpt-6.2-sol.md`. Ran
   the full suites and the build with all three models in place, and the regression suites at `9165d2f`. Did not rerun
   the model-duration probe or verify the highlight in the IDE.
+- 2026-12-22T23:44:41Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, proposed to decline
+  `S3`: fixing the supplementary-digit case would require the symbol scan to look across a reading-word boundary. The
+  uncommon highlight error is acceptable without changing those boundaries.
 
 ## Amendments
