@@ -1,6 +1,7 @@
 package com.ritenoar.aloudrite.core
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
@@ -27,5 +28,16 @@ class EspeakSpelledNamesTest {
         val words = piecesOfWordsOf(sentence).flatMap { piece -> partsOfThePiece(piece, ::wordsOfNameByEspeak).flatten() }
 
         assertEquals(listOf("choose", "ghz", "mhz", "or", "x", "m", "l", "parser", "here"), words)
+    }
+
+    @Test
+    fun aLongMixedCaseTestNameIsNotSpelledOut() {
+        val name = "anAttemptWhileAnotherProcessHoldsTheLockStartsNothingAndTheLockIsFreeOnceThatProcessIsGone"
+        val piece = piecesOfWordsOf("`$name`").single()
+
+        val words = partsOfThePiece(piece, ::wordsOfNameByEspeak).single()
+
+        assertTrue(words.any { it.length > 1 })
+        assertEquals(name.lowercase(), words.joinToString(""))
     }
 }

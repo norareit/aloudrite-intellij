@@ -93,6 +93,55 @@ class EspeakPhonemesTest {
         assertEquals(PHONEMES_UNDER_1_5_9.toString(), found.toString())
     }
 
+    @Test
+    fun aDocumentWithALongRunOfDottedLettersGivesOrderedRowsAndAudio() {
+        EspeakPhonemes.useDataOf(modelData)
+        val parts = listOf("A.", "B.", "C.", "D.", "E.").map { it.repeat(20) }
+        val text = (piecesOfWordsOf(parts.joinToString("")).single().spoken as Words).text
+        val tokens = tokenCodePointsOf(Files.readAllLines(modelFolder.resolve(TOKENS_FILE_NAME)))
+        val language = DEFAULT_VOICE.accent.espeakLanguage
+        val rows = PhonemeRows(tokens, EspeakPhonemes::sentencesOf).rowsOf(text, language)
+        val expected = PhonemeRows(tokens) { _, accent -> parts.flatMap { EspeakPhonemes.sentencesOf(it, accent) } }
+
+        assertTrue(rows.isNotEmpty())
+        assertEquals(expected.rowsOf(text, language).asPhonemeStrings(), rows.asPhonemeStrings())
+        assertTrue(rows.all { it.size in 1..MAXIMUM_TOKENS_PER_ROW })
+
+        var heardSound = false
+        KokoroSpeechEngine(modelFolder, INT8_MODEL.modelFileName, 1, debugOutput = false).use { engine ->
+            engine.speak(text, 1.0f, DEFAULT_VOICE) { samples ->
+                assertTrue(samples.all(Float::isFinite))
+                heardSound = heardSound || samples.any { it != 0.0f }
+                true
+            }
+        }
+        assertTrue(heardSound)
+    }
+
+    @Test
+    fun aLongRunOfDottedLettersCanContinueAcrossSpaces() {
+        val parts = listOf("before " + "A. ".repeat(20), "B. ".repeat(20), "C. ".repeat(20),
+            "D. ".repeat(20), "E. ".repeat(20) + "after")
+
+        assertPhonemesOfParts(parts)
+    }
+
+    @Test
+    fun aLongRunOfDottedNonAsciiLettersIsPhonemizedInParts() {
+        assertPhonemesOfParts(List(5) { "É.".repeat(20) })
+    }
+
+    private fun assertPhonemesOfParts(parts: List<String>) {
+        EspeakPhonemes.useDataOf(modelData)
+        val found = EspeakPhonemes.sentencesOf(parts.joinToString(""), "en-us").asPhonemeStrings()
+        val expected = parts.flatMap { EspeakPhonemes.sentencesOf(it, "en-us") }.asPhonemeStrings()
+
+        assertTrue(expected.isNotEmpty())
+        assertEquals(expected, found)
+    }
+
+    private fun List<IntArray>.asPhonemeStrings(): List<String> = map { String(it, 0, it.size) }
+
     private companion object {
         // Found under piper-phonemize 1.5.9 on a80af4a, with the int8 model, on Linux x64
         val PHONEMES_UNDER_1_5_9: Map<String, String> = mapOf(
