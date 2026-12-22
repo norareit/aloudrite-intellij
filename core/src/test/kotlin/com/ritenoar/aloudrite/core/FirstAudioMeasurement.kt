@@ -126,6 +126,7 @@ class FirstAudioMeasurement {
             nowMillis = { System.nanoTime() / 1_000_000 },
             runLater = { _, work -> work() },
             pieceAligning = pieceAligning,
+            isSpelledOut = ::isSpelledOutByEspeak,
             wordDelayMillis = { WORD_DELAY_MILLISECONDS },
         )
         val target = "measured.md"

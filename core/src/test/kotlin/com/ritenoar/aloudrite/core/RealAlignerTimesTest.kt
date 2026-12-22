@@ -57,7 +57,7 @@ class RealAlignerTimesTest {
     private fun RealEngineAndAligner.comparedWordsOf(piece: ReadingSegment, sentence: ReferencedSentence, speed: ReadingSpeed, where: String): List<ComparedWord> {
         val samples = audioOf(piece, speed)
         val reference = checkNotNull(startsOf(samples, piece.words.map { referenceWordsOf(it, sentence) })) { "No reference alignment for $where" }
-        val starts = startsOf(samples, piece.words.map { partsOf(it) }) ?: piece.words.map { null }
+        val starts = startsOf(samples, partsOfThePiece(piece, ::isSpelledOutByEspeak)) ?: piece.words.map { null }
         return piece.words.indices.map { ComparedWord(piece.words[it].text, starts[it], reference[it]) }
     }
 
@@ -71,7 +71,7 @@ class RealAlignerTimesTest {
 
     private fun RealEngineAndAligner.wordsWithoutAStartOf(sentence: String, speed: ReadingSpeed): List<String> =
         piecesOfWordsOf(sentence).flatMap { piece ->
-            val starts = startsOf(audioOf(piece, speed), piece.words.map { partsOf(it) }) ?: piece.words.map { null }
+            val starts = startsOf(audioOf(piece, speed), partsOfThePiece(piece, ::isSpelledOutByEspeak)) ?: piece.words.map { null }
             println("\"$sentence\" at ${speed.display}: " + piece.words.zip(starts).joinToString { (word, start) -> "${word.text} ${shown(start)}" })
             piece.words.zip(starts).filter { (_, start) -> start == null }.map { (word, _) -> "\"${word.text}\" of \"$sentence\"" }
         }

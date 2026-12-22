@@ -69,6 +69,7 @@ class SpeechStandIns<Target : Any> {
     // whether an alignment is ready before a piece plays, while it plays or never
     val keptAlignmentWorks: MutableList<() -> Unit> = Collections.synchronizedList(mutableListOf())
     var alignerModelInPlace = true
+    var spelledNames = emptySet<String>()
     var aligningFails: Throwable? = null
     val loggedAlignmentFailures: MutableList<Throwable> = Collections.synchronizedList(mutableListOf())
     val alignedWords: MutableList<List<String>> = Collections.synchronizedList(mutableListOf())
@@ -136,6 +137,7 @@ class SpeechStandIns<Target : Any> {
             runOnItsThread = { work -> keptAlignmentWorks += work },
             logFailure = { loggedAlignmentFailures += it },
         ),
+        isSpelledOut = { it in spelledNames },
         wordDelayMillis = { wordDelayMilliseconds },
     )
 

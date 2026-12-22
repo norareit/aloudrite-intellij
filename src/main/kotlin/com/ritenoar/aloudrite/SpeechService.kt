@@ -21,6 +21,7 @@ import com.ritenoar.aloudrite.core.SpeechModel
 import com.ritenoar.aloudrite.core.WORD_DELAY_PROPERTY
 import com.ritenoar.aloudrite.core.engineThreadCount
 import com.ritenoar.aloudrite.core.isEngineDebugOutputOn
+import com.ritenoar.aloudrite.core.isSpelledOutByEspeak
 import com.ritenoar.aloudrite.core.minutesAndSeconds
 import com.ritenoar.aloudrite.core.userModelsFolder
 import com.ritenoar.aloudrite.core.wordDelayMilliseconds
@@ -50,6 +51,7 @@ class SpeechService(val reading: ReadingAloud<ReadingTarget>) : Disposable {
             AppExecutorUtil.getAppScheduledExecutorService().schedule(Runnable { work() }, delayMillis, TimeUnit.MILLISECONDS)
         },
         pieceAligningOfTheIde(),
+        ::isSpelledOutByEspeak,
         { wordDelayMilliseconds(System.getProperty(WORD_DELAY_PROPERTY)) },
     ))
 

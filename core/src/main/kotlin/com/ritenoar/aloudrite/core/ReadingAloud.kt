@@ -96,6 +96,7 @@ class ReadingAloud<Target : Any>(
     private val nowMillis: () -> Long,
     private val runLater: (delayMillis: Long, work: () -> Unit) -> Unit,
     private val pieceAligning: PieceAligning,
+    private val isSpelledOut: (name: String) -> Boolean,
     private val wordDelayMillis: () -> Int,
 ) : Readings<Target>, CurrentReading<Target>, ReadingModel, HeardReading<Target>, AutoCloseable {
 
@@ -339,7 +340,8 @@ class ReadingAloud<Target : Any>(
             run.copyInto(samples, offset)
             offset += run.size
         }
-        pieceAligning.align(samples, making.sampleRate, reading.partsOfThePiece(number)) { alignment ->
+        val parts = partsOfThePiece(reading.readingSegments.segments[number], isSpelledOut)
+        pieceAligning.align(samples, making.sampleRate, parts) { alignment ->
             if (alignment != null) reading.aligned(making, number, alignment)
         }
     }
@@ -671,8 +673,6 @@ class ReadingAloud<Target : Any>(
         fun segmentMade(audio: Making, segment: Int) = synchronized(this) {
             if (isCurrent(audio)) readingTime.segmentMade(segment)
         }
-
-        fun partsOfThePiece(segment: Int): List<List<String>> = readingSegments.segments[segment].words.map(::partsOf)
 
         // What was found for a making that a change has made stale is left out, as what the engine made is
         fun aligned(audio: Making, segment: Int, alignment: PieceAlignment) = synchronized(this) {

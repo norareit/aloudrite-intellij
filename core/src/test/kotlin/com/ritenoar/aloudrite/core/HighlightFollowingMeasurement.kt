@@ -192,7 +192,7 @@ class HighlightFollowingMeasurement {
     // does not place each word counts the piece by the estimate, with the reason
     private fun alignedStartsOf(segment: ReadingSegment, engineAudio: FloatArray, tools: Tools): AlignedStarts {
         val aligner = tools.aligner ?: return AlignedStarts(null, null)
-        val parts = segment.words.map { partsOf(it) }
+        val parts = partsOfThePiece(segment, ::isSpelledOutByEspeak)
         val intervals = try {
             aligner.align(engineAudio, tools.engine.sampleRate, parts.flatten())
         } catch (failure: RuntimeException) {

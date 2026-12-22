@@ -38,7 +38,7 @@ class RealAlignerTest {
 
     private fun RealEngineAndAligner.assertPieceAligned(segment: ReadingSegment, sentence: String, speed: ReadingSpeed) {
         val samples = audioOf(segment, speed)
-        val parts = segment.words.map { partsOf(it) }
+        val parts = partsOfThePiece(segment, ::isSpelledOutByEspeak)
         val where = "\"$sentence\" at ${speed.display}"
 
         val intervals = aligner.align(samples, engine.sampleRate, parts.flatten())

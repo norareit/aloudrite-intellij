@@ -140,7 +140,7 @@ symbol that stands alone keep their test that every word has a start.
   "Chapter 1: The tower", holding the sentences 1 to 8 of "Observed behavior" in the spec, in that order, each as a
   paragraph of its own and written as the spec writes it. Add a sentence to the opening paragraph of the file saying
   that a section of sentences with symbols and names that the voice says comes before the two chapters (R10)
-- [ ] Add the new signatures with today's behavior: `isSpelledOut(name, phonemesOf)` in the new `SpelledNames.kt`
+- [x] Add the new signatures with today's behavior: `isSpelledOut(name, phonemesOf)` in the new `SpelledNames.kt`
   answering false for every name, with a comment that says so, and `isSpelledOutByEspeak`; `partsOfThePiece` in
   `AlignerWords.kt`, and `partsOf(word, betweenWhiteSpace, isSpelledOut)` which does not use its new parameters yet; the
   parameter `isSpelledOut` of `ReadingAloud`, handed to `partsOfThePiece` in `alignThePiece`, with
@@ -237,7 +237,7 @@ symbol that stands alone keep their test that every word has a start.
 ## Commit Points
 
 - [x] The section "Spoken symbols" of the sample file
-- [ ] The new signatures and their callers, with no change of behavior
+- [x] The new signatures and their callers, with no change of behavior
 - [ ] The tests of `AlignerWordsTest.kt`, `SpelledNamesTest.kt`, `EspeakSpelledNamesTest.kt`,
   `ReadingAloudHeardTest.kt` and `RealAlignerTimesTest.kt`, before the code they cover, with the outcome of their run
   in `record.md`

@@ -4,11 +4,26 @@ import java.util.Locale
 
 // What the aligner is given for a word of the plugin, on plain values
 
+internal data class WordBoundaries(val beforeIsBlank: Boolean, val afterIsBlank: Boolean)
+
+fun partsOfThePiece(piece: ReadingSegment, isSpelledOut: (name: String) -> Boolean): List<List<String>> {
+    val text = (piece.spoken as? Words)?.text ?: return emptyList()
+    var afterWord = 0
+    return piece.words.map { word ->
+        val start = text.indexOf(word.text, startIndex = afterWord)
+        afterWord = start + word.text.length
+        val beforeIsBlank = start == 0 || text[start - 1].isWhitespace()
+        val afterIsBlank = afterWord == text.length || text[afterWord].isWhitespace()
+        partsOf(word, WordBoundaries(beforeIsBlank, afterIsBlank), isSpelledOut)
+    }
+}
+
 // The words that a word of the plugin is given to the aligner as, which are those the voice says for it as far as its
 // characters tell. The aligner finds only a short stretch of speech for a word that its lexicon lacks, so a path or a number
 // given whole would leave the words after it to be placed over its own speech. A word of punctuation only has none, which is
 // also a word of weight 0 in the estimate, so that the alignment never shows it
-fun partsOf(word: HeardWord): List<String> =
+@Suppress("UNUSED_PARAMETER")
+internal fun partsOf(word: HeardWord, betweenWhiteSpace: WordBoundaries, isSpelledOut: (name: String) -> Boolean): List<String> =
     word.text.split(WHITE_SPACE)
         .map { part -> part.trim { isPunctuation(it.code) } }
         .filter { it.isNotEmpty() }

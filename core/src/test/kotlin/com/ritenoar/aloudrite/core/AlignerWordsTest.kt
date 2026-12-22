@@ -5,6 +5,7 @@ import org.junit.Test
 import java.util.Locale
 
 class AlignerWordsTest {
+    private fun partsOf(word: HeardWord): List<String> = partsOf(word, WordBoundaries(true, true)) { false }
 
     private fun heardWord(text: String) = HeardWord(SourceRange(0, text.length), SourceRange(0, text.length), text.length, text)
 
