@@ -9,7 +9,8 @@ tags:
 # Markdown features
 
 This file is for listening to AloudRite. Each kind of Markdown comes first, in a short section of its own under a
-heading that names it. Two long chapters of plain prose follow at the end, to listen to a long reading and to stop one.
+heading that names it. A section of sentences with symbols and names that the voice says comes before the two
+chapters. Two long chapters of plain prose follow at the end, to listen to a long reading and to stop one.
 The front matter above the first heading, its title, date and tags, is not to be heard.
 
 ## Heading levels
@@ -157,6 +158,25 @@ The paragraph before the comment.
 <!-- A note for whoever edits this file, which a listener does not hear. -->
 
 The paragraph after the comment, which has <!-- another note --> a comment within it.
+
+## Spoken symbols
+
+The research in `research/2026-12-21-declines-and-run-outs/` covers 416 orchestrator runs of 208 units in 16 projects,
+
+The research in research/2026-12-21-declines-and-run-outs/ covers many runs of the units in the projects.
+
+Set `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` before you run the measurement in the core module.
+
+Neither `agent.sh` nor `agent` exists or is in the index.
+
+The fix of the Java binding for characters above U+FFFF, pull request 4062 of sherpa-onnx, was merged after the
+removal of eSpeak NG and is only in sherpa-onnx 2.0.
+
+The key `C:\Users\stef\AppData` is only there on Windows machines.
+
+It costs $12.50 a month and is paid on the 1st of the month.
+
+Write `SpeechService.kt`, an application-level light service, `@Service(Service.Level.APP)`, that is `Disposable`.
 
 ## Chapter 1: The tower
 
