@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: in-progress
+status: implemented
 timestamp: 2026-12-22T00:21:34Z
 ---
 
@@ -171,5 +171,6 @@ timestamp: 2026-12-22T00:21:34Z
   Ran the full suites on `3f32d8c`. The counts of tests in the full review of `aee21c3` counted the core module twice:
   that run had 1207 tests, 22 skipped and 0 failures. Did not verify the highlight in a running IDE or the 11-sentence
   aggregate measurement
+- 2026-12-22T15:18:46Z [human] set the unit to implemented, on the review at `3f32d8c`. The status is `implemented`
 
 ## Amendments
