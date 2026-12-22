@@ -115,6 +115,10 @@ voice spells as its letters.
 - **What the voice says decides whether a name is spelled, and not a rule on capitals.** A rule that spells every run of
   capitals gives "JSON" and "PATH" wrongly, and misses "npm". The plugin already has the phonemes of the text, so it can
   tell. How it does so is for the plan.
+- **A table of symbols over the times of the speech model itself.** The model knows how long each sound lasts, so its
+  own times would need no table, no words for numbers and no aligner. sherpa-onnx does not give them, so the plugin
+  would have to run the model through ONNX Runtime in place of sherpa-onnx. The human rejected that as too much for what
+  is left to fix. The table can miss a symbol, and the word after it can then come early.
 - **Both parts are needed.** With the symbols named but "APP" given as one word, "that" in sentence 8 still came at 2.20
   in place of 2.77.
 - The trial covered 67 sentences at both speeds: 12 of unit 0053, 45 taken at random from the documents of this project

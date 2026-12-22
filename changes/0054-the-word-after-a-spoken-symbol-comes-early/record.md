@@ -15,5 +15,9 @@ timestamp: 2026-12-22T15:24:53Z
   fix on 67 sentences at 1.0× and 1.5×, by test classes in a temporary clone outside the project. Read what the voice
   says for each symbol and for some names from the phonemes that the plugin hands the engine. Did not look at the
   highlight in the IDE. BTR1 and BTR2 are undecided. The status is `draft`
+- 2026-12-22T15:34:55Z [human] chose the table of symbols and the check of how the voice says a name over running the
+  speech model in the plugin for its own times
+- 2026-12-22T15:34:55Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, recorded that choice and its
+  limitation under the decisions of the spec. BTR1 and BTR2 are still undecided. The status stays `draft`
 
 ## Amendments
