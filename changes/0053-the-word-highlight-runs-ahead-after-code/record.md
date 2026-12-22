@@ -143,5 +143,10 @@ timestamp: 2026-12-22T00:21:34Z
   at `8f32b99`, before the fix, sentence 5 was right at 1.0×, where it was wrong in the run logged for that commit, and
   that the other six sentences were wrong again. The reviewer puts it down to the audio, which differs from run to run,
   so the failure of sentence 5 before the fix does not show in every run. The status stays `in-progress`
+- 2026-12-22T02:12:19Z [Antigravity CLI, google/gemini-4-neon] as the reviewer, on the variant `opus-5-6`, reviewed the
+  unit at `3a54951` as a delta review from `31ad1d3`. Returned no findings. Blocking findings: none. The findings are in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T021206Z-google-gemini-4-neon.md`.
+  Only `record.md` changed since `31ad1d3`, so the Gradle suites were not rerun; `npm run check-changes` passed. Did not
+  verify the highlights in a running IDE or rerun the 11-sentence aggregate measurement
 
 ## Amendments
