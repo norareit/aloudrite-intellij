@@ -245,7 +245,7 @@ symbol that stands alone keep their test that every word has a start.
 - [x] Add four regressions for the long mixed-case name from unit 0009, a Markdown document with a long run of
   dotted letters, a run across spaces and a run of non-ASCII dotted letters. Run each separately on the test-only
   commit and record the result, since a native crash stops the worker before it can run another test
-- [ ] Guard only the overlong dotted-letter runs at `EspeakPhonemes.sentencesOf`. Count Unicode letters across
+- [x] Guard only the overlong dotted-letter runs at `EspeakPhonemes.sentencesOf`. Count Unicode letters across
   white space, cut well below the native crash threshold and keep the sentence results in order. Verify name
   classification, the phoneme rows and real engine audio, and run both full suites and the plugin build with all
   three models in place

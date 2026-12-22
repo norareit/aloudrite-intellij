@@ -218,5 +218,12 @@ timestamp: 2026-12-22T15:24:53Z
   non-silent audio with the int8 engine. In a separate check, six inputs with no overlong run, including a long joined
   name, a base64-like string, a path and short dotted runs, gave identical phoneme rows to a direct, unsplit native
   call. A split-only check preserved supplementary letters and a nonbreaking space at the cut.
+- 2026-12-22T23:50:55Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, The code and tests of
+  `1d7840d` passed `./gradlew cleanTest test buildPlugin` on Linux x64 with the int8, fp32 and forced-aligner models in
+  place. Both suites totalled 1,231 tests, 8 skipped and none failed. The skips were the opt-in measurements and real
+  download. All four crash regressions, all seven real timing tests and both real aligner tests ran without skips. The
+  path sentence matched the same-audio reference at 6.36 and 3.98 seconds for “covers”, and the setting sentence at 2.94
+  and 1.71 seconds for “before”, at 1.0× and 1.5× respectively. The build produced `aloudrite-intellij-1.1.0.zip`. The
+  status stays `in-progress` for review.
 
 ## Amendments
