@@ -187,5 +187,11 @@ timestamp: 2026-12-22T15:24:53Z
   Added two pure checks that the original joined-name cut is kept when no spelling applies and the whole-name spelling
   wins when the voice spells it. Neither playback nor the on-screen highlights were checked in the IDE. The status stays
   `in-progress`.
+- 2026-12-22T17:27:45Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, on the variant `sol`, reviewed the unit at
+  `72f2f7c` as a delta review from `6ce31c7`. Verified `S1`, `S2` and `S4` as fixed and returned `S3` again. Blocking
+  findings: `S3`. The findings are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T172717Z-openai-gpt-6.2-sol.md`. Ran
+  the full suites and the build with all three models in place, and the regression suites at `9165d2f`. Did not rerun
+  the model-duration probe or verify the highlight in the IDE.
 
 ## Amendments
