@@ -68,5 +68,13 @@ timestamp: 2026-12-22T15:24:53Z
   misjudge "RAM". The status stays `approved`
 - 2026-12-22T16:15:32Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Began the work. The
   status is `in-progress`
+- 2026-12-22T16:21:42Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Updated the synthetic
+  path alignment assertion for four more symbol intervals; the first interval of the path is unchanged.
+- 2026-12-22T16:21:42Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Ran the committed
+  regression tests at `ee9ea4c`: 58 tests, 17 failed, none skipped. At 1.0× the new timing test failed for sentences 1,
+  2, 4, 5, 6, 7 and 8. At 1.5× it failed for 1 and 8. Both unit 0053 timing comparisons failed against the revised
+  references, and both standalone-symbol coverage tests passed. The other failures were 9 in `AlignerWordsTest`, 2 in
+  `SpelledNamesTest` and 1 each in `EspeakSpelledNamesTest` and `ReadingAloudHeardTest`; unchanged behavior tests
+  passed.
 
 ## Amendments

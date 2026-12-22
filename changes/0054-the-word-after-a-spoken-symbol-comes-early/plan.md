@@ -189,7 +189,9 @@ symbol that stands alone keep their test that every word has a start.
   the spec with their references and first compared words as the approach gives them, with a test at 1.0× and one at
   1.5×, and bring the references of the sentences of unit 0053 and of the two sentences with a symbol to the words
   the voice says. Each failure names the sentence, the speed, the word and both starts, as today (R1, R7, R8)
-- [ ] Run `AlignerWordsTest`, `SpelledNamesTest`, `EspeakSpelledNamesTest`, `ReadingAloudHeardTest` and, with both
+- [x] In `WordAlignmentTest.kt`, update the expected start after the path to account for the four additional
+  symbol intervals. The path itself still starts at the same interval (R5)
+- [x] Run `AlignerWordsTest`, `SpelledNamesTest`, `EspeakSpelledNamesTest`, `ReadingAloudHeardTest` and, with both
   models in place, `RealAlignerTimesTest` at the commit of the tests. Confirm that at 1.0× the times fail for the
   sentences 1, 2, 4, 7 and 8 of the spec, that the tests that pin existing behavior pass, and that those that fail are
   those that the tasks above add or change. Record the outcome in `record.md` (R7)

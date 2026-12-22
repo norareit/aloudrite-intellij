@@ -41,7 +41,7 @@ class WordAlignmentTest {
         val alignment = checkNotNull(wordStartsOf(parts, intervals, 1_000, 10_000))
 
         assertEquals("research", parts[3].first())
-        assertEquals(listOf<Long?>(0L, 100L, 200L, 300L, 1_500L), alignment.starts)
+        assertEquals(listOf<Long?>(0L, 100L, 200L, 300L, 1_900L), alignment.starts)
     }
 
     @Test
