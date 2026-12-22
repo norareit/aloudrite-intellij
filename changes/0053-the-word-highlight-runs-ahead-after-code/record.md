@@ -37,5 +37,8 @@ timestamp: 2026-12-22T00:21:34Z
   1.0× and 1.5× in which the unknown word gave the start that "equals" gives and leaving the symbol out did not. That
   trial also showed R7 to hold at 1.5×. F3 and F4: the non-goal on the estimate and the root cause are corrected. The
   status stays `draft`
+- 2026-12-22T01:08:49Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `bc83ff9` as a delta from `d93be03`. Findings F4, F5 and F6 are in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code/spec-review-2026-12-22T010824Z-openai-gpt-6.3-astra.md`.
 
 ## Amendments
