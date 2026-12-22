@@ -120,8 +120,8 @@ class EspeakPhonemesTest {
 
     @Test
     fun aLongRunOfDottedLettersCanContinueAcrossSpaces() {
-        val parts = listOf("before " + "A. ".repeat(20), "B. ".repeat(20), "C. ".repeat(20),
-            "D. ".repeat(20), "E. ".repeat(20) + "after")
+        val groups = List(5) { "A.".repeat(20) }
+        val parts = groups.dropLast(1).map { "$it " } + groups.last()
 
         assertPhonemesOfParts(parts)
     }
