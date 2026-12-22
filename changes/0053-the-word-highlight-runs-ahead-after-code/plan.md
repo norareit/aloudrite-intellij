@@ -119,12 +119,12 @@ package.
   fail for the sentences that "Observed behavior" shows to be wrong, 1, 2, 3, 4, 5, 9 and 10, and the alignment for
   both sentences with a symbol, and that the tests of the earlier tasks that pin existing behavior pass. Record the
   outcome in `record.md` (R5)
-- [ ] Write `NumberWords.kt`: the English words of a run of ASCII digits, as step 7 of the rule gives them (R1, R8)
-- [ ] Rewrite `partsOf` in `AlignerWords.kt` to the rule above, using `isPunctuation` of `ReadingSegments.kt` for the
+- [x] Write `NumberWords.kt`: the English words of a run of ASCII digits, as step 7 of the rule gives them (R1, R8)
+- [x] Rewrite `partsOf` in `AlignerWords.kt` to the rule above, using `isPunctuation` of `ReadingSegments.kt` for the
   stripping as today, and `NumberWords.kt` for runs of digits. Keep each function at one level: the split at white
   space, the cut of a part into runs, the cut at capitals and the words of a run are separate functions (R1, R2, R4,
   R7, R8)
-- [ ] Update the comments of `partsOf` and of `WORD_THE_LEXICON_LACKS` to say what the aligner is given and why (R3)
+- [x] Update the comments of `partsOf` and of `WORD_THE_LEXICON_LACKS` to say what the aligner is given and why (R3)
 - [ ] Rewrite the sentence of the section of the highlight in `README.md` that says the plugin aligns the audio "with
   the words of the piece", to say that a word is given to the aligner as the words the voice says for it, as far as its
   characters tell: cut at the punctuation and symbols inside it, at the capitals of a joined name and between letters
@@ -154,5 +154,5 @@ package.
   refactoring with no change of behavior
 - [x] The tests of `AlignerWordsTest.kt`, `WordAlignmentTest.kt` and `RealAlignerTimesTest.kt`, before the code they
   cover, with the outcome of their run in `record.md`
-- [ ] `NumberWords.kt` and the new `partsOf`, with which every test passes
+- [x] `NumberWords.kt` and the new `partsOf`, with which every test passes
 - [ ] The README
