@@ -204,7 +204,7 @@ symbol that stands alone keep their test that every word has a start.
   letters and the words of a part as separate functions, each at one level. Update the comments of `partsOf`, of
   `partsOfThePiece` and of `WORD_THE_LEXICON_LACKS`, which now stands for a symbol that is not said by name and that
   the lexicon has no word for (R2, R3, R4, R6)
-- [ ] In the section of the highlight in `README.md`, replace the sentences that say that the names the voice says
+- [x] In the section of the highlight in `README.md`, replace the sentences that say that the names the voice says
   for punctuation are not given, and what that does to the word after a path, by what is given: the name of each
   symbol where the voice says it, as "slash" everywhere, "dot" before a letter, "dash" between digits, and a name that
   the voice spells as its letters, which the plugin tells by asking eSpeak NG how the voice says it between words in
@@ -248,4 +248,4 @@ symbol that stands alone keep their test that every word has a start.
   `ReadingAloudHeardTest.kt` and `RealAlignerTimesTest.kt`, before the code they cover, with the outcome of their run
   in `record.md`
 - [x] `SpokenSymbols.kt`, `isSpelledOut` and the new `partsOf`, with which every test passes
-- [ ] The README
+- [x] The README

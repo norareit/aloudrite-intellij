@@ -107,14 +107,16 @@ colon or semicolon, and none for the words in it, so the plugin finds the words 
 whole piece, the plugin aligns that audio with the words of the piece, by the forced aligner of sherpa-onnx and its
 model
 `english-mfa-v3.1.0`, which gives the time at which each word starts. The aligner knows words by its lexicon, so a word
-is given to it as the words the voice says for it, as far as its characters tell. Code and paths are cut at the
+is given to it as the words the voice says for it. Code and paths are cut at the
 punctuation and symbols inside them, at the capitals of a joined name and between letters and digits, so that
-`core/WordAlignment.kt` is given as "core word alignment kt". Each number is given in words, with "point" for the point
+`core/WordAlignment.kt` is given as "core slash word alignment dot k t". Symbols are named where the voice says them:
+for example, "slash" everywhere, "dot" before a letter in a filename, and "dash" between digits. The plugin asks
+eSpeak NG how a name is said between words in lower case. If the voice spells it out there, the aligner gets its
+letters as separate words. Each number is given in words, with "point" for the point
 of a version or a decimal and a grouped number as one number, so that `1.13.8` is given as "one point thirteen point
-eight". A symbol that stands alone, such as `=`, is given like an emoji as a word that the lexicon lacks. The names
-that the voice says for some of the punctuation, such as "slash", are not given, so the word after a path that ends in a
-slash can be highlighted early. In two sentences measured at 1.0×, the start of that word was found about half a second
-before the voice says it, and at 1.5× between 0.06 and 0.39 seconds before. The highlight
+eight". A symbol that stands alone and is not named or treated as punctuation, such as `<`, is given like an emoji
+as a word that the lexicon lacks. The pairs `>=`, `<=` and `!=` are also given that way when they stand alone. The
+highlight
 still covers the whole word, from the start of the first of the words given for it. The aligning is done on a thread of
 its own, so that a
 reading
@@ -534,13 +536,15 @@ The plugin counts a model as in place when its folder holds the model file of th
 `lexicon-us-en.txt` and the directory `espeak-ng-data`. It looks at nothing more, so a folder that holds those but
 is damaged or from another package is not noticed until the engine fails.
 
-The automated tests that run the real engine, without playing anything, run only where the int8 model is in its folder.
-Without the model they are reported as skipped. `RealAlignerTest` also runs the real aligner, and runs only where the
+The automated tests that run the real engine with the int8 model do so without playing anything, and are skipped if
+that model is not in its folder. `EspeakSpelledNamesTest` also needs that model for its eSpeak NG data.
+`RealAlignerTest` also runs the real aligner, and runs only where the
 fp32 model and the aligner model are in their folders. It makes each of the 11 sentences of the trial of unit 0028 at
 1.0× and at 1.5× and aligns it, and passes when the aligner gives each word one interval, in the order of the text,
 within the audio of the piece. `RealAlignerTimesTest` runs only where the same two models are in their folders. At the
-same two speeds it makes sentences that hold code, paths and numbers, and passes when each word after the code, path or
-number starts within 0.25 seconds of where a reference has it, which is the same audio aligned with the words written
+same two speeds it makes sentences that hold code, paths, numbers, spoken symbols and names spelled out, and passes
+when each compared word after the code, path, number or symbol starts within 0.25 seconds of where a reference has it,
+which is the same audio aligned with the words written
 out by hand. For two sentences with a symbol that stands alone it passes when every word has a start.
 
 ### The aligner model
@@ -687,8 +691,9 @@ the property and uses the constant. A value that is not a whole number from 0 is
 
 The folder `samples/` holds Markdown files to open there and listen to. `markdown-features.md` first holds every kind of
 Markdown the plugin may meet, each in a short section under a heading that names it, from headings and lists to links,
-code, a table, emoji and HTML comments, with numbered and bulleted lists both with and without full stops, and then two
-long chapters of plain prose, to listen to a long reading and to stop one. It begins with front matter, which is not to
+code, a table, emoji and HTML comments, with numbered and bulleted lists both with and without full stops. A section
+of sentences with spoken symbols and names comes before two long chapters of plain prose, to listen to a long
+reading and to stop one. It begins with front matter, which is not to
 be heard.
 `one-sentence.md` and `ten-thousand-words.md`, which starts with the same sentence, are for comparing the time to the
 first sound, which the IDE's log gives for each press, and also after each change of the speed during a reading.
