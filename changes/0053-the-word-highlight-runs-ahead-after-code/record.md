@@ -30,5 +30,12 @@ timestamp: 2026-12-22T00:21:34Z
   `.reviews/0053-the-word-highlight-runs-ahead-after-code/spec-review-2026-12-22T010309Z-openai-gpt-6.3-astra.md`. Could
   not verify the original second-table and plain-text trials, the timing runs in the removed worktrees or the visual
   observation in the IDE.
+- 2026-12-22T01:04:58Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, fixed the four findings of the spec
+  review, none of which needed a decision of the human. F1: "Observed behavior" now gives every sentence in full with
+  the words of its reference, and R1, R2 and R8 name the sentences by number. The plain-text trial was another sentence
+  than the reported one, now sentence 9. F2: the decision on a symbol that stands alone is corrected, after a trial at
+  1.0× and 1.5× in which the unknown word gave the start that "equals" gives and leaving the symbol out did not. That
+  trial also showed R7 to hold at 1.5×. F3 and F4: the non-goal on the estimate and the root cause are corrected. The
+  status stays `draft`
 
 ## Amendments

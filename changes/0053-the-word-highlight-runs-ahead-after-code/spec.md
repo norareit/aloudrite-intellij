@@ -31,21 +31,48 @@ seconds:
 | 16 | 4.57 | 10.50 |
 | projects | 5.33 | 10.96 |
 
-Other sentences, made the same way, show how far it reaches:
+Other sentences, made the same way, show how far it reaches. Each is a paragraph of its own, and its reference is the
+same audio aligned with the words of the sentence, those of the code, path or number written as the second list gives
+them:
 
-| Code in the sentence | Word after it | Start the plugin uses | Reference |
+1. The sentence above
+2. Open `src/main/kotlin/com/ritenoar/aloudrite/core/WordAlignment.kt` in the editor and look at the first function.
+3. The test `theSentencesOfTheTrialAreAlignedOneIntervalToAWordInOrderWithinTheAudio` runs the real engine and then the
+   aligner.
+4. The commit `269ca8b` records the fixes of the review findings.
+5. Set `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` before you run the measurement in the core module.
+6. The function `parseConfig` returns null when the file is missing.
+7. The settings are in `agentrite.json` at the root of the project and hold the default branch.
+8. The class `HighlightFollowingMeasurement` runs only where the model is in its folder.
+9. The research in research/2026-12-21-declines-and-run-outs/ covers many runs of the units in the projects.
+10. It moved from version 1.13.8 to version 2.0.2 and takes 21,944,710 bytes on the disk of the user.
+
+The words of the reference:
+
+- 1 and 9: "research two thousand twenty six twelve twenty one declines and run outs", and in 1 "four hundred sixteen",
+  "two hundred eight" and "sixteen"
+- 2: "src main kotlin com ritenoar aloudrite core word alignment kt"
+- 3: "the sentences of the trial are aligned one interval to a word in order within the audio"
+- 4: "two hundred sixty nine ca eight b"
+- 5: "aloudrite measure highlight following one"
+- 6, 7 and 8: "parse config", "agentrite json" and "highlight following measurement"
+- 10: "one point thirteen point eight", "two point zero point two" and "twenty one million nine hundred forty four
+  thousand seven hundred ten"
+
+| Sentence | Word | Start the plugin uses | Reference |
 |---|---|---|---|
-| `src/main/kotlin/com/ritenoar/aloudrite/core/WordAlignment.kt` | in | 1.52 | 8.05 |
-| `theSentencesOfTheTrialAreAlignedOneIntervalToAWordInOrderWithinTheAudio` | runs | 2.06 | 5.43 |
-| `269ca8b` | records | 1.59 | 2.60 |
-| `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` | before | 2.29 | 2.94 |
-| `parseConfig`, `agentrite.json`, `HighlightFollowingMeasurement` | the next word | right | within 0.01 |
+| 2 | in | 1.52 | 8.05 |
+| 3 | runs | 2.06 | 5.43 |
+| 4 | records | 1.59 | 2.60 |
+| 5 | before | 2.29 | 2.94 |
+| 6, 7 and 8 | the first after the code | right | within 0.01 |
+| 9, a path in plain text | covers | 1.90 | 5.94 |
+| 10 | to | 1.64 | 2.82 |
+| 10 | and | 2.32 | 4.88 |
+| 10 | bytes | 4.01 | 8.98 |
 
-Versions and grouped numbers go wrong as well. In "It moved from version 1.13.8 to version 2.0.2 and takes 21,944,710
-bytes on the disk of the user.", the word after each starts at 1.64, 2.32 and 4.01, in place of 2.82, 4.88 and 8.98.
-
-At 1.5× the same fault shows, though not in every one of these sentences: "covers" comes at 1.06 in place of 3.66, while
-the words after `WordAlignment.kt` are right.
+At 1.5× the same fault shows, though not in every one of these sentences: "covers" in sentence 1 comes at 1.06 in place
+of 3.66, while the words after the path in sentence 2 are right.
 
 A symbol that stands alone, in code or in plain text, costs the whole sentence its alignment. For "Set `max_threads = 6`
 in the file and start it again." and "The sum a + b is given to the function as its first value." the plugin gets no
@@ -70,8 +97,9 @@ The agent reproduced the times that the highlight uses, and did not look at the 
 The aligner knows words by the dictionary of its model. A word that the dictionary lacks is given to it as one unknown
 word, for which it finds only a short stretch of speech. The plugin splits the words it gives only at white space, so a
 path that is spoken for five seconds is one unknown word, and so is each number, as the dictionary holds no digits. The
-aligner then lays the words after it over the speech of the path. It still gives one start for each word, in order and
-within the audio, which is all the plugin checks, so the wrong times are used in place of the estimate.
+aligner then lays the words after it over the speech of the path. It still gives each word one interval, with its text,
+in order and within the audio. The plugin checks no more than that, and that no interval ends before it starts, so the
+wrong times are used in place of the estimate.
 
 A symbol such as "=" or "+" is not punctuation to the plugin, so one that stands alone is given to the aligner as a
 word. The aligner gives no start for it, the starts are then one fewer than the words, and the plugin drops them all.
@@ -82,8 +110,8 @@ right for a single word, and the words after it were aligned in a piece of their
 and before unit 0049, "covers" starts 0.09 seconds into its own piece, as it should. Unit 0049 has no part in it: both
 versions gave the same times.
 
-The weakness itself dates from unit 0028, which brought the aligner. A path in plain text, without backticks, goes wrong
-in the same way on all three versions: "covers" at 1.90 in place of 5.94.
+The weakness itself dates from unit 0028, which brought the aligner. A path in plain text, without backticks, as in
+sentence 9, goes wrong in the same way on all three versions.
 
 ## Fix
 
@@ -95,10 +123,10 @@ that the dictionary lacks, as an emoji already is.
 
 ## Requirements
 
-1. In each sentence of the two tables, the start that the plugin uses for every word after the code or the path is
-   within 0.25 seconds of the reference for the same audio, at 1.0× and at 1.5×. So is the start of each word after a
-   number in the first sentence.
-2. The same holds for a path in plain text, without backticks.
+1. In each of the sentences 1 to 8 under "Observed behavior", the start that the plugin uses for every word after the
+   code is within 0.25 seconds of the reference for the same audio, at 1.0× and at 1.5×. 
+2. The same holds for every word after the path in sentence 9, whose path is in plain text.
+
 3. A path, a joined name and a number each stay one word for the highlight, which covers the same characters as before.
    What the voice is given, and so what is heard, is unchanged.
 4. The aligned times of a sentence with neither digits, nor punctuation inside a word, nor a symbol, nor a joined name,
@@ -111,9 +139,8 @@ that the dictionary lacks, as an emoji already is.
    and symbols.
 7. The two sentences with a symbol that stands alone, under "Observed behavior", are aligned: each of their words, the
    symbol among them, has a start, at 1.0× and at 1.5×.
-8. In the sentence with versions and a grouped number, under "Observed behavior", the start of every word after the
-   first version is within 0.25 seconds of the reference for the same audio, at 1.0× and at 1.5×. The reference is given
-   "point" between the parts of a version, and the grouped number in words. (was BTR1)
+8. In sentence 10, the start of every word after the first version is within 0.25 seconds of the reference for the same
+   audio, at 1.0× and at 1.5×. (was BTR1)
 
 ## Decisions
 
@@ -133,13 +160,15 @@ that the dictionary lacks, as an emoji already is.
   `1.13.8`, `2.0.2` and `0.25` show. Without that word, the word after a version came more than a second early.
 - A limitation: a part that the dictionary lacks, such as "aloudrite", is still one unknown word. The measured sentences
   hold several, and the words after them are right.
-- **A symbol that stands alone is given as an unknown word, not left out.** Both gave the sentences their alignment,
-  with the words after the symbol at the same times. Left out, the symbol would have no start and never be highlighted,
-  though the estimate highlights it today.
+- **A symbol that stands alone is given as an unknown word, not left out.** Both gave the sentences their alignment.
+  Left out, the symbol would have no start and never be highlighted, though the estimate highlights it today, and the
+  word after it can come early: at 1.0× the "6" came at 0.94, against 1.30 with the unknown word and 1.32 with "equals",
+  which the voice says.
 
 ## Non-goals
 
-- The first piece of a reading, and a machine without the aligner model, still use the estimate, which is unchanged.
+- The estimate is unchanged. A machine without the aligner model uses it, and so does the first piece of a reading until
+  its alignment arrives, which can be while it plays.
 - The light highlight of the sentence, which does not use the aligner.
 - How the voice pronounces code, paths and numbers.
 
