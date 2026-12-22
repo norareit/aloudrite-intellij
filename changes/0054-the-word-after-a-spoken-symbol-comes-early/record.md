@@ -120,5 +120,9 @@ timestamp: 2026-12-22T15:24:53Z
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T164436Z-anthropic-claude-opus-5-5.md`.
   Ran the full suites and the build on that commit with the three models in place, and the regression tests at
   `ee9ea4c`. Did not verify the highlight in the IDE or the numbers of the temporary probe
+- 2026-12-22T16:45:50Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Accepted `C1` and `C2`
+  of the review of `af65c28` by the definition of the orchestrator. Added a plan task to remove the final full stops
+  from the new comments and put the reason for the unnamed punctuation fallback beside it. Both changes are local to
+  comments; playback, alignment and the estimate do not change.
 
 ## Amendments

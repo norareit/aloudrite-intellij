@@ -214,6 +214,10 @@ symbol that stands alone keep their test that every word has a start.
   `RealAlignerTimesTest` compares and `EspeakSpelledNamesTest` to the tests that run only where the model is in place
   (R9)
 
+- [ ] Address C1 and C2 of the review of `af65c28`: match the Kotlin convention for closing comment punctuation
+  and explain the link between unnamed punctuation with no parts and its zero weight in the estimate. Change comments
+  only
+
 ## Verification
 
 - [x] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*SpelledNamesTest' --tests '*WordAlignmentTest'
