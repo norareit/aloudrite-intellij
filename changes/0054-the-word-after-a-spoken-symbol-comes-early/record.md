@@ -138,5 +138,9 @@ timestamp: 2026-12-22T15:24:53Z
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T165147Z-anthropic-claude-opus-5-5.md`.
   Ran the full suites and the build on that commit with the three models in place. Did not verify the highlight in the
   IDE
+- 2026-12-22T16:52:23Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Took up the delta review
+  of `7b6dc3a`. It verified `C1` and `C2` as fixed and returned no new findings. Only the unit record changed since the
+  reviewed tree, so no additional build or tests were needed. The plan has no open tasks. The status stays
+  `in-progress`.
 
 ## Amendments
