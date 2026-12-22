@@ -211,5 +211,12 @@ timestamp: 2026-12-22T15:24:53Z
   spaced fixtures crashed or failed (`777af22` and `d00b03c`); the lowercase spaced run at `241233d` gave SIGBUS in
   `TranslateWord3`. Each fatal error ended its worker with exit 134 before JUnit could report an assertion. The isolated
   invocations let the other cases run.
+- 2026-12-22T23:50:02Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, At `1d7840d`, added the
+  guard to the only production caller of `PiperPhonemize.text`. It cuts a long run after each 20 dotted Unicode letters,
+  including across white space, without dropping any input. The focused real eSpeak, spelling and phoneme-row tests
+  passed. The Markdown regression compared the ordered rows with separately phonemized parts and produced finite,
+  non-silent audio with the int8 engine. In a separate check, six inputs with no overlong run, including a long joined
+  name, a base64-like string, a path and short dotted runs, gave identical phoneme rows to a direct, unsplit native
+  call. A split-only check preserved supplementary letters and a nonbreaking space at the cut.
 
 ## Amendments
