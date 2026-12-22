@@ -218,6 +218,9 @@ symbol that stands alone keep their test that every word has a start.
   and explain the link between unnamed punctuation with no parts and its zero weight in the estimate. Change comments
   only
 
+- [ ] Address C3 of the review of `0a648a7`: remove the closing full stop from the new reference comment in
+  `RealAlignerTimesTest.kt` to match the surrounding comments
+
 ## Verification
 
 - [x] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*SpelledNamesTest' --tests '*WordAlignmentTest'
