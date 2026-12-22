@@ -115,5 +115,10 @@ timestamp: 2026-12-22T15:24:53Z
   and produced `aloudrite-intellij-1.1.0.zip`; of 1,221 tests, 8 were skipped and none failed. The dedicated real-model
   tests ran without skips. The sandbox has no display, so the on-screen highlights were not checked. The status stays
   `in-progress`.
+- 2026-12-22T16:45:05Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `sol`, reviewed the unit
+  at `af65c28` as a full review. Returned `C1` and `C2`. Blocking findings: `C1`. The findings are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T164436Z-anthropic-claude-opus-5-5.md`.
+  Ran the full suites and the build on that commit with the three models in place, and the regression tests at
+  `ee9ea4c`. Did not verify the highlight in the IDE or the numbers of the temporary probe
 
 ## Amendments
