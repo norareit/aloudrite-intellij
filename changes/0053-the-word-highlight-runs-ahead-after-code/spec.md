@@ -41,6 +41,12 @@ Other sentences, made the same way, show how far it reaches:
 | `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` | before | 2.29 | 2.94 |
 | `parseConfig`, `agentrite.json`, `HighlightFollowingMeasurement` | the next word | right | within 0.01 |
 
+Versions and grouped numbers go wrong as well. In "It moved from version 1.13.8 to version 2.0.2 and takes 21,944,710
+bytes on the disk of the user.", the word after each starts at 1.64, 2.32 and 4.01, in place of 2.82, 4.88 and 8.98.
+
+At 1.5× the same fault shows, though not in every one of these sentences: "covers" comes at 1.06 in place of 3.66, while
+the words after `WordAlignment.kt` are right.
+
 A symbol that stands alone, in code or in plain text, costs the whole sentence its alignment. For "Set `max_threads = 6`
 in the file and start it again." and "The sum a + b is given to the function as its first value." the plugin gets no
 times from the aligner, and every word of the sentence is highlighted by the estimate.
@@ -83,8 +89,9 @@ in the same way on all three versions: "covers" at 1.90 in place of 5.94.
 
 The aligner is given a word of the plugin as the words the voice says for it, as far as they can be told from its
 characters: cut at the punctuation and symbols inside it, at the capitals of a joined name and between letters and
-digits, with each whole number in words. The start of the word is that of the first of them. A symbol that
-stands alone is given as a word that the dictionary lacks, as an emoji already is.
+digits, with each number in words, the point between the parts of a version or a decimal said as "point" and a grouped
+number read as one. The start of the word is that of the first of them. A symbol that stands alone is given as a word
+that the dictionary lacks, as an emoji already is.
 
 ## Requirements
 
@@ -96,19 +103,22 @@ stands alone is given as a word that the dictionary lacks, as an emoji already i
    What the voice is given, and so what is heard, is unchanged.
 4. The aligned times of a sentence with neither digits, nor punctuation inside a word, nor a symbol, nor a joined name,
    are found from the same words as before.
-5. Regression tests cover the words given to the aligner without a model, for a path, a joined name, a hash, a
-   number and a symbol that stands alone, and the times of requirements 1, 2 and 7 with the real engine and aligner. The
-   tests of the times fail before
-   the fix for the sentences that "Observed behavior" shows to be wrong.
-6. The description in the README of how the word heard is found says what the aligner is given for code, paths,
-   numbers and symbols.
+5. Regression tests cover the words given to the aligner without a model, for a path, a joined name, a hash, a number, a
+   version, a grouped number and a symbol that stands alone, and the times of requirements 1, 2, 7 and 8 with the real
+   engine and aligner. At 1.0×, the tests of the times fail before the fix for the sentences that "Observed behavior"
+   shows to be wrong.
+6. The description in the README of how the word heard is found says what the aligner is given for code, paths, numbers
+   and symbols.
 7. The two sentences with a symbol that stands alone, under "Observed behavior", are aligned: each of their words, the
    symbol among them, has a start, at 1.0× and at 1.5×.
+8. In the sentence with versions and a grouped number, under "Observed behavior", the start of every word after the
+   first version is within 0.25 seconds of the reference for the same audio, at 1.0× and at 1.5×. The reference is given
+   "point" between the parts of a version, and the grouped number in words. (was BTR1)
 
 ## Decisions
 
 - The usage this unit supports is a listener reading an English Markdown file in the IDE with the aligner model in
-  place, with the paths, names, hashes and whole numbers that technical text holds.
+  place, with the paths, names, hashes, versions and numbers that technical text holds.
 - **Cutting alone is not enough.** With the path cut but the numbers left as digits, "covers" was right, and
   "orchestrator" came at 6.84 in place of 7.94. With the numbers in words but the path whole, "covers" came at 3.33 in
   place of 5.88. Both are needed for the sentence the developer heard.
@@ -119,6 +129,8 @@ stands alone is given as a word that the dictionary lacks, as an emoji already i
   75% against 97% on the sentences of unit 0028.
 - A number need not be put in the very words the voice uses, as a year may be read in two ways. Requirement 1 judges the
   times.
+- The voice says "point" between the parts of a version and of a decimal, as the phonemes that eSpeak NG gives for
+  `1.13.8`, `2.0.2` and `0.25` show. Without that word, the word after a version came more than a second early.
 - A limitation: a part that the dictionary lacks, such as "aloudrite", is still one unknown word. The measured sentences
   hold several, and the words after them are right.
 - **A symbol that stands alone is given as an unknown word, not left out.** Both gave the sentences their alignment,
@@ -133,10 +145,7 @@ stands alone is given as a word that the dictionary lacks, as an emoji already i
 
 ## Beyond the request
 
-1. Versions and grouped numbers, such as `1.13.8` and `21,944,710`, also timed right. The voice says the points between
-   the numbers, which the fix does not give the aligner. It costs rules for what is said between digits, and their
-   tests. Without it, the highlight can still be off in a sentence that holds them: in the one tried, "to" after
-   `1.13.8` comes at about 1.7 seconds, today as with the fix, while the voice is probably still in the version.
+1. BTR1: taken, now R8
 2. A check that drops an alignment that cannot be right, such as one whose last word ends seconds before the audio does,
    and uses the estimate for that piece. It costs a limit to choose and its tests. Without it, text that this unit did
    not foresee can still send the highlight far ahead, which the listener sees and can report.

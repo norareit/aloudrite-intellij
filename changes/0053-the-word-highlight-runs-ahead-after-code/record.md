@@ -20,5 +20,10 @@ timestamp: 2026-12-22T00:21:34Z
   the spec, as R7 and in R4, R5 and R6, after reproducing it on `master` at `a4f07e2` with the real engine and aligner.
   A review of the variant `neon-agy` of unit 0050 had found it. BTR1 and BTR2 are still undecided. The status stays
   `draft`
+- 2026-12-22T00:56:13Z [human] took BTR1, provided that a trial showed it to work, and left BTR2 out
+- 2026-12-22T00:56:13Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, tried BTR1 with the real engine and
+  aligner at 1.0× and 1.5×, where it gave the right times, and made it R8. The same run covered the sentences of R1 and
+  R2 at 1.5×. It showed some of them right at 1.5× before the fix, so R5 now asks a failure before the fix at 1.0× only.
+  R7 was not tried at 1.5×. The status stays `draft`
 
 ## Amendments
