@@ -36,5 +36,9 @@ timestamp: 2026-12-22T15:24:53Z
   letters, as in "e.g.", is not, which the review did not name. `Mr.Smith` is a limitation. F4: `<=` is given as now,
   like `>=`. F5: R10 names the sample file without its path. None is declined, and the human is asked to confirm this
   with the approval. The status stays `draft`
+- 2026-12-22T15:59:57Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `8aeb7e8` as a delta from `ce0b104`. Findings F6 and F7 are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T155934Z-openai-gpt-6.3-astra.md`.
+  Checked the phonemes and alignment starts, not the on-screen highlights.
 
 ## Amendments
