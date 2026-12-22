@@ -196,5 +196,7 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T23:44:41Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, proposed to decline
   `S3`: fixing the supplementary-digit case would require the symbol scan to look across a reading-word boundary. The
   uncommon highlight error is acceptable without changing those boundaries.
+- 2026-12-22T23:44:41Z [human] on the variant `sol`, decided the proposed decline of `S3`: declined. An exclamation mark
+  before a supplementary digit is unlikely in the documents read, and a wrong highlight there is acceptable.
 
 ## Amendments
