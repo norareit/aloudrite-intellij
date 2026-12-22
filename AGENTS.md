@@ -55,6 +55,9 @@ code follows, and how its tests are run. Everything that holds for every project
   engine, sherpa-onnx or the text handed to the engine runs them with the model in place, and does not count a skipped
   run as a pass. Where the model is missing, as in a new home volume of the sandbox, put it in place by hand as
   [README.md](README.md) says under "The speech model"
+* A unit that changes how the text is cut into pieces, or the text handed to the engine or to the aligner, also checks
+  the times of the words with the real engine and aligner, on sentences that hold code, paths and numbers, and against
+  where the voice says the words. That the starts are in order and within the audio does not show that they are right
 * A developer's check on macOS on Apple Silicon is asked for only when a unit touches native code, the audio output,
   the model download or anything else that differs between the platforms. Otherwise the check on Linux x64 is enough,
   because the user interface of the IntelliJ Platform behaves the same on both, and moving a branch to a second machine
