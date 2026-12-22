@@ -13,7 +13,7 @@ internal fun canBeSpelledOut(name: String): Boolean =
 
 internal fun isSpelledOut(name: String, phonemesOf: (text: String) -> String): Boolean {
     if (!canBeSpelledOut(name)) return false
-    // The full stops make eSpeak say each letter by name, including A rather than the article.
+    // The full stops make eSpeak say each letter by name, including A rather than the article
     val letters = name.uppercase(Locale.ROOT).codePoints().toArray().joinToString("") { codePoint ->
         String(Character.toChars(codePoint)) + "."
     }

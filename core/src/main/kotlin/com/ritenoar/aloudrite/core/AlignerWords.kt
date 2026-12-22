@@ -6,7 +6,7 @@ import java.util.Locale
 
 internal data class WordBoundaries(val beforeIsBlank: Boolean, val afterIsBlank: Boolean)
 
-// A dot after inline code has no space next to the closing quote, even when it is a separate HeardWord.
+// A dot after inline code has no space next to the closing quote, even when it is a separate HeardWord
 fun partsOfThePiece(piece: ReadingSegment, isSpelledOut: (name: String) -> Boolean): List<List<String>> {
     val text = (piece.spoken as? Words)?.text ?: return emptyList()
     var afterWord = 0
@@ -20,7 +20,7 @@ fun partsOfThePiece(piece: ReadingSegment, isSpelledOut: (name: String) -> Boole
 }
 
 // A path or number given whole would leave the next word to be placed over its speech. The aligner instead gets
-// the parts of each word that the voice says, without changing the word's range in the file.
+// the parts of each word that the voice says, without changing the word's range in the file
 internal fun partsOf(word: HeardWord, boundaries: WordBoundaries, isSpelledOut: (name: String) -> Boolean): List<String> {
     val parts = word.text.split(WHITE_SPACE)
     return parts.flatMapIndexed { index, part ->
@@ -31,7 +31,7 @@ internal fun partsOf(word: HeardWord, boundaries: WordBoundaries, isSpelledOut: 
 }
 
 // An emoji or a symbol with no spoken name in the table still needs an interval if the plugin counts it as a word.
-// The aligner can place it when given a word that its lexicon lacks.
+// The aligner can place it when given a word that its lexicon lacks
 const val WORD_THE_LEXICON_LACKS = "emoji"
 
 private fun spokenWordsOf(part: String, betweenWhiteSpace: Boolean, isSpelledOut: (name: String) -> Boolean): List<String> {
@@ -45,6 +45,7 @@ private fun spokenWordsOf(part: String, betweenWhiteSpace: Boolean, isSpelledOut
             TokenKind.LETTERS -> wordsOfLetters(token.text, isSpelledOut)
         }
     }.ifEmpty {
+        // The estimate gives punctuation-only words zero weight, so silent punctuation gets no alignment start either
         if (part.any { !isPunctuation(it.code) }) listOf(WORD_THE_LEXICON_LACKS) else emptyList()
     }
 }
@@ -63,7 +64,7 @@ private fun tokensOf(part: String): List<Token> = LETTERS_NUMBER_OR_SYMBOL.findA
 }.toList()
 
 private fun namedSymbolsIn(tokens: List<Token>, betweenWhiteSpace: Boolean): Map<Int, List<String>> = buildMap {
-    // A dot before a symbol is spoken only if that symbol is spoken in its own context.
+    // A dot before a symbol is spoken only if that symbol is spoken in its own context
     for (index in tokens.indices.reversed()) {
         val token = tokens[index]
         if (token.kind != TokenKind.SYMBOL) continue

@@ -124,5 +124,9 @@ timestamp: 2026-12-22T15:24:53Z
   of the review of `af65c28` by the definition of the orchestrator. Added a plan task to remove the final full stops
   from the new comments and put the reason for the unnamed punctuation fallback beside it. Both changes are local to
   comments; playback, alignment and the estimate do not change.
+- 2026-12-22T16:46:09Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C1`
+  and `C2`: none, both fixes are comments only. Compared both Kotlin files with `af65c28` after removing comment lines;
+  the non-comment text is identical. Removed the final stops from the new comments and documented why silent punctuation
+  gets no alignment start.
 
 ## Amendments
