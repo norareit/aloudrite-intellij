@@ -233,12 +233,12 @@ symbol that stands alone keep their test that every word has a start.
   starts. Use the existing grouping's chosen splits as well as joins, keeping the whole source word across each of
   its phoneme spans, so that a path spoken as several phoneme words can be counted. Run this probe the same way
   before and after the fix, and record its results separately from the unmodified measurement
-- [ ] `git diff` from the head of the default branch touches no file of `ReadingSegments`, `SpokenMarkdown`,
+- [x] `git diff` from the head of the default branch touches no file of `ReadingSegments`, `SpokenMarkdown`,
   `PhonemeRows`, `EspeakPhonemes`, the estimate or the engine (R5)
-- [ ] `grep` of the new and changed code shows no list of names or words other than the table of symbols and the words
+- [x] `grep` of the new and changed code shows no list of names or words other than the table of symbols and the words
   of numbers (R11)
 - [ ] `./gradlew test` and `./gradlew buildPlugin` pass on the final tree
-- [ ] `npm run check-changes` passes
+- [x] `npm run check-changes` passes
 
 ## Commit Points
 

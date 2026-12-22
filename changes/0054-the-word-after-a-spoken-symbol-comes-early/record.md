@@ -85,5 +85,14 @@ timestamp: 2026-12-22T15:24:53Z
   `RealAlignerTimesTest` at both speeds: the Windows path includes a colon before the first backslash, and the currency
   and versions use individual digits after a point. The references reproduce those readings, while the plugin keeps the
   spec symbol table and existing number conversion. The compared starts after both still passed.
+- 2026-12-22T16:27:22Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, The temporary
+  model-duration probe compared the sample section at `ee9ea4c` and `9d7ffde`. At 1.0× the alignment share went from
+  80.8% to 93.7% without delay and from 86.0% to 98.7% with the 70 ms delay; 10 pieces counted before and 9 after, since
+  the fixed run left out the piece with “pull” on its audio-level check. At 1.5× all 10 pieces counted both times: 85.2%
+  to 90.6% without delay and 88.7% to 95.2% with the delay.
+- 2026-12-22T16:27:22Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, The diff against
+  `origin/master` leaves `ReadingSegments`, `SpokenMarkdown`, `PhonemeRows`, `EspeakPhonemes`, the estimate and engine
+  files unchanged. Inspected the added production code for name lists: symbol names are table data, and spelling uses
+  only the comparison of the two eSpeak readings.
 
 ## Amendments
