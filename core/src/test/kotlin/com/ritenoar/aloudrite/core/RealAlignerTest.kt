@@ -3,7 +3,6 @@ package com.ritenoar.aloudrite.core
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
-import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.nio.file.Files
 
@@ -16,53 +15,29 @@ class RealAlignerTest {
 
     @Test
     fun theSentencesOfTheTrialAreAlignedOneIntervalToAWordInOrderWithinTheAudio() {
-        assumeTrue(isSpeechSupported(System.getProperty("os.name"), System.getProperty("os.arch")))
-        val speechModel = SPEECH_MODELS.single { it.packageName == "kokoro-multi-lang-v1_0" }
-        val speechFolder = speechModel.folderIn(userModelsFolder())
-        assumeTrue("The model ${speechModel.packageName} is not in $speechFolder", speechModel.isInPlace(speechFolder))
-        val alignerFolder = ALIGNER_MODEL.folderIn(userModelsFolder())
-        assumeTrue("The model ${ALIGNER_MODEL.packageName} is not in $alignerFolder", ALIGNER_MODEL.isInPlace(alignerFolder))
-        val voice = checkNotNull(voiceNamed("af_heart"))
-
-        KokoroSpeechEngine(speechFolder, speechModel.modelFileName, engineThreadCount(Runtime.getRuntime().availableProcessors()), debugOutput = false).use { engine ->
-            ForcedWordAligner(alignerFolder).use { aligner ->
-                for (speed in listOf("1.0", "1.5").map { checkNotNull(parsedSpeed(it)) }) {
-                    for (sentence in TRIAL_SENTENCES + SENTENCE_WITH_AN_EMOJI) {
-                        assertAligned(sentence, speed, voice, engine, aligner)
-                    }
+        withTheRealEngineAndAligner { real ->
+            for (speed in listOf("1.0", "1.5").map { checkNotNull(parsedSpeed(it)) }) {
+                for (sentence in TRIAL_SENTENCES + SENTENCE_WITH_AN_EMOJI) {
+                    piecesOfWordsOf(sentence).forEach { piece -> real.assertPieceAligned(piece, sentence, speed) }
                 }
             }
         }
     }
 
-    // The aligner gives no interval for a character above U+FFFF, so the plugin gives it the word it names as WORD_FOR_AN_EMOJI.
+    // The aligner gives no interval for a character above U+FFFF, so the plugin gives it the word it names as WORD_THE_LEXICON_LACKS.
     // It places the speech of the name there only while its lexicon has no line for that word
     @Test
     fun theLexiconOfTheAlignerHoldsNoLineForTheWordGivenInPlaceOfAnEmoji() {
-        val alignerFolder = ALIGNER_MODEL.folderIn(userModelsFolder())
-        assumeTrue("The model ${ALIGNER_MODEL.packageName} is not in $alignerFolder", ALIGNER_MODEL.isInPlace(alignerFolder))
+        val alignerFolder = alignerFolderInPlace()
 
         val lines = Files.readAllLines(alignerFolder.resolve("lexicon.txt"))
 
         assertTrue("lexicon.txt holds ${lines.size} lines", lines.size > 1000)
-        assertEquals(emptyList<String>(), lines.filter { it.substringBefore('\t').substringBefore(' ') == WORD_FOR_AN_EMOJI })
+        assertEquals(emptyList<String>(), lines.filter { it.substringBefore('\t').substringBefore(' ') == WORD_THE_LEXICON_LACKS })
     }
 
-    private fun assertAligned(sentence: String, speed: ReadingSpeed, voice: Voice, engine: KokoroSpeechEngine, aligner: WordAligner) {
-        // A long sentence is cut into several pieces, each of which is aligned on its own as at play time
-        ReadingSegments(placedWhatToRead(sentence).placedParts).segments.filter { it.words.isNotEmpty() }.forEach { piece ->
-            assertPieceAligned(piece, sentence, speed, voice, engine, aligner)
-        }
-    }
-
-    private fun assertPieceAligned(segment: ReadingSegment, sentence: String, speed: ReadingSpeed, voice: Voice, engine: KokoroSpeechEngine, aligner: WordAligner) {
-        val engineText = (segment.spoken as Words).text
-        val rows = mutableListOf<FloatArray>()
-        engine.speak(engineText, speed.forTheEngine, voice) { samples ->
-            rows += samples.copyOf()
-            true
-        }
-        val samples = rows.reduce { all, row -> all + row }
+    private fun RealEngineAndAligner.assertPieceAligned(segment: ReadingSegment, sentence: String, speed: ReadingSpeed) {
+        val samples = audioOf(segment, speed)
         val parts = segment.words.map { partsOf(it) }
         val where = "\"$sentence\" at ${speed.display}"
 

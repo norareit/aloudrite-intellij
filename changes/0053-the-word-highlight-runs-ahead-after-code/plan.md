@@ -72,11 +72,11 @@ package.
 
 ## Tasks
 
-- [ ] Move `partsOf` and its constant from `WordAlignment.kt` to the new `AlignerWords.kt`, rename the constant to
+- [x] Move `partsOf` and its constant from `WordAlignment.kt` to the new `AlignerWords.kt`, rename the constant to
   `WORD_THE_LEXICON_LACKS` and reword its comment to say it is given for what the voice says that the lexicon has no
   word for. Move the tests of `partsOf` from `WordAlignmentTest.kt` to the new `AlignerWordsTest.kt`, unchanged, and
   update `RealAlignerTest.kt` to the new name. Behavior is unchanged (R3, R4)
-- [ ] Move the checks that the models are in place and the making of a piece's audio out of `RealAlignerTest.kt` into
+- [x] Move the checks that the models are in place and the making of a piece's audio out of `RealAlignerTest.kt` into
   the new `RealEngineAndAligner.kt`, and have `RealAlignerTest` use them. Its assertions are unchanged (R5)
 - [ ] In `AlignerWordsTest.kt`, add tests through `partsOf` for (R5, R7, R8):
     * a path, `research/2026-12-21-declines-and-run-outs/` between “ and ”, as "research", "two", "thousand",
@@ -147,7 +147,7 @@ package.
 
 ## Commit Points
 
-- [ ] The move of `partsOf` and its tests, the rename of the constant and the test helper `RealEngineAndAligner.kt`, a
+- [x] The move of `partsOf` and its tests, the rename of the constant and the test helper `RealEngineAndAligner.kt`, a
   refactoring with no change of behavior
 - [ ] The tests of `AlignerWordsTest.kt`, `WordAlignmentTest.kt` and `RealAlignerTimesTest.kt`, before the code they
   cover, with the outcome of their run in `record.md`
