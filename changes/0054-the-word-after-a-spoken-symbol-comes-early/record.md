@@ -1,0 +1,19 @@
+---
+kind: bug
+status: draft
+timestamp: 2026-12-22T15:24:53Z
+---
+
+# 0054 The word after a spoken symbol comes early
+
+## Log
+
+- 2026-12-22T15:25:06Z [human] asked for a unit on the symbols that the voice says by name, which unit 0053 left out,
+  after the measurement of the chosen variant of that unit
+- 2026-12-22T15:25:06Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, in the main session on the Linux host,
+  wrote `spec.md`. Reproduced the early starts with the real engine and aligner on the code of unit 0053, and tried the
+  fix on 67 sentences at 1.0× and 1.5×, by test classes in a temporary clone outside the project. Read what the voice
+  says for each symbol and for some names from the phonemes that the plugin hands the engine. Did not look at the
+  highlight in the IDE. BTR1 and BTR2 are undecided. The status is `draft`
+
+## Amendments
