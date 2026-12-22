@@ -163,7 +163,7 @@ class RealAlignerTimesTest {
             ),
         )
 
-        // The sentences of "Observed behavior" of unit 0054, with the words of the reference written by hand.
+        // The sentences of "Observed behavior" of unit 0054, with the words of the reference written by hand
         val SPOKEN_SYMBOL_SENTENCES = listOf(
             REFERENCED_SENTENCES[0],
             REFERENCED_SENTENCES[8],
