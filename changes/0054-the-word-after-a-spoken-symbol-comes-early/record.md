@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: draft
+status: approved
 timestamp: 2026-12-22T15:24:53Z
 ---
 
@@ -60,5 +60,6 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T16:03:32Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
   `c0175c8` as a delta from `e57a40d` and had no findings. The review is in
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T160319Z-openai-gpt-6.3-astra.md`.
+- 2026-12-22T16:04:08Z [human] approved the spec. The status is `approved`
 
 ## Amendments
