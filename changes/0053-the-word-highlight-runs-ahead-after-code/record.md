@@ -14,5 +14,11 @@ timestamp: 2026-12-22T00:21:34Z
   wrote `spec.md`. Reproduced the wrong times with the real engine and aligner on `master` at `0ec8e2f`, and compared
   them with the versions before unit 0050, `c035438`, and before unit 0049, `825e6bf`, by a test class in temporary
   worktrees that are removed. Did not look at the highlight in the IDE. The status is `draft`
+- 2026-12-22T00:41:58Z [human] decided that the unit also covers a symbol that stands alone, and to have the spec
+  reviewed before deciding on its approval
+- 2026-12-22T00:41:58Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, added the symbol that stands alone to
+  the spec, as R7 and in R4, R5 and R6, after reproducing it on `master` at `a4f07e2` with the real engine and aligner.
+  A review of the variant `neon-agy` of unit 0050 had found it. BTR1 and BTR2 are still undecided. The status stays
+  `draft`
 
 ## Amendments

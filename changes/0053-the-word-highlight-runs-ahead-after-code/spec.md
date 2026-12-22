@@ -41,6 +41,10 @@ Other sentences, made the same way, show how far it reaches:
 | `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` | before | 2.29 | 2.94 |
 | `parseConfig`, `agentrite.json`, `HighlightFollowingMeasurement` | the next word | right | within 0.01 |
 
+A symbol that stands alone, in code or in plain text, costs the whole sentence its alignment. For "Set `max_threads = 6`
+in the file and start it again." and "The sum a + b is given to the function as its first value." the plugin gets no
+times from the aligner, and every word of the sentence is highlighted by the estimate.
+
 ## Expected behavior
 
 The strong highlight follows the voice through code, paths and numbers and in the words after them, as it does in a
@@ -63,6 +67,9 @@ path that is spoken for five seconds is one unknown word, and so is each number,
 aligner then lays the words after it over the speech of the path. It still gives one start for each word, in order and
 within the audio, which is all the plugin checks, so the wrong times are used in place of the estimate.
 
+A symbol such as "=" or "+" is not punctuation to the plugin, so one that stands alone is given to the aligner as a
+word. The aligner gives no start for it, the starts are then one fewer than the words, and the plugin drops them all.
+
 Unit 0050 brought this to inline code. Before it, inline code was a piece of its own. In all five pieces of inline code
 alone that the agent tried, the aligner failed, the one word of the piece was highlighted by the estimate, which is
 right for a single word, and the words after it were aligned in a piece of their own. On the versions before unit 0050
@@ -76,7 +83,8 @@ in the same way on all three versions: "covers" at 1.90 in place of 5.94.
 
 The aligner is given a word of the plugin as the words the voice says for it, as far as they can be told from its
 characters: cut at the punctuation and symbols inside it, at the capitals of a joined name and between letters and
-digits, with each whole number in words. The start of the word is that of the first of them.
+digits, with each whole number in words. The start of the word is that of the first of them. A symbol that
+stands alone is given as a word that the dictionary lacks, as an emoji already is.
 
 ## Requirements
 
@@ -86,13 +94,16 @@ digits, with each whole number in words. The start of the word is that of the fi
 2. The same holds for a path in plain text, without backticks.
 3. A path, a joined name and a number each stay one word for the highlight, which covers the same characters as before.
    What the voice is given, and so what is heard, is unchanged.
-4. The aligned times of a sentence with neither digits, nor punctuation or a symbol inside a word, nor a joined name,
+4. The aligned times of a sentence with neither digits, nor punctuation inside a word, nor a symbol, nor a joined name,
    are found from the same words as before.
-5. Regression tests cover the words given to the aligner without a model, for a path, a joined name, a hash and a
-   number, and the times of requirements 1 and 2 with the real engine and aligner. The tests of the times fail before
-   the fix for the sentences that the tables show to be wrong.
-6. The description in the README of how the word heard is found says what the aligner is given for code, paths and
-   numbers.
+5. Regression tests cover the words given to the aligner without a model, for a path, a joined name, a hash, a
+   number and a symbol that stands alone, and the times of requirements 1, 2 and 7 with the real engine and aligner. The
+   tests of the times fail before
+   the fix for the sentences that "Observed behavior" shows to be wrong.
+6. The description in the README of how the word heard is found says what the aligner is given for code, paths,
+   numbers and symbols.
+7. The two sentences with a symbol that stands alone, under "Observed behavior", are aligned: each of their words, the
+   symbol among them, has a start, at 1.0× and at 1.5×.
 
 ## Decisions
 
@@ -110,6 +121,9 @@ digits, with each whole number in words. The start of the word is that of the fi
   times.
 - A limitation: a part that the dictionary lacks, such as "aloudrite", is still one unknown word. The measured sentences
   hold several, and the words after them are right.
+- **A symbol that stands alone is given as an unknown word, not left out.** Both gave the sentences their alignment,
+  with the words after the symbol at the same times. Left out, the symbol would have no start and never be highlighted,
+  though the estimate highlights it today.
 
 ## Non-goals
 
