@@ -111,7 +111,9 @@ is given to it as the words the voice says for it, as far as its characters tell
 punctuation and symbols inside them, at the capitals of a joined name and between letters and digits, so that
 `core/WordAlignment.kt` is given as "core word alignment kt". Each number is given in words, with "point" for the point
 of a version or a decimal and a grouped number as one number, so that `1.13.8` is given as "one point thirteen point
-eight". A symbol that stands alone, such as `=`, is given like an emoji as a word that the lexicon lacks. The highlight
+eight". A symbol that stands alone, such as `=`, is given like an emoji as a word that the lexicon lacks. The names
+that the voice says for some of the punctuation, such as "slash", are not given, so the word after a path that ends in a
+slash is highlighted about half a second early. The highlight
 still covers the whole word, from the start of the first of the words given for it. The aligning is done on a thread of
 its own, so that a
 reading
