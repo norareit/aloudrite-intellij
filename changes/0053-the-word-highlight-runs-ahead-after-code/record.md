@@ -53,5 +53,10 @@ timestamp: 2026-12-22T00:21:34Z
   `045bb2e` as a delta from `bc83ff9` and had no findings. The review is in
   `.reviews/0053-the-word-highlight-runs-ahead-after-code/spec-review-2026-12-22T010942Z-openai-gpt-6.3-astra.md`.
 - 2026-12-22T01:10:20Z [human] approved the spec. The status is `approved`
+- 2026-12-22T01:31:35Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote `plan.md` against the tree at
+  `51e189b`. Only the words given to the aligner change, in a new module that `partsOf` moves to, and a new test class
+  compares the times with the real engine and aligner against the references of the spec. Checked in the lexicon of the
+  aligner model that it holds "don't", which the plan keeps whole, and lacks "emoji", which stays the unknown word and
+  is now given for a symbol too. The status stays `approved`
 
 ## Amendments
