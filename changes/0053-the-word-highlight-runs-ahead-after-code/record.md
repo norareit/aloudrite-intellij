@@ -138,5 +138,10 @@ timestamp: 2026-12-22T00:21:34Z
   `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T021049Z-google-gemini-4-neon.md`.
   Ran the full suites and verified the pre-fix regression tests at `8f32b99` and `e7ae06a`. Did not verify the
   highlights in a running IDE or rerun the 11-sentence aggregate measurement
+- 2026-12-22T02:11:42Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, took up
+  the review of `31ad1d3`, which has no findings, so nothing was changed outside the record. It reports that in its run
+  at `8f32b99`, before the fix, sentence 5 was right at 1.0×, where it was wrong in the run logged for that commit, and
+  that the other six sentences were wrong again. The reviewer puts it down to the audio, which differs from run to run,
+  so the failure of sentence 5 before the fix does not show in every run. The status stays `in-progress`
 
 ## Amendments
