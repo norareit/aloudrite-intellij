@@ -109,5 +109,19 @@ timestamp: 2026-12-22T00:21:34Z
   `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T015914Z-openai-gpt-6.2-sol.md`.
   Ran the full suites and the pre-fix regression tests, and compared sampled starts with the voice. Did not check the
   on-screen highlights or rerun the 11-sentence aggregate measurement.
+- 2026-12-22T02:02:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`,
+  regression run of `S1`: at `e7ae06a`, without the fix, `AlignerWordsTest` failed in 1 of 15 tests,
+  `aCharacterThatIsNotSeenAndACombiningMarkStayBeforeTheFirstLetter`, which passes at `71693ca` with the fix
+- 2026-12-22T02:02:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, fixed
+  `S1`, `P1` and `C1` of the review of `9958ee4`, accepted by the definition of the orchestrator. `S1`, in `71693ca`: a
+  character that is not seen, or a combining mark, before the first letter of a word stays in the word given to the
+  aligner. In a trial on one audio the real aligner gave the same start for the word with a zero-width space before it
+  as for the word with one after it. `P1`: the plan now says that the shares of the measurement are an observation and
+  which test shows the words to be the same. `C1`: the README now gives the early start after a slash by speed, as
+  measured in two sentences. No finding is proposed for declining
+- 2026-12-22T02:02:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, ran
+  `./gradlew cleanTest test buildPlugin` on `299f0e8`: it passed, with 1207 tests, 0 failures and the same count of 22
+  skipped as before, `RealAlignerTest` and `RealAlignerTimesTest` run and not skipped. `npm run check-changes` passed.
+  The status stays `in-progress`
 
 ## Amendments
