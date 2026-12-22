@@ -76,5 +76,9 @@ timestamp: 2026-12-22T15:24:53Z
   references, and both standalone-symbol coverage tests passed. The other failures were 9 in `AlignerWordsTest`, 2 in
   `SpelledNamesTest` and 1 each in `EspeakSpelledNamesTest` and `ReadingAloudHeardTest`; unchanged behavior tests
   passed.
+- 2026-12-22T16:22:47Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Added a temporary
+  measurement probe to the plan because the existing report has no word starts and rejects a source word spoken as
+  multiple phoneme words. The probe will keep the source word over each of those spans and print the model-duration
+  start next to the alignment start.
 
 ## Amendments

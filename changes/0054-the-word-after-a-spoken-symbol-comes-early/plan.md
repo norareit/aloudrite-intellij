@@ -229,6 +229,10 @@ symbol that stands alone keep their test that every word has a start.
   the commit of the tests and once on the fix, which compares the starts with the voice's own times. For the pieces of
   the section "Spoken symbols", record in `record.md` the share by the alignment before and after, and the start and
   the voice's time of the words of the table of "Observed behavior"
+- [ ] In temporary worktrees, instrument the measurement for the "Spoken symbols" paragraphs to report individual
+  starts. Use the existing grouping's chosen splits as well as joins, keeping the whole source word across each of
+  its phoneme spans, so that a path spoken as several phoneme words can be counted. Run this probe the same way
+  before and after the fix, and record its results separately from the unmodified measurement
 - [ ] `git diff` from the head of the default branch touches no file of `ReadingSegments`, `SpokenMarkdown`,
   `PhonemeRows`, `EspeakPhonemes`, the estimate or the engine (R5)
 - [ ] `grep` of the new and changed code shows no list of names or words other than the table of symbols and the words
