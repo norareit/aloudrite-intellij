@@ -68,7 +68,7 @@ The phonemes that the plugin hands the engine show what the voice says in Americ
 |---|---|---|
 | `/` `\` `@` `=` `+` `*` `#` `%` `&` `~` | slash, backslash, at, equals, plus, asterisk, hash, percent, and, tilde | everywhere |
 | `$` `£` `€` `°` `§` `×` `©` `→` | dollar, pound, euros, degrees, section, times, copyright, right arrow | everywhere |
-| `.` | dot | before a letter or a symbol that is said, as in `agent.sh` and `./gradlew`, and alone. Not at the end of a word, nor between two single letters, as in "e.g." |
+| `.` | dot | before a letter or a symbol that is said, as in `agent.sh` and `./gradlew`, and with white space on both sides. Not at the end of a word or right after inline code, as the full stop of sentence 8, nor between two single letters, as in "e.g." |
 | `.` | point | between digits, which unit 0053 gives already |
 | `-` | dash | between digits only |
 | `!` | exclamation | before a letter or a digit, and not at the end of a word |
@@ -95,7 +95,8 @@ voice spells as its letters.
 3. "APP", "API", "URL", "HTTP", "SET", "md", "kt" and "npm" are given as their letters, and "JSON", "README" and "PATH"
    as words. Every other name is given as letters where the voice spells it between words in lower case, and else as a
    word.
-4. A symbol that stands alone is given under its name where the table says it is said. Any other is given as it is now:
+4. A symbol that is a word of its own for the plugin is given under its name where the table says it is said. Any other
+   is given as it is now:
    one that the plugin counts as punctuation, such as `-` or `_`, as no word, and one that it does not, such as `<`, as
    the word that the dictionary of the aligner lacks.
 5. The highlight covers the same characters for every word as before, and what the voice is given is unchanged.
@@ -119,8 +120,8 @@ voice spells as its letters.
   "equals" of the setting. Its first requirement therefore holds "covers" at 5.88, half a second before the voice, and a
   right start would fail its test. The spec of unit 0053 stays as it is, and only the references in the tests change.
 - **What the voice says decides whether a name is spelled, and not a rule on capitals.** A rule that spells every run of
-  capitals gives "JSON" and "PATH" wrongly, and misses "npm". The plugin already has the phonemes of the text, so it can
-  tell. How it does so is for the plan.
+  capitals gives "JSON" and "PATH" wrongly, and misses "npm". The plugin can ask for the phonemes of a name between
+  words in lower case, so it can tell. How it does so is for the plan.
 - **A table of symbols over the times of the speech model itself.** The model knows how long each sound lasts, so its
   own times would need no table, no words for numbers and no aligner. sherpa-onnx does not give them, so the plugin
   would have to run the model through ONNX Runtime in place of sherpa-onnx. The human rejected that as too much for what

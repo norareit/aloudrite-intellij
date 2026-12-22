@@ -40,5 +40,11 @@ timestamp: 2026-12-22T15:24:53Z
   `8aeb7e8` as a delta from `ce0b104`. Findings F6 and F7 are in
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T155934Z-openai-gpt-6.3-astra.md`.
   Checked the phonemes and alignment starts, not the on-screen highlights.
+- 2026-12-22T16:00:54Z [human] asked the specifier to process the findings of the delta spec review
+- 2026-12-22T16:00:55Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, fixed both findings of the delta spec
+  review. F6: a dot is said alone only with white space on both sides, so that the full stop right after inline code is
+  given no word, as now, and R4 is on a symbol that is a word of its own for the plugin. F7: the decision on names now
+  says that they are judged between words in lower case. None is declined, and the human is asked to confirm this with
+  the approval. The status stays `draft`
 
 ## Amendments
