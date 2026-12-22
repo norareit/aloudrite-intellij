@@ -171,5 +171,10 @@ timestamp: 2026-12-22T15:24:53Z
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T171357Z-openai-gpt-6.2-sol.md`. Ran
   the full suites and the build with all three models in place, and the regression suites at `ee9ea4c`. Did not rerun
   the model-duration probe or verify the highlight in the IDE.
+- 2026-12-22T17:15:59Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Accepted `S1`, `S2`,
+  `S3` and `S4` of the review of `6ce31c7` by the definition of the orchestrator. Planned a reference check against
+  normalized model input, actual blanks for standalone dots, Unicode digit detection for exclamation marks, and a
+  contextual check before spelling pieces of joined names. These local checks preserve speech input, number conversion
+  and source ranges.
 
 ## Amendments

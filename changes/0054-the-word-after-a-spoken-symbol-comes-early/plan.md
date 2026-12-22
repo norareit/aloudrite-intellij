@@ -221,6 +221,15 @@ symbol that stands alone keep their test that every word has a start.
 - [x] Address C3 of the review of `0a648a7`: remove the closing full stop from the new reference comment in
   `RealAlignerTimesTest.kt` to match the surrounding comments
 
+- [ ] Address S1 of the review of `6ce31c7`: verify that the Windows path reference has no unspoken drive colon and
+  print the normalized phoneme rows the model receives rather than raw eSpeak output (R7)
+- [ ] Address S2 and S3: test and require actual blanks on both sides of an isolated dot, and recognize a Unicode
+  digit after an exclamation without changing number conversion (R2, R4)
+- [ ] Address S4: test mixed-case names with real eSpeak data. Before spelling pieces of a joined name, compare
+  the reading of the whole name with the reading of the pieces separated by spaces. Preserve the whole as a word
+  where splitting it would introduce letters the voice does not spell, while preserving the previous cuts when no
+  spelling changes them. Use the same lower-case context and no name list (R3, R6, R11)
+
 ## Verification
 
 - [x] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*SpelledNamesTest' --tests '*WordAlignmentTest'
