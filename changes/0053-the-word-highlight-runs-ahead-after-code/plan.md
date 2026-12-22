@@ -78,7 +78,7 @@ package.
   update `RealAlignerTest.kt` to the new name. Behavior is unchanged (R3, R4)
 - [x] Move the checks that the models are in place and the making of a piece's audio out of `RealAlignerTest.kt` into
   the new `RealEngineAndAligner.kt`, and have `RealAlignerTest` use them. Its assertions are unchanged (R5)
-- [ ] In `AlignerWordsTest.kt`, add tests through `partsOf` for (R5, R7, R8):
+- [x] In `AlignerWordsTest.kt`, add tests through `partsOf` for (R5, R7, R8):
     * a path, `research/2026-12-21-declines-and-run-outs/` between “ and ”, as "research", "two", "thousand",
       "twenty", "six", "twelve", "twenty", "one", "declines", "and", "run", "outs"
     * a path with a file name, `src/main/kotlin/com/ritenoar/aloudrite/core/WordAlignment.kt`, ending in "word",
@@ -94,14 +94,17 @@ package.
       ❤ is given as it is
     * `(Well-Known)!` as "well", "known", which replaces its assertion in the test of the splitting at white space,
       and `Don't` still as "don't"
-- [ ] In `AlignerWordsTest.kt`, add a test that for every word of each of `TRIAL_SENTENCES`, as `ReadingSegments` finds
+    * found during the work: a curly apostrophe and one beside a cut, a combining mark and a soft hyphen inside a word,
+      which stay in it as before, a symbol with punctuation inside, `=-=`, a heart with a variation selector, `<=` and
+      `$` as `WORD_THE_LEXICON_LACKS`, and a grouped number with a decimal
+- [x] In `AlignerWordsTest.kt`, add a test that for every word of each of `TRIAL_SENTENCES`, as `ReadingSegments` finds
   them, `partsOf` gives the text split at white space, stripped of punctuation at both ends and lowercased, as before
   (R4)
-- [ ] In `WordAlignmentTest.kt`, add a test that the parts of
+- [x] In `WordAlignmentTest.kt`, add a test that the parts of
   `The research in “research/2026-12-21-declines-and-run-outs/”
   covers` with one interval per part give one start per word of the plugin, the path's being the start of its first
   part (R3)
-- [ ] Write `RealAlignerTimesTest.kt`, which skips as `RealAlignerTest` does where a model is missing, and at 1.0× and
+- [x] Write `RealAlignerTimesTest.kt`, which skips as `RealAlignerTest` does where a model is missing, and at 1.0× and
   at 1.5× (R1, R2, R5, R7, R8):
     * for each of the sentences 1 to 10 under "Observed behavior" of the spec, each read as a paragraph of its own,
       with the words of the reference that the spec lists, asserts that every word from the first word after the code,
@@ -149,7 +152,7 @@ package.
 
 - [x] The move of `partsOf` and its tests, the rename of the constant and the test helper `RealEngineAndAligner.kt`, a
   refactoring with no change of behavior
-- [ ] The tests of `AlignerWordsTest.kt`, `WordAlignmentTest.kt` and `RealAlignerTimesTest.kt`, before the code they
+- [x] The tests of `AlignerWordsTest.kt`, `WordAlignmentTest.kt` and `RealAlignerTimesTest.kt`, before the code they
   cover, with the outcome of their run in `record.md`
 - [ ] `NumberWords.kt` and the new `partsOf`, with which every test passes
 - [ ] The README

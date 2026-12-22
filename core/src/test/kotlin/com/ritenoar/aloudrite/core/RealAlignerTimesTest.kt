@@ -1,0 +1,157 @@
+package com.ritenoar.aloudrite.core
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import java.util.Locale
+import kotlin.math.abs
+
+// Runs the real engine with the fp32 model and the real forced aligner, without playing anything, and skips where either
+// model is not in its folder. For the sentences with code, paths and numbers of unit 0053, the starts that the plugin uses
+// are compared with those of a reference: the same audio aligned with the words of the sentence written out by hand. Each
+// test goes through all its sentences and names every one that is wrong
+class RealAlignerTimesTest {
+
+    // The words of the reference for each word of the sentence that is not given as its own text, and the word from which on
+    // the starts are compared
+    private class ReferencedSentence(val text: String, val firstCompared: String, val wordsOf: Map<String, String>)
+
+    // The start is null for a word that has none
+    private class ComparedWord(val text: String, val start: Double?, val reference: Double?)
+
+    @Test
+    fun atNormalSpeedTheWordsAfterCodePathsAndNumbersStartWhereTheReferenceHasThem() = assertTheStartsAreThoseOfTheReference("1.0")
+
+    @Test
+    fun atOneAndAHalfTheWordsAfterCodePathsAndNumbersStartWhereTheReferenceHasThem() = assertTheStartsAreThoseOfTheReference("1.5")
+
+    @Test
+    fun atNormalSpeedEveryWordOfASentenceWithASymbolThatStandsAloneHasAStart() = assertEveryWordHasAStart("1.0")
+
+    @Test
+    fun atOneAndAHalfEveryWordOfASentenceWithASymbolThatStandsAloneHasAStart() = assertEveryWordHasAStart("1.5")
+
+    private fun assertTheStartsAreThoseOfTheReference(speedText: String) = withTheRealEngineAndAligner { real ->
+        val speed = checkNotNull(parsedSpeed(speedText))
+
+        val wrong = REFERENCED_SENTENCES.flatMapIndexed { index, sentence -> real.wrongStartsOf(index + 1, sentence, speed) }
+
+        assertEquals("Wrong starts at ${speed.display}:\n${wrong.joinToString("\n")}\n", 0, wrong.size)
+    }
+
+    private fun RealEngineAndAligner.wrongStartsOf(number: Int, sentence: ReferencedSentence, speed: ReadingSpeed): List<String> {
+        val where = "sentence $number at ${speed.display}"
+        val words = piecesOfWordsOf(sentence.text).flatMap { comparedWordsOf(it, sentence, speed, where) }
+        val first = words.indexOfFirst { bareTextOf(it.text) == sentence.firstCompared }
+        check(first >= 0) { "\"${sentence.firstCompared}\" is not a word of $where" }
+        println("$where: " + words.joinToString { "${it.text} ${shown(it.start)}/${shown(it.reference)}" })
+        return words.drop(first).filterNot { isNearTheReference(it) }
+            .map { "$where: \"${it.text}\" starts at ${shown(it.start)}, in the reference at ${shown(it.reference)}" }
+    }
+
+    private fun isNearTheReference(word: ComparedWord): Boolean {
+        if (word.start == null || word.reference == null) return word.start == word.reference
+        return abs(word.start - word.reference) <= LARGEST_DIFFERENCE_SECONDS
+    }
+
+    // Both alignments are of the same audio
+    private fun RealEngineAndAligner.comparedWordsOf(piece: ReadingSegment, sentence: ReferencedSentence, speed: ReadingSpeed, where: String): List<ComparedWord> {
+        val samples = audioOf(piece, speed)
+        val reference = checkNotNull(startsOf(samples, piece.words.map { referenceWordsOf(it, sentence) })) { "No reference alignment for $where" }
+        val starts = startsOf(samples, piece.words.map { partsOf(it) }) ?: piece.words.map { null }
+        return piece.words.indices.map { ComparedWord(piece.words[it].text, starts[it], reference[it]) }
+    }
+
+    private fun assertEveryWordHasAStart(speedText: String) = withTheRealEngineAndAligner { real ->
+        val speed = checkNotNull(parsedSpeed(speedText))
+
+        val wrong = SENTENCES_WITH_A_SYMBOL.flatMap { sentence -> real.wordsWithoutAStartOf(sentence, speed) }
+
+        assertEquals("Words without a start at ${speed.display}:\n${wrong.joinToString("\n")}\n", 0, wrong.size)
+    }
+
+    private fun RealEngineAndAligner.wordsWithoutAStartOf(sentence: String, speed: ReadingSpeed): List<String> =
+        piecesOfWordsOf(sentence).flatMap { piece ->
+            val starts = startsOf(audioOf(piece, speed), piece.words.map { partsOf(it) }) ?: piece.words.map { null }
+            println("\"$sentence\" at ${speed.display}: " + piece.words.zip(starts).joinToString { (word, start) -> "${word.text} ${shown(start)}" })
+            piece.words.zip(starts).filter { (_, start) -> start == null }.map { (word, _) -> "\"${word.text}\" of \"$sentence\"" }
+        }
+
+    // The start of each word in seconds, or null where the plugin would take no alignment
+    private fun RealEngineAndAligner.startsOf(samples: FloatArray, partsOfWords: List<List<String>>): List<Double?>? {
+        val intervals = aligner.align(samples, engine.sampleRate, partsOfWords.flatten())
+        val alignment = wordStartsOf(partsOfWords, intervals, engine.sampleRate, samples.size) ?: return null
+        return alignment.starts.map { start -> start?.let { it.toDouble() / engine.sampleRate } }
+    }
+
+    private fun referenceWordsOf(word: HeardWord, sentence: ReferencedSentence): List<String> {
+        val bare = bareTextOf(word.text)
+        return (sentence.wordsOf[bare] ?: bare.lowercase(Locale.ROOT)).split(" ").filter { it.isNotEmpty() }
+    }
+
+    private fun bareTextOf(text: String) = text.trim { isPunctuation(it.code) }
+
+    private fun shown(seconds: Double?) = seconds?.let { String.format(Locale.ROOT, "%.2f", it) } ?: "none"
+
+    private companion object {
+        const val LARGEST_DIFFERENCE_SECONDS = 0.25
+
+        const val PATH = "research/2026-12-21-declines-and-run-outs"
+        const val WORDS_OF_THE_PATH = "research two thousand twenty six twelve twenty one declines and run outs"
+
+        // The sentences 1 to 10 of "Observed behavior" in the spec of unit 0053, in its order
+        val REFERENCED_SENTENCES = listOf(
+            ReferencedSentence(
+                "The research in `$PATH/` covers 416 orchestrator runs of 208 units in 16 projects,", "covers",
+                mapOf(PATH to WORDS_OF_THE_PATH, "416" to "four hundred sixteen", "208" to "two hundred eight", "16" to "sixteen"),
+            ),
+            ReferencedSentence(
+                "Open `src/main/kotlin/com/ritenoar/aloudrite/core/WordAlignment.kt` in the editor and look at the first function.", "in",
+                mapOf("src/main/kotlin/com/ritenoar/aloudrite/core/WordAlignment.kt" to "src main kotlin com ritenoar aloudrite core word alignment kt"),
+            ),
+            ReferencedSentence(
+                "The test `theSentencesOfTheTrialAreAlignedOneIntervalToAWordInOrderWithinTheAudio` runs the real engine and then the aligner.", "runs",
+                mapOf(
+                    "theSentencesOfTheTrialAreAlignedOneIntervalToAWordInOrderWithinTheAudio" to
+                        "the sentences of the trial are aligned one interval to a word in order within the audio",
+                ),
+            ),
+            ReferencedSentence(
+                "The commit `269ca8b` records the fixes of the review findings.", "records",
+                mapOf("269ca8b" to "two hundred sixty nine ca eight b"),
+            ),
+            ReferencedSentence(
+                "Set `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` before you run the measurement in the core module.", "before",
+                mapOf("ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1" to "aloudrite measure highlight following one"),
+            ),
+            ReferencedSentence(
+                "The function `parseConfig` returns null when the file is missing.", "returns",
+                mapOf("parseConfig" to "parse config"),
+            ),
+            ReferencedSentence(
+                "The settings are in `agentrite.json` at the root of the project and hold the default branch.", "at",
+                mapOf("agentrite.json" to "agentrite json"),
+            ),
+            ReferencedSentence(
+                "The class `HighlightFollowingMeasurement` runs only where the model is in its folder.", "runs",
+                mapOf("HighlightFollowingMeasurement" to "highlight following measurement"),
+            ),
+            ReferencedSentence(
+                "The research in $PATH/ covers many runs of the units in the projects.", "covers",
+                mapOf(PATH to WORDS_OF_THE_PATH),
+            ),
+            ReferencedSentence(
+                "It moved from version 1.13.8 to version 2.0.2 and takes 21,944,710 bytes on the disk of the user.", "to",
+                mapOf(
+                    "1.13.8" to "one point thirteen point eight",
+                    "2.0.2" to "two point zero point two",
+                    "21,944,710" to "twenty one million nine hundred forty four thousand seven hundred ten",
+                ),
+            ),
+        )
+
+        val SENTENCES_WITH_A_SYMBOL = listOf(
+            "Set `max_threads = 6` in the file and start it again.",
+            "The sum a + b is given to the function as its first value.",
+        )
+    }
+}

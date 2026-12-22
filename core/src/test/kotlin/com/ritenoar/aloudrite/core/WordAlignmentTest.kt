@@ -33,6 +33,18 @@ class WordAlignmentTest {
     }
 
     @Test
+    fun aPathGivenAsSeveralPartsStartsWhereTheFirstOfThemDoes() {
+        val words = listOf("The", "research", "in", "\u201Cresearch/2026-12-21-declines-and-run-outs/\u201D", "covers")
+        val parts = words.map { partsOf(heardWord(it)) }
+        val intervals = parts.flatten().mapIndexed { number, part -> interval(number * 0.1, number * 0.1 + 0.1, part) }
+
+        val alignment = checkNotNull(wordStartsOf(parts, intervals, 1_000, 10_000))
+
+        assertEquals("research", parts[3].first())
+        assertEquals(listOf<Long?>(0L, 100L, 200L, 300L, 1_500L), alignment.starts)
+    }
+
+    @Test
     fun aWordWithoutPartsHasNoStartAndBlankIntervalsAreSkipped() {
         val parts = listOf(listOf("hi"), emptyList(), listOf("you"))
         val intervals = listOf(interval(0.0, 0.1, ""), interval(0.1, 0.5, "hi"), interval(0.5, 0.6, " "), interval(0.6, 1.0, "you"))
