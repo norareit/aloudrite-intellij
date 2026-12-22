@@ -104,6 +104,8 @@ voice spells as its letters.
    voice says, as under "Decisions".
 9. The README no longer says that the names of punctuation are not given, and says what is given for symbols and for
    names that are spelled out.
+10. `samples/markdown-features.md` holds the sentences 1 to 8 in a section of their own before the two chapters, each as
+    a paragraph, so that they can be listened to in the sandbox IDE. (was BTR2)
 
 ## Decisions
 
@@ -144,5 +146,4 @@ voice spells as its letters.
 1. BTR1: The digits after a point one by one, as the voice says `1.13.8` as "one point one three point eight". It costs
    a small rule and its tests. Without it nothing was seen to go wrong: over the 67 sentences it put no further word
    within 0.25 seconds of the voice.
-2. BTR2: These sentences in `samples/markdown-features.md`, so that they can be listened to in the sandbox IDE. It costs
-   a short section in that file. Without it, the sentences are pasted from this spec.
+2. BTR2: taken, now R10

@@ -19,5 +19,8 @@ timestamp: 2026-12-22T15:24:53Z
   speech model in the plugin for its own times
 - 2026-12-22T15:34:55Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, recorded that choice and its
   limitation under the decisions of the spec. BTR1 and BTR2 are still undecided. The status stays `draft`
+- 2026-12-22T15:41:01Z [human] took BTR2
+- 2026-12-22T15:41:02Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, made BTR2 requirement 10 of the spec.
+  BTR1 is still undecided. The status stays `draft`
 
 ## Amendments
