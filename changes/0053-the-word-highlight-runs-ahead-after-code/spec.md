@@ -124,9 +124,8 @@ that the dictionary lacks, as an emoji already is.
 ## Requirements
 
 1. In each of the sentences 1 to 8 under "Observed behavior", the start that the plugin uses for every word after the
-   code is within 0.25 seconds of the reference for the same audio, at 1.0× and at 1.5×. 
+   code is within 0.25 seconds of the reference for the same audio, at 1.0× and at 1.5×.
 2. The same holds for every word after the path in sentence 9, whose path is in plain text.
-
 3. A path, a joined name and a number each stay one word for the highlight, which covers the same characters as before.
    What the voice is given, and so what is heard, is unchanged.
 4. The aligned times of a sentence with neither digits, nor punctuation inside a word, nor a symbol, nor a joined name,
