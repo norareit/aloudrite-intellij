@@ -37,4 +37,21 @@ class SpelledNamesTest {
             assertFalse(name, isSpelledOut(name) { error("Unexpected phoneme lookup for $name") })
         }
     }
+
+    @Test
+    fun keepsTheOldCutWhenNeitherTheWholeNameNorAnyPieceIsSpelled() {
+        val words = wordsOfName("parseConfig", listOf("parse", "Config"), { false }) {
+            error("A split pronunciation check would not change the words")
+        }
+        assertEquals(listOf("parse", "config"), words)
+    }
+
+    @Test
+    fun aWholeNameCanBeSpelledWithoutAskingHowItsPiecesAreRead() {
+        val words = wordsOfName("xyZ", listOf("xy", "Z"), { asked ->
+            assertEquals("xyZ", asked)
+            true
+        }) { error("The voice spells the whole name") }
+        assertEquals(listOf("x", "y", "z"), words)
+    }
 }

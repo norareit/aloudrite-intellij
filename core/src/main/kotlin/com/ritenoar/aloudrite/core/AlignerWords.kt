@@ -1,32 +1,37 @@
 package com.ritenoar.aloudrite.core
 
-import java.util.Locale
-
 // What the aligner is given for a word of the plugin, on plain values
 
 internal data class WordBoundaries(val beforeIsBlank: Boolean, val afterIsBlank: Boolean)
 
 // A dot after inline code has no space next to the closing quote, even when it is a separate HeardWord
-fun partsOfThePiece(piece: ReadingSegment, isSpelledOut: (name: String) -> Boolean): List<List<String>> {
+fun partsOfThePiece(piece: ReadingSegment, nameWords: (name: String, parts: List<String>) -> List<String>): List<List<String>> {
     val text = (piece.spoken as? Words)?.text ?: return emptyList()
+    // A sentence cut can leave blanks after a silent full stop at the edge of the piece
+    val firstContent = text.indexOfFirst { !it.isWhitespace() }
+    val lastContent = text.indexOfLast { !it.isWhitespace() }
     var afterWord = 0
     return piece.words.map { word ->
         val start = text.indexOf(word.text, startIndex = afterWord)
         afterWord = start + word.text.length
-        val beforeIsBlank = start == 0 || text[start - 1].isWhitespace()
-        val afterIsBlank = afterWord == text.length || text[afterWord].isWhitespace()
-        partsOf(word, WordBoundaries(beforeIsBlank, afterIsBlank), isSpelledOut)
+        val beforeIsBlank = start > firstContent && text[start - 1].isWhitespace()
+        val afterIsBlank = afterWord <= lastContent && text[afterWord].isWhitespace()
+        partsOf(word, WordBoundaries(beforeIsBlank, afterIsBlank), nameWords)
     }
 }
 
 // A path or number given whole would leave the next word to be placed over its speech. The aligner instead gets
 // the parts of each word that the voice says, without changing the word's range in the file
-internal fun partsOf(word: HeardWord, boundaries: WordBoundaries, isSpelledOut: (name: String) -> Boolean): List<String> {
+internal fun partsOf(
+    word: HeardWord,
+    boundaries: WordBoundaries,
+    nameWords: (name: String, parts: List<String>) -> List<String>,
+): List<String> {
     val parts = word.text.split(WHITE_SPACE)
     return parts.flatMapIndexed { index, part ->
         val beforeIsBlank = index > 0 || boundaries.beforeIsBlank
         val afterIsBlank = index < parts.lastIndex || boundaries.afterIsBlank
-        spokenWordsOf(part, beforeIsBlank && afterIsBlank, isSpelledOut)
+        spokenWordsOf(part, beforeIsBlank && afterIsBlank, nameWords)
     }
 }
 
@@ -34,7 +39,11 @@ internal fun partsOf(word: HeardWord, boundaries: WordBoundaries, isSpelledOut: 
 // The aligner can place it when given a word that its lexicon lacks
 const val WORD_THE_LEXICON_LACKS = "emoji"
 
-private fun spokenWordsOf(part: String, betweenWhiteSpace: Boolean, isSpelledOut: (name: String) -> Boolean): List<String> {
+private fun spokenWordsOf(
+    part: String,
+    betweenWhiteSpace: Boolean,
+    nameWords: (name: String, parts: List<String>) -> List<String>,
+): List<String> {
     if (part.codePoints().anyMatch { it > MAXIMUM_BASIC_CODE_POINT }) return listOf(WORD_THE_LEXICON_LACKS)
     val tokens = tokensOf(part)
     val symbols = namedSymbolsIn(tokens, betweenWhiteSpace)
@@ -42,7 +51,7 @@ private fun spokenWordsOf(part: String, betweenWhiteSpace: Boolean, isSpelledOut
         when (token.kind) {
             TokenKind.SYMBOL -> symbols[index].orEmpty()
             TokenKind.NUMBER -> wordsOfNumber(token.text)
-            TokenKind.LETTERS -> wordsOfLetters(token.text, isSpelledOut)
+            TokenKind.LETTERS -> nameWords(token.text, token.text.split(CAPITAL_OF_A_JOINED_NAME))
         }
     }.ifEmpty {
         // The estimate gives punctuation-only words zero weight, so silent punctuation gets no alignment start either
@@ -75,13 +84,6 @@ private fun namedSymbolsIn(tokens: List<Token>, betweenWhiteSpace: Boolean): Map
         if (words.isNotEmpty()) put(index, words)
     }
 }
-
-private fun wordsOfLetters(run: String, isSpelledOut: (name: String) -> Boolean): List<String> =
-    run.split(CAPITAL_OF_A_JOINED_NAME).flatMap { name ->
-        val lowered = name.lowercase(Locale.ROOT)
-        if (canBeSpelledOut(name) && isSpelledOut(name)) name.map { it.toString().lowercase(Locale.ROOT) }
-        else listOf(lowered)
-    }
 
 // The voice says "point" between the parts of a version and of a decimal
 private fun wordsOfNumber(number: String): List<String> =

@@ -137,7 +137,7 @@ class SpeechStandIns<Target : Any> {
             runOnItsThread = { work -> keptAlignmentWorks += work },
             logFailure = { loggedAlignmentFailures += it },
         ),
-        isSpelledOut = { it in spelledNames },
+        nameWords = { name, parts -> wordsOfName(name, parts, spelledNames::contains) { true } },
         wordDelayMillis = { wordDelayMilliseconds },
     )
 

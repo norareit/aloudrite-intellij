@@ -24,7 +24,7 @@ class EspeakSpelledNamesTest {
     @Test
     fun aMixedCaseNameReadAsOneWordDoesNotInheritTheSpellingOfAPiece() {
         val sentence = "Choose `GHz`, `MHz` or `XMLParser` here."
-        val words = piecesOfWordsOf(sentence).flatMap { piece -> partsOfThePiece(piece, ::isSpelledOutByEspeak).flatten() }
+        val words = piecesOfWordsOf(sentence).flatMap { piece -> partsOfThePiece(piece, ::wordsOfNameByEspeak).flatten() }
 
         assertEquals(listOf("choose", "ghz", "mhz", "or", "x", "m", "l", "parser", "here"), words)
     }

@@ -112,7 +112,8 @@ punctuation and symbols inside them, at the capitals of a joined name and betwee
 `core/WordAlignment.kt` is given as "core slash word alignment dot k t". Symbols are named where the voice says them:
 for example, "slash" everywhere, "dot" before a letter in a filename, and "dash" between digits. The plugin asks
 eSpeak NG how a name is said between words in lower case. If the voice spells it out there, the aligner gets its
-letters as separate words. Each number is given in words, with "point" for the point
+letters as separate words. If cutting a joined name would introduce spelled letters that the voice does not say,
+the aligner gets the whole name as one word. Each number is given in words, with "point" for the point
 of a version or a decimal and a grouped number as one number, so that `1.13.8` is given as "one point thirteen point
 eight". A symbol that stands alone and is not named or treated as punctuation, such as `<`, is given like an emoji
 as a word that the lexicon lacks. The pairs `>=`, `<=` and `!=` are also given that way when they stand alone. The

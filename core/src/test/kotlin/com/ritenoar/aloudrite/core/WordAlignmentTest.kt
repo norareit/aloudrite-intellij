@@ -13,7 +13,7 @@ class WordAlignmentTest {
     @Test
     fun theStartsOfTheWordsAroundAnEmojiAreFoundFromIntervalsThatHoldTheWordEmoji() {
         val emoji = String(Character.toChars(0x1F600))
-        val parts = listOf("Before", emoji, "after").map { partsOf(heardWord(it), WordBoundaries(true, true)) { false } }
+        val parts = listOf("Before", emoji, "after").map { partsOf(heardWord(it), WordBoundaries(true, true), ::namesWithoutSpelling) }
         val intervals = listOf(interval(0.0, 0.4, "before"), interval(0.5, 1.2, "emoji"), interval(1.4, 1.9, "after"))
 
         val alignment = checkNotNull(wordStartsOf(parts, intervals, 1_000, 2_000))
@@ -35,7 +35,7 @@ class WordAlignmentTest {
     @Test
     fun aPathGivenAsSeveralPartsStartsWhereTheFirstOfThemDoes() {
         val words = listOf("The", "research", "in", "\u201Cresearch/2026-12-21-declines-and-run-outs/\u201D", "covers")
-        val parts = words.map { partsOf(heardWord(it), WordBoundaries(true, true)) { false } }
+        val parts = words.map { partsOf(heardWord(it), WordBoundaries(true, true), ::namesWithoutSpelling) }
         val intervals = parts.flatten().mapIndexed { number, part -> interval(number * 0.1, number * 0.1 + 0.1, part) }
 
         val alignment = checkNotNull(wordStartsOf(parts, intervals, 1_000, 10_000))

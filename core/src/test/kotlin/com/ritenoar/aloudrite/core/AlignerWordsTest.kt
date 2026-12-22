@@ -5,7 +5,7 @@ import org.junit.Test
 import java.util.Locale
 
 class AlignerWordsTest {
-    private fun partsOf(word: HeardWord): List<String> = partsOf(word, WordBoundaries(true, true)) { false }
+    private fun partsOf(word: HeardWord): List<String> = partsOf(word, WordBoundaries(true, true), ::namesWithoutSpelling)
 
     private fun heardWord(text: String) = HeardWord(SourceRange(0, text.length), SourceRange(0, text.length), text.length, text)
 
@@ -107,19 +107,21 @@ class AlignerWordsTest {
     }
 
     @Test
-    fun namesAreAskedAboutAsWrittenAfterSplittingJoinedNamesButNotIfTheyAreNotAllLetters() {
+    fun asksAboutWholeJoinedNamesAndTheirPiecesAsWrittenButNotNamesWithNonletters() {
         val asked = mutableListOf<String>()
         val spelled = setOf("APP", "kt", "XML")
-        fun wordsOf(text: String) = partsOf(heardWord(text), WordBoundaries(true, true)) { name ->
-            asked += name
-            name in spelled
+        fun wordsOf(text: String) = partsOf(heardWord(text), WordBoundaries(true, true)) { name, parts ->
+            wordsOfName(name, parts, { candidate ->
+                asked += candidate
+                candidate in spelled
+            }) { true }
         }.joinToString(" ")
 
         assertEquals("at service service dot level dot a p p", wordsOf("@Service(Service.Level.APP)"))
         assertEquals("speech service dot k t", wordsOf("SpeechService.kt"))
         assertEquals("x m l parser", wordsOf("XMLParser"))
         assertEquals("a don't cafe\u0301", wordsOf("A Don't Cafe\u0301"))
-        assertEquals(listOf("Service", "Service", "Level", "APP", "Speech", "Service", "kt", "XML", "Parser"), asked)
+        assertEquals(listOf("Service", "Service", "Level", "APP", "SpeechService", "Speech", "Service", "kt", "XMLParser", "XML", "Parser"), asked)
     }
 
     @Test
@@ -143,8 +145,11 @@ class AlignerWordsTest {
             "Write `SpeechService.kt`, an application-level light service, `@Service(Service.Level.APP)`, that is `Disposable`." to
                 "write|speech service dot k t||an|application level|light|service|at service service dot level dot a p p||that|is|disposable|",
         )
+        val spelled = setOf("APP", "kt", "sh", "FFFF", "NG")
         for ((sentence, expected) in sentences) {
-            val parts = piecesOfWordsOf(sentence).flatMap { partsOfThePiece(it, setOf("APP", "kt", "sh", "FFFF", "NG")::contains) }
+            val parts = piecesOfWordsOf(sentence).flatMap { piece ->
+                partsOfThePiece(piece) { name, pieces -> wordsOfName(name, pieces, spelled::contains) { true } }
+            }
             assertEquals(sentence, expected, parts.joinToString("|") { it.joinToString(" ") })
         }
     }
@@ -243,5 +248,8 @@ class AlignerWordsTest {
     private fun assertParts(expected: String, text: String) = assertEquals(text, expected.split(" "), partsOf(heardWord(text)))
 
     private fun wordsGivenFor(markdown: String) =
-        piecesOfWordsOf(markdown).flatMap { partsOfThePiece(it) { false }.flatten() }
+        piecesOfWordsOf(markdown).flatMap { partsOfThePiece(it, ::namesWithoutSpelling).flatten() }
 }
+
+internal fun namesWithoutSpelling(name: String, parts: List<String>): List<String> =
+    wordsOfName(name, parts, { false }) { error("No spelling was requested for $name") }

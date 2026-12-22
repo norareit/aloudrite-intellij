@@ -176,5 +176,16 @@ timestamp: 2026-12-22T15:24:53Z
   normalized model input, actual blanks for standalone dots, Unicode digit detection for exclamation marks, and a
   contextual check before spelling pieces of joined names. These local checks preserve speech input, number conversion
   and source ranges.
+- 2026-12-22T17:23:27Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `S1`,
+  `S2`, `S3` and `S4`: at `9165d2f`, 4 of 27 tests failed without the fixes, none skipped. The new timing-reference
+  check rejected the extra drive colon, `AlignerWordsTest` found an extra dot and a missing exclamation, and
+  `EspeakSpelledNamesTest` found individually spelled letters for `GHz` and `MHz`.
+- 2026-12-22T17:23:27Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Corrected the earlier
+  reading of the Windows path: only raw eSpeak output gives a colon, not the normalized model input. With the four
+  fixes, `./gradlew cleanTest test buildPlugin` passed on the code and tests in this commit: 1,227 tests, 8 skipped,
+  none failed. All seven real timing tests, both real aligner tests and both real spelling tests ran without skips.
+  Added two pure checks that the original joined-name cut is kept when no spelling applies and the whole-name spelling
+  wins when the voice spells it. Neither playback nor the on-screen highlights were checked in the IDE. The status stays
+  `in-progress`.
 
 ## Amendments

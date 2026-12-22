@@ -13,22 +13,23 @@ word: the names of the symbols that the voice says, and the letters of a name th
 
 * A dot that is a word of its own is said only with white space on both sides, and the full stop after inline code is
   a word "." of its own too, between the closing quotation mark that stands for nothing and the next space. So a word
-  is given with whether white space, or the start or the end of the piece, lies directly before it and directly after
-  it in the text of its piece. A new `partsOfThePiece(piece: ReadingSegment, isSpelledOut: (name: String) -> Boolean)`
+  is given with whether white space lies directly before it and directly after it inside the nonblank extent of
+  its piece. Blanks left at the edge by a sentence cut do not give a full stop another word of context.
+  `partsOfThePiece`
   finds this. It walks the text of the piece, which is the `Words` of `piece.spoken`, and finds each word of
   `piece.words` with `indexOf` from the end of the word before, since the words are substrings of that text in its
   order with only blank characters or characters that stand for nothing between them. White space is what
   `ReadingSegments.wordsOf` counts as blank, `Character.isWhitespace` or `Character.isSpaceChar`. Every caller of
   `partsOf` that has a piece calls `partsOfThePiece` instead
 * Whether a name is spelled needs eSpeak NG, which `partsOf` must not call itself, so that it stays a computation on
-  plain values. It is handed the question as a function, `isSpelledOut`, which `ReadingAloud` takes from its caller as
-  a new constructor parameter, next to `pieceAligning`. The plugin hands it `isSpelledOutByEspeak`, the stand-ins of
-  the tests a function of their own, and the measurements and the tests with the real engine `isSpelledOutByEspeak`
+  plain values. It is handed `nameWords`, a function that receives the name as written plus its capital-based pieces
+  and returns the words for the aligner. `ReadingAloud` takes it from its caller next to `pieceAligning`. The plugin,
+  measurements and tests with the real engine supply `wordsOfNameByEspeak`; the stand-ins use their own spelling rule
 
 `ReadingAloud.alignThePiece` computes the parts on the thread of the engine, as today, after the engine made the audio
 of the piece. eSpeak NG is therefore initialized by then, since `KokoroSpeechEngine` points it at the data of its model
 when it is made. A check of a name costs two calls of eSpeak NG, about 0.13 milliseconds for both, as the planner
-measured over 1,000 words of the README, so the answers are not kept.
+measured over 1,000 words of the README, so the answers are not kept. Joined names can require more calls, as below.
 
 ### Whether a name is spelled
 
@@ -45,6 +46,11 @@ also an `A` in the middle, which letters joined by hyphens or spaces do not: the
 `RAM` would not be found to be spelled. `isSpelledOutByEspeak(name)` binds it to `EspeakPhonemes.sentencesOf` in
 `Accent.AMERICAN.espeakLanguage`, as the names are those of American English, with the phonemes of the sentences joined
 by a space.
+
+If the whole joined name is spelled, give its letters. Otherwise, when any piece would be spelled in isolation,
+`wordsOfNameByEspeak` compares the original name and the pieces separated by spaces in the same context, ignoring
+stress marks and spaces in the phonemes. If they differ, keep the whole name as a word. When no piece would be
+spelled, keep the old capital-based cut.
 
 The planner tried this rule with eSpeak NG on the data of the int8 model. It finds that "APP", "API", "URL", "HTTP",
 "SET", "md", "kt" and "npm" are spelled and that "JSON", "README" and "PATH" are not, as R3 lists them. It also gives
@@ -67,18 +73,17 @@ For each part of the word, split at white space, in this order:
     * `/` `\` `@` `=` `+` `*` `#` `%` `&` `~` `$` `£` `€` `°` `§` `×` `©` `→` are said everywhere, but for a `=` right
       after `<`, `>` or `!`, which is the second character of a pair that is given as today (R2)
     * `.` is said where the character after it is a letter, or a symbol that is said there, but not where the tokens
-      on both its sides are runs of one letter, as in "e.g.". A part that is only `.` is said where white space, or the
-      edge of the piece, lies on both its sides, which is always so for a part after the first of its word and before
-      its last, and for the first and the last part is what `partsOfThePiece` found for the word (R2, R4)
+      on both its sides are runs of one letter, as in "e.g.". A part that is only `.` is said where there is white
+      space on both sides within the piece. For a part in the middle of a word both sides are blank, and for the
+      first and last part the outer boundary is what `partsOfThePiece` found for the word (R2, R4)
     * `-` is said where both characters beside it are ASCII digits
-    * `!` is said where the character after it is a letter or an ASCII digit
+    * `!` is said where the character after it is a letter or a Unicode digit
     * every other character is dropped, as today
 4. The words of the part, in the order of its tokens:
-    * a run of letters is cut at the capitals of a joined name, as today. Each piece of two or more characters that are
-      all letters, as `Character.isLetter` tells for each code point, is handed to `isSpelledOut` as it is written,
-      before it is lowercased. A spelled one becomes its letters, each a word in lower case, as "a", "p", "p". Any
-      other piece becomes its text in lower case, as today, also one that holds a mark, a character that is not seen
-      or an apostrophe, which is not asked about (R3)
+    * a run of letters and its capital-based pieces go to `nameWords` before any lowercasing. Spelling is checked
+      as above for candidates of two or more code points that are all letters. A spelled candidate becomes its
+      individual letters in lower case, as "a", "p", "p"; other words are lowercased as before. A candidate holding
+      a mark, a character that is not seen or an apostrophe is not asked about (R3)
     * a number becomes its words, as today
     * a symbol that is said becomes its name in American English as the table of the spec gives it: "slash",
       "backslash", "at", "equals", "plus", "asterisk", "hash", "percent", "and", "tilde", "dollar", "pound", "euros",
@@ -107,19 +112,20 @@ symbol that stands alone keep their test that every word has a start.
 
 ## Files
 
-- `core/src/main/kotlin/com/ritenoar/aloudrite/core/SpelledNames.kt`: new. `isSpelledOut` and `isSpelledOutByEspeak`
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/SpelledNames.kt`: new. The spelling comparison and
+  `wordsOfNameByEspeak`
 - `core/src/main/kotlin/com/ritenoar/aloudrite/core/SpokenSymbols.kt`: new. The names of the symbols and where each is
   said
 - `core/src/main/kotlin/com/ritenoar/aloudrite/core/AlignerWords.kt`: `partsOfThePiece`, and `partsOf` with the rule
   above
-- `core/src/main/kotlin/com/ritenoar/aloudrite/core/ReadingAloud.kt`: the parameter `isSpelledOut`, handed to
+- `core/src/main/kotlin/com/ritenoar/aloudrite/core/ReadingAloud.kt`: the parameter `nameWords`, handed to
   `partsOfThePiece` for each piece that is aligned
 - `src/main/kotlin/com/ritenoar/aloudrite/SpeechService.kt`: hands `ReadingAloud` the function
-  `isSpelledOutByEspeak`
+  `wordsOfNameByEspeak`
 - `core/src/testFixtures/kotlin/com/ritenoar/aloudrite/core/SpeechStandIns.kt`: a set of names that the stand-in
-  spells, empty by default, handed to `ReadingAloud` as `isSpelledOut`
+  spells, empty by default, used by the `nameWords` function handed to `ReadingAloud`
 - `core/src/test/kotlin/com/ritenoar/aloudrite/core/FirstAudioMeasurement.kt`: hands `ReadingAloud` the function
-  `isSpelledOutByEspeak`
+  `wordsOfNameByEspeak`
 - `core/src/test/kotlin/com/ritenoar/aloudrite/core/HighlightFollowingMeasurement.kt`,
   `core/src/test/kotlin/com/ritenoar/aloudrite/core/RealAlignerTest.kt` and
   `core/src/test/kotlin/com/ritenoar/aloudrite/core/WordAlignmentTest.kt`: the new signatures
@@ -129,8 +135,8 @@ symbol that stands alone keep their test that every word has a start.
   real eSpeak NG, skipped where the model is not in its folder, as `EspeakPhonemesTest` is
 - `core/src/test/kotlin/com/ritenoar/aloudrite/core/ReadingAloudHeardTest.kt`: the parts that a reading hands the
   aligner
-- `core/src/test/kotlin/com/ritenoar/aloudrite/core/RealAlignerTimesTest.kt`: the sentences of R1 and the references
-  of R8
+- `core/src/test/kotlin/com/ritenoar/aloudrite/core/RealAlignerTimesTest.kt`: the sentences of R1, the references
+  of R8 and diagnostics of the normalized rows, using `PhonemeRows` from `RealEngineAndAligner.kt`
 - `samples/markdown-features.md`: the section of R10
 - `README.md`: the description of what the aligner is given (R9) and of `RealAlignerTimesTest`
 
@@ -221,14 +227,15 @@ symbol that stands alone keep their test that every word has a start.
 - [x] Address C3 of the review of `0a648a7`: remove the closing full stop from the new reference comment in
   `RealAlignerTimesTest.kt` to match the surrounding comments
 
-- [ ] Address S1 of the review of `6ce31c7`: verify that the Windows path reference has no unspoken drive colon and
+- [x] Address S1 of the review of `6ce31c7`: verify that the Windows path reference has no unspoken drive colon and
   print the normalized phoneme rows the model receives rather than raw eSpeak output (R7)
-- [ ] Address S2 and S3: test and require actual blanks on both sides of an isolated dot, and recognize a Unicode
+- [x] Address S2 and S3: test and require actual blanks on both sides of an isolated dot, and recognize a Unicode
   digit after an exclamation without changing number conversion (R2, R4)
-- [ ] Address S4: test mixed-case names with real eSpeak data. Before spelling pieces of a joined name, compare
+- [x] Address S4: test mixed-case names with real eSpeak data. Before spelling pieces of a joined name, compare
   the reading of the whole name with the reading of the pieces separated by spaces. Preserve the whole as a word
   where splitting it would introduce letters the voice does not spell, while preserving the previous cuts when no
-  spelling changes them. Use the same lower-case context and no name list (R3, R6, R11)
+  spelling changes them. Pin the original cut and the whole-name spelling branch without eSpeak. Use the same
+  lower-case context and no name list (R3, R6, R11)
 
 ## Verification
 

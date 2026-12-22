@@ -96,7 +96,7 @@ class ReadingAloud<Target : Any>(
     private val nowMillis: () -> Long,
     private val runLater: (delayMillis: Long, work: () -> Unit) -> Unit,
     private val pieceAligning: PieceAligning,
-    private val isSpelledOut: (name: String) -> Boolean,
+    private val nameWords: (name: String, parts: List<String>) -> List<String>,
     private val wordDelayMillis: () -> Int,
 ) : Readings<Target>, CurrentReading<Target>, ReadingModel, HeardReading<Target>, AutoCloseable {
 
@@ -340,7 +340,7 @@ class ReadingAloud<Target : Any>(
             run.copyInto(samples, offset)
             offset += run.size
         }
-        val parts = partsOfThePiece(reading.readingSegments.segments[number], isSpelledOut)
+        val parts = partsOfThePiece(reading.readingSegments.segments[number], nameWords)
         pieceAligning.align(samples, making.sampleRate, parts) { alignment ->
             if (alignment != null) reading.aligned(making, number, alignment)
         }

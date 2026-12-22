@@ -41,7 +41,7 @@ class RealAlignerTimesTest {
         val phonemes = real.phonemesOf((piece.spoken as Words).text)
         assertTrue(phonemes, phonemes.contains("sˈiː bˈækslæʃ"))
         assertFalse(phonemes, phonemes.contains("kˈoʊlən"))
-        assertFalse(referenceWordsOf(word, WINDOWS_PATH_SENTENCE.wordsOf).contains("colon"))
+        assertFalse("The reference includes the unspoken drive colon", referenceWordsOf(word, WINDOWS_PATH_SENTENCE.wordsOf).contains("colon"))
     }
 
     @Test
@@ -79,7 +79,7 @@ class RealAlignerTimesTest {
         val text = (piece.spoken as Words).text
         println("$where: $text: ${phonemesOf(text)}")
         val reference = checkNotNull(startsOf(samples, piece.words.map { referenceWordsOf(it, sentence.wordsOf) })) { "No reference alignment for $where" }
-        val starts = startsOf(samples, partsOfThePiece(piece, ::isSpelledOutByEspeak)) ?: piece.words.map { null }
+        val starts = startsOf(samples, partsOfThePiece(piece, ::wordsOfNameByEspeak)) ?: piece.words.map { null }
         return piece.words.indices.map { ComparedWord(piece.words[it].text, starts[it], reference[it]) }
     }
 
@@ -98,7 +98,7 @@ class RealAlignerTimesTest {
         piecesOfWordsOf(sentence).flatMap { piece ->
             val audio = audioOf(piece, speed)
             val reference = startsOf(audio, piece.words.map { referenceWordsOf(it, wordsOf) }) ?: piece.words.map { null }
-            val starts = startsOf(audio, partsOfThePiece(piece, ::isSpelledOutByEspeak)) ?: piece.words.map { null }
+            val starts = startsOf(audio, partsOfThePiece(piece, ::wordsOfNameByEspeak)) ?: piece.words.map { null }
             println("\"$sentence\" at ${speed.display}: " + piece.words.zip(starts).joinToString { (word, start) -> "${word.text} ${shown(start)}" })
             piece.words.indices.filter { starts[it] == null || reference[it] == null }.map { "\"${piece.words[it].text}\" of \"$sentence\"" }
         }
@@ -179,7 +179,7 @@ class RealAlignerTimesTest {
 
         val WINDOWS_PATH_SENTENCE = ReferencedSentence(
             "The key `C:\\Users\\stef\\AppData` is only there on Windows machines.", "is",
-            mapOf("C:\\Users\\stef\\AppData" to "c colon backslash users backslash stef backslash app data"),
+            mapOf("C:\\Users\\stef\\AppData" to "c backslash users backslash stef backslash app data"),
         )
 
         // The sentences of "Observed behavior" of unit 0054, with the words of the reference written by hand

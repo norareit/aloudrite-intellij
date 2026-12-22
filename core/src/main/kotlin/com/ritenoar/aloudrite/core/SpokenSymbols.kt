@@ -38,7 +38,7 @@ internal fun wordsOfSymbol(
         '.' -> aloneBetweenBlanks || followedBySpokenSymbol ||
             (next?.isLetter() == true && !(isOneLetter(before) && isOneLetter(after)))
         '-' -> previous in '0'..'9' && next in '0'..'9'
-        '!' -> next?.isLetter() == true || next in '0'..'9'
+        '!' -> next?.isLetterOrDigit() == true
         else -> true
     }
     return if (said) SYMBOL_NAMES[symbol].orEmpty() else emptyList()
