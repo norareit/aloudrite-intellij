@@ -123,5 +123,10 @@ timestamp: 2026-12-22T00:21:34Z
   `./gradlew cleanTest test buildPlugin` on `299f0e8`: it passed, with 1207 tests, 0 failures and the same count of 22
   skipped as before, `RealAlignerTest` and `RealAlignerTimesTest` run and not skipped. `npm run check-changes` passed.
   The status stays `in-progress`
+- 2026-12-22T02:04:47Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, on the variant `opus-5-6`, reviewed the unit at
+  `0bdfdb5` as a delta review from `9958ee4`. Returned no findings. Blocking findings: none. The review is in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T020428Z-openai-gpt-6.2-sol.md`.
+  Ran the full suites and verified the new regression fails before the fix. Did not check the on-screen highlights or
+  rerun the 11-sentence aggregate measurement.
 
 ## Amendments
