@@ -25,5 +25,10 @@ timestamp: 2026-12-22T00:21:34Z
   aligner at 1.0× and 1.5×, where it gave the right times, and made it R8. The same run covered the sentences of R1 and
   R2 at 1.5×. It showed some of them right at 1.5× before the fix, so R5 now asks a failure before the fix at 1.0× only.
   R7 was not tried at 1.5×. The status stays `draft`
+- 2026-12-22T01:03:38Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` in full
+  at `d93be03`. Findings F1, F2, F3 and F4 are in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code/spec-review-2026-12-22T010309Z-openai-gpt-6.3-astra.md`. Could
+  not verify the original second-table and plain-text trials, the timing runs in the removed worktrees or the visual
+  observation in the IDE.
 
 ## Amendments
