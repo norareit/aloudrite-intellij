@@ -204,5 +204,12 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T23:44:55Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Added the requested
   crash correction to the plan. Guard the shared eSpeak entry point rather than only the spelling probe, because a
   document can contain the same run. The status stays `in-progress`.
+- 2026-12-22T23:46:48Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Crash regression before
+  the fix: ran each test in its own `./gradlew :core:test --tests` invocation with the int8 model data and
+  piper-phonemize 1.6.1. At `777af22`, the unit 0009 name gave SIGSEGV in `TranslateWord3`, the Markdown run gave SIGBUS
+  in `TranslateWord3`, and the É run gave SIGSEGV in `LookupDictList`, as reported by HotSpot. Neither of the first
+  spaced fixtures crashed or failed (`777af22` and `d00b03c`); the lowercase spaced run at `241233d` gave SIGBUS in
+  `TranslateWord3`. Each fatal error ended its worker with exit 134 before JUnit could report an assertion. The isolated
+  invocations let the other cases run.
 
 ## Amendments

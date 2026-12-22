@@ -237,7 +237,7 @@ symbol that stands alone keep their test that every word has a start.
   spelling changes them. Pin the original cut and the whole-name spelling branch without eSpeak. Use the same
   lower-case context and no name list (R3, R6, R11)
 
-- [ ] Add four regressions for the long mixed-case name from unit 0009, a Markdown document with a long run of
+- [x] Add four regressions for the long mixed-case name from unit 0009, a Markdown document with a long run of
   dotted letters, a run across spaces and a run of non-ASCII dotted letters. Run each separately on the test-only
   commit and record the result, since a native crash stops the worker before it can run another test
 - [ ] Guard only the overlong dotted-letter runs at `EspeakPhonemes.sentencesOf`. Count Unicode letters across
