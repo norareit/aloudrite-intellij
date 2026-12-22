@@ -104,5 +104,10 @@ timestamp: 2026-12-22T00:21:34Z
   `RealAlignerTest` and `RealAlignerTimesTest` ran. `npm run check-changes` passed. The diff from `origin/master`
   touches neither `ReadingSegments`, `SpokenMarkdown`, the estimate nor the engine. Did not look at the highlight in the
   IDE, which does not run in the sandbox. The status stays `in-progress`
+- 2026-12-22T02:00:07Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, on the variant `opus-5-6`, reviewed the unit at
+  `9958ee4` as a full review. Returned `S1`, `P1` and `C1`. Blocking findings: `S1`. The findings are in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T015914Z-openai-gpt-6.2-sol.md`.
+  Ran the full suites and the pre-fix regression tests, and compared sampled starts with the voice. Did not check the
+  on-screen highlights or rerun the 11-sentence aggregate measurement.
 
 ## Amendments
