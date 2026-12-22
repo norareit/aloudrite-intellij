@@ -36,9 +36,9 @@ private fun wordsOfNumber(number: String): List<String> =
 
 private val WHITE_SPACE = Regex("\\s+")
 
-// A mark that combines with a letter and a character that is not seen, as a soft hyphen, stay in the run of the letter, and so
-// does an apostrophe between two letters, since the lexicon holds words such as "don't"
-private const val LETTERS = "\\p{L}[\\p{L}\\p{M}\\p{Cf}]*"
+// A mark that combines with a letter and a character that is not seen, as a soft hyphen or a zero-width space, stay in the run
+// of the letter, also before the first one, and so does an apostrophe between two letters, since the lexicon holds words such as "don't"
+private const val LETTERS = "[\\p{M}\\p{Cf}]*\\p{L}[\\p{L}\\p{M}\\p{Cf}]*"
 
 // The digits of one number, with commas only where they group it by thousands
 private const val DIGITS = "(?:[0-9]{1,3}(?:,[0-9]{3})+(?![0-9])|[0-9]+)"
