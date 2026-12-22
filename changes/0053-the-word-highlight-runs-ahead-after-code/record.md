@@ -164,5 +164,12 @@ timestamp: 2026-12-22T00:21:34Z
 - 2026-12-22T02:18:49Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, ran
   `./gradlew cleanTest test buildPlugin` on `410b2e8`: it passed, with 1207 tests, 0 failures and 22 skipped,
   `RealAlignerTest` and `RealAlignerTimesTest` run and not skipped. The status stays `in-progress`
+- 2026-12-22T02:21:09Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `opus-5-6`, reviewed the
+  unit at `3f32d8c` as a delta review from `aee21c3`. Returned no findings, and saw `P2` and `C2` corrected. Blocking
+  findings: none. The findings are in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T022056Z-anthropic-claude-opus-5-5.md`.
+  Ran the full suites on `3f32d8c`. The counts of tests in the full review of `aee21c3` counted the core module twice:
+  that run had 1207 tests, 22 skipped and 0 failures. Did not verify the highlight in a running IDE or the 11-sentence
+  aggregate measurement
 
 ## Amendments
