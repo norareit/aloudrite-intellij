@@ -49,5 +49,8 @@ timestamp: 2026-12-22T00:21:34Z
   entry: a decision on each finding is the human's, so it was wrong to say that none was needed. The specifier fixed F1
   to F6 at the human's request, declined none, and asks the human to confirm this with the approval. The status stays
   `draft`
+- 2026-12-22T01:09:57Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `045bb2e` as a delta from `bc83ff9` and had no findings. The review is in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code/spec-review-2026-12-22T010942Z-openai-gpt-6.3-astra.md`.
 
 ## Amendments
