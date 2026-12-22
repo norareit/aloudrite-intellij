@@ -113,7 +113,8 @@ punctuation and symbols inside them, at the capitals of a joined name and betwee
 of a version or a decimal and a grouped number as one number, so that `1.13.8` is given as "one point thirteen point
 eight". A symbol that stands alone, such as `=`, is given like an emoji as a word that the lexicon lacks. The names
 that the voice says for some of the punctuation, such as "slash", are not given, so the word after a path that ends in a
-slash is highlighted about half a second early. The highlight
+slash can be highlighted early. In two sentences measured at 1.0×, the start of that word was found about half a second
+before the voice says it, and at 1.5× between 0.06 and 0.39 seconds before. The highlight
 still covers the whole word, from the start of the first of the words given for it. The aligning is done on a thread of
 its own, so that a
 reading
