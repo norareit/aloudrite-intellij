@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: approved
+status: in-progress
 timestamp: 2026-12-22T00:21:34Z
 ---
 
@@ -58,5 +58,7 @@ timestamp: 2026-12-22T00:21:34Z
   compares the times with the real engine and aligner against the references of the spec. Checked in the lexicon of the
   aligner model that it holds "don't", which the plan keeps whole, and lacks "emoji", which stays the unknown word and
   is now given for a symbol too. The status stays `approved`
+- 2026-12-22T01:32:23Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, began the
+  work. The status is `in-progress`
 
 ## Amendments
