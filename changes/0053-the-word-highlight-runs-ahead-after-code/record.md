@@ -128,5 +128,10 @@ timestamp: 2026-12-22T00:21:34Z
   `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T020428Z-openai-gpt-6.2-sol.md`.
   Ran the full suites and verified the new regression fails before the fix. Did not check the on-screen highlights or
   rerun the 11-sentence aggregate measurement.
+- 2026-12-22T02:05:01Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, took up
+  the review of `0bdfdb5`, which has no findings, so nothing was changed outside the record. Its text corrects the entry
+  on `S1`: the starts named there are those of the raw intervals. The review found that the aligner leaves the
+  zero-width space out of the text it returns, so `wordStartsOf` rejects the alignment and the sentence is highlighted
+  by the estimate. It names this the fallback from before the fix, kept as R4 asks. The status stays `in-progress`
 
 ## Amendments
