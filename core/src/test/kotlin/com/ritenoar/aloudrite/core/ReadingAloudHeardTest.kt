@@ -41,6 +41,16 @@ class ReadingAloudHeardTest {
     }
 
     @Test
+    fun aReadingGivesTheAlignerSpelledLettersAndSpokenSymbols() {
+        standIns.spelledNames = setOf("APP")
+        read("The `APP` reads `a/b` aloud.")
+        standIns.runKeptWorks()
+        standIns.runKeptAlignmentWorks()
+
+        assertEquals(listOf(listOf("the", "a", "p", "p", "reads", "a", "slash", "b", "aloud")), standIns.alignedWords)
+    }
+
+    @Test
     fun theTargetTheNumberAndTheStampOfTheDocumentAreThoseOfTheReading() {
         read(onePiece, documentStamp = 42L)
 

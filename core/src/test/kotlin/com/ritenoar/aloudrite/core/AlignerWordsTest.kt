@@ -30,21 +30,119 @@ class AlignerWordsTest {
     @Test
     fun aWordOfPunctuationOnlyHasNoParts() {
         assertEquals(emptyList<String>(), partsOf(heardWord("-")))
+        assertEquals(emptyList<String>(), partsOf(heardWord("_")))
         assertEquals(emptyList<String>(), partsOf(heardWord("...")))
     }
 
     @Test
     fun aSymbolThatStandsAloneIsGivenAsTheWordTheLexiconLacks() {
-        for (symbol in listOf("=", "+", "\u201C=\u201D", "\u2764", "\u2764\uFE0F", "$", "<=", "=-=")) {
+        for (symbol in listOf("<", "<-", "❤", "❤\uFE0F", "<=", ">=", "!=")) {
             assertEquals(symbol, listOf(WORD_THE_LEXICON_LACKS), partsOf(heardWord(symbol)))
         }
     }
 
     @Test
+    fun symbolsSaidEverywhereAreNamedAtTheStartInTheMiddleAndAtTheEnd() {
+        val names = mapOf(
+            '/' to "slash", '\\' to "backslash", '@' to "at", '=' to "equals", '+' to "plus", '*' to "asterisk",
+            '#' to "hash", '%' to "percent", '&' to "and", '~' to "tilde", '$' to "dollar", '£' to "pound",
+            '€' to "euros", '°' to "degrees", '§' to "section", '×' to "times", '©' to "copyright", '→' to "right arrow",
+        )
+        for ((symbol, name) in names) {
+            assertParts("$name red", "${symbol}red")
+            assertParts("red $name blue", "red${symbol}blue")
+            assertParts("red $name", "red$symbol")
+        }
+    }
+
+    @Test
+    fun symbolsSaidAloneAreAlsoGivenUnderTheirNames() {
+        for ((symbol, name) in mapOf("=" to "equals", "+" to "plus", "/" to "slash", "$" to "dollar", "&" to "and",
+            "“=”" to "equals", "=-=" to "equals equals")) {
+            assertParts(name, symbol)
+        }
+    }
+
+    @Test
+    fun onlyDotsBeforeLettersOrSpokenSymbolsOrSurroundedByBlanksAreNamed() {
+        assertParts("agent dot sh", "agent.sh")
+        assertParts("dot slash gradlew", "./gradlew")
+        assertParts("dot gitignore", ".gitignore")
+        assertParts("index", "index.")
+        assertParts("e g", "e.g.")
+        assertParts("mr dot smith", "Mr.Smith")
+        assertParts("a b", "a.>=b")
+        assertEquals(listOf("use", "red", "dot", "blue", "here"), wordsGivenFor("Use `red . blue` here."))
+        assertEquals(listOf("it", "is", "disposable"), wordsGivenFor("It is `Disposable`."))
+    }
+
+    @Test
+    fun dashesAreNamedOnlyBetweenDigitsAndExclamationsOnlyBeforeLettersOrDigits() {
+        assertParts("two thousand twenty six dash twelve dash twenty one", "2026-12-21")
+        assertParts("well known", "well-known")
+        assertParts("run outs", "run-outs")
+        assertParts("twenty one declines", "21-declines")
+        assertParts("five", "-5")
+        assertParts("exclamation important", "!important")
+        assertParts("exclamation one", "!1")
+        assertParts("now", "now!")
+    }
+
+    @Test
+    fun silentSymbolsAndComparisonPairsAreDroppedInsideWords() {
+        for (symbols in listOf("_", ":", ";", ",", "<", ">", "|", "^", "()", "[]", "{}", "\"", "“”", ">=", "<=", "!=")) {
+            assertParts("a b", "a${symbols}b")
+        }
+    }
+
+    @Test
+    fun namesAreAskedAboutAsWrittenAfterSplittingJoinedNamesButNotIfTheyAreNotAllLetters() {
+        val asked = mutableListOf<String>()
+        val spelled = setOf("APP", "kt", "XML")
+        fun wordsOf(text: String) = partsOf(heardWord(text), WordBoundaries(true, true)) { name ->
+            asked += name
+            name in spelled
+        }.joinToString(" ")
+
+        assertEquals("at service service dot level dot a p p", wordsOf("@Service(Service.Level.APP)"))
+        assertEquals("speech service dot k t", wordsOf("SpeechService.kt"))
+        assertEquals("x m l parser", wordsOf("XMLParser"))
+        assertEquals("a don't cafe\u0301", wordsOf("A Don't Cafe\u0301"))
+        assertEquals(listOf("Service", "Service", "Level", "APP", "Speech", "Service", "kt", "XML", "Parser"), asked)
+    }
+
+    @Test
+    fun theSpokenSymbolsSentencesGiveTheWordsAndNamesOfTheSymbolsAndTheLettersOfSpelledNames() {
+        val path = "research slash two thousand twenty six dash twelve dash twenty one declines and run outs slash"
+        val sentences = listOf(
+            "The research in `research/2026-12-21-declines-and-run-outs/` covers 416 orchestrator runs of 208 units in 16 projects," to
+                "the|research|in|$path|covers|four hundred sixteen|orchestrator|runs|of|two hundred eight|units|in|sixteen|projects",
+            "The research in research/2026-12-21-declines-and-run-outs/ covers many runs of the units in the projects." to
+                "the|research|in|$path|covers|many|runs|of|the|units|in|the|projects",
+            "Set `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` before you run the measurement in the core module." to
+                "set|aloudrite measure highlight following equals one|before|you|run|the|measurement|in|the|core|module",
+            "Neither `agent.sh` nor `agent` exists or is in the index." to
+                "neither|agent dot s h|nor|agent|exists|or|is|in|the|index",
+            "The fix of the Java binding for characters above U+FFFF, pull request 4062 of sherpa-onnx, was merged after the removal of eSpeak NG and is only in sherpa-onnx 2.0." to
+                "the|fix|of|the|java|binding|for|characters|above|u plus f f f f|pull|request|four thousand sixty two|of|sherpa onnx|was|merged|after|the|removal|of|e speak|n g|and|is|only|in|sherpa onnx|two point zero",
+            "The key `C:\\Users\\stef\\AppData` is only there on Windows machines." to
+                "the|key|c backslash users backslash stef backslash app data|is|only|there|on|windows|machines",
+            "It costs $12.50 a month and is paid on the 1st of the month." to
+                "it|costs|dollar twelve point fifty|a|month|and|is|paid|on|the|one st|of|the|month",
+            "Write `SpeechService.kt`, an application-level light service, `@Service(Service.Level.APP)`, that is `Disposable`." to
+                "write|speech service dot k t||an|application level|light|service|at service service dot level dot a p p||that|is|disposable|",
+        )
+        for ((sentence, expected) in sentences) {
+            val parts = piecesOfWordsOf(sentence).flatMap { partsOfThePiece(it, setOf("APP", "kt", "sh", "FFFF", "NG")::contains) }
+            assertEquals(sentence, expected, parts.joinToString("|") { it.joinToString(" ") })
+        }
+    }
+
+    @Test
     fun aPathIsCutAtItsPunctuationWithItsNumbersInWords() {
-        assertParts("research two thousand twenty six twelve twenty one declines and run outs", "\u201Cresearch/2026-12-21-declines-and-run-outs/\u201D")
+        assertParts("research slash two thousand twenty six dash twelve dash twenty one declines and run outs slash", "\u201Cresearch/2026-12-21-declines-and-run-outs/\u201D")
         assertParts(
-            "src main kotlin com ritenoar aloudrite core word alignment kt",
+            "src slash main slash kotlin slash com slash ritenoar slash aloudrite slash core slash word alignment dot kt",
             "src/main/kotlin/com/ritenoar/aloudrite/core/WordAlignment.kt",
         )
     }
@@ -55,14 +153,14 @@ class AlignerWordsTest {
         assertParts("highlight following measurement", "HighlightFollowingMeasurement")
         assertParts("xml parser", "XMLParser")
         assertParts("urls", "URLs")
-        assertParts("aloudrite measure highlight following one", "ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1")
+        assertParts("aloudrite measure highlight following equals one", "ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1")
     }
 
     @Test
     fun anApostropheBetweenTwoLettersStaysInTheWord() {
         assertParts("don't", "Don't")
         assertParts("don\u2019t", "Don\u2019t")
-        assertParts("rock n", "rock/'n'")
+        assertParts("rock slash n", "rock/'n'")
     }
 
     @Test
@@ -132,4 +230,7 @@ class AlignerWordsTest {
     }
 
     private fun assertParts(expected: String, text: String) = assertEquals(text, expected.split(" "), partsOf(heardWord(text)))
+
+    private fun wordsGivenFor(markdown: String) =
+        piecesOfWordsOf(markdown).flatMap { partsOfThePiece(it) { false }.flatten() }
 }

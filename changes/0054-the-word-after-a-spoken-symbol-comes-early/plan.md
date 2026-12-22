@@ -146,7 +146,7 @@ symbol that stands alone keep their test that every word has a start.
   parameter `isSpelledOut` of `ReadingAloud`, handed to `partsOfThePiece` in `alignThePiece`, with
   `Reading.partsOfThePiece` gone; and every caller listed under "Files" brought to them. No test changes its
   assertions (R5, R6)
-- [ ] In `AlignerWordsTest.kt`, through `partsOf` and `partsOfThePiece`, with a function of the test as
+- [x] In `AlignerWordsTest.kt`, through `partsOf` and `partsOfThePiece`, with a function of the test as
   `isSpelledOut` that spells only the names a test gives it (R2, R3, R4, R6, R7):
     * each symbol of the table that is said everywhere, inside a word, at its start and at its end, given as its name,
       and `→` as "right", "arrow"
@@ -174,18 +174,18 @@ symbol that stands alone keep their test that every word has a start.
       changed behavior: the slash, the dashes between digits and the dot of its paths, "equals" in
       `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1` and "slash" in `rock/'n'`
     * `theWordsOfPlainSentencesAreGivenAsTheyWereBeforeTheCuts` kept, with a function that spells no name
-- [ ] Write `SpelledNamesTest.kt`, with phonemes of its own: that the two texts asked for are `the <name> is here`
+- [x] Write `SpelledNamesTest.kt`, with phonemes of its own: that the two texts asked for are `the <name> is here`
   and `the <letters> is here` with the letters in capitals each followed by a full stop, that a name is spelled where
   the phonemes differ only in their stress marks, that it is not where they differ otherwise or where either is
   empty, and that a name of one letter or with a character that is not a letter is not asked about (R3, R7)
-- [ ] Write `EspeakSpelledNamesTest.kt`, which skips where the model is not in its folder: "APP", "API", "URL",
+- [x] Write `EspeakSpelledNamesTest.kt`, which skips where the model is not in its folder: "APP", "API", "URL",
   "HTTP", "SET", "md", "kt" and "npm" spelled, "JSON", "README" and "PATH" not; and names the spec does not mention,
   spelled "SQL", "CPU", "XML", "jdk", "txt" and "www", and not "NASA", "gradle", "kotlin", "lib", "yaml" and "git"
   (R3, R7, R11)
-- [ ] In `ReadingAloudHeardTest.kt`, add a test that a reading of a sentence holding `` `APP` `` and `` `a/b` ``, with
+- [x] In `ReadingAloudHeardTest.kt`, add a test that a reading of a sentence holding `` `APP` `` and `` `a/b` ``, with
   "APP" among the names that the stand-in spells, hands the aligner "a", "p", "p" and "a", "slash", "b" for them (R3,
   R5)
-- [ ] In `RealAlignerTimesTest.kt`, call `partsOfThePiece` with `isSpelledOutByEspeak`, add the sentences 1 to 8 of
+- [x] In `RealAlignerTimesTest.kt`, call `partsOfThePiece` with `isSpelledOutByEspeak`, add the sentences 1 to 8 of
   the spec with their references and first compared words as the approach gives them, with a test at 1.0× and one at
   1.5×, and bring the references of the sentences of unit 0053 and of the two sentences with a symbol to the words
   the voice says. Each failure names the sentence, the speed, the word and both starts, as today (R1, R7, R8)
@@ -238,7 +238,7 @@ symbol that stands alone keep their test that every word has a start.
 
 - [x] The section "Spoken symbols" of the sample file
 - [x] The new signatures and their callers, with no change of behavior
-- [ ] The tests of `AlignerWordsTest.kt`, `SpelledNamesTest.kt`, `EspeakSpelledNamesTest.kt`,
+- [x] The tests of `AlignerWordsTest.kt`, `SpelledNamesTest.kt`, `EspeakSpelledNamesTest.kt`,
   `ReadingAloudHeardTest.kt` and `RealAlignerTimesTest.kt`, before the code they cover, with the outcome of their run
   in `record.md`
 - [ ] `SpokenSymbols.kt`, `isSpelledOut` and the new `partsOf`, with which every test passes
