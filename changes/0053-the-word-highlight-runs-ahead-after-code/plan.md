@@ -115,7 +115,7 @@ package.
     * for the two sentences with a symbol that stands alone, asserts that `wordStartsOf` gives an alignment in which
       every word, the symbol among them, has a start
     * each failure names the sentence, the speed, the word and both starts
-- [ ] Run `RealAlignerTimesTest` and `AlignerWordsTest` at the commit of the tests, and confirm that at 1.0× the times
+- [x] Run `RealAlignerTimesTest` and `AlignerWordsTest` at the commit of the tests, and confirm that at 1.0× the times
   fail for the sentences that "Observed behavior" shows to be wrong, 1, 2, 3, 4, 5, 9 and 10, and the alignment for
   both sentences with a symbol, and that the tests of the earlier tasks that pin existing behavior pass. Record the
   outcome in `record.md` (R5)

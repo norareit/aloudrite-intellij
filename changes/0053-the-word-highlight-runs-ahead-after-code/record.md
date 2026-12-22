@@ -60,5 +60,18 @@ timestamp: 2026-12-22T00:21:34Z
   is now given for a symbol too. The status stays `approved`
 - 2026-12-22T01:32:23Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, began the
   work. The status is `in-progress`
+- 2026-12-22T01:36:11Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, put the
+  fp32 model and the aligner model in place in the sandbox as the README says, and ran `AlignerWordsTest`,
+  `WordAlignmentTest`, `RealAlignerTest` and `RealAlignerTimesTest` on the tree of `8f32b99`, before the fix, on Linux
+  x64. None was skipped and 15 of 37 failed: all 4 of `RealAlignerTimesTest`, 10 of `AlignerWordsTest` and the new one
+  of `WordAlignmentTest`. At 1.0× the times were wrong in sentences 1, 2, 3, 4, 5, 9 and 10 and right in 6, 7 and 8, and
+  at 1.5× wrong in 1, 9 and 10. Both sentences with a symbol had no start at either speed. The tests that pin existing
+  behavior passed, among them the one on the sentences of the trial and `RealAlignerTest`. The starts before the fix are
+  those of the spec, but for two rows of its first table: "16" came at 5.33 where the spec has 4.57, and "projects" at
+  8.65 where it has 5.33. The references agree
+- 2026-12-22T01:36:12Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, added
+  cases to `AlignerWordsTest` that the plan did not name, listed in `plan.md`. Those on a combining mark and a soft
+  hyphen keep such a word to the parts it had before, as R4 asks, where the plan would have cut at every
+  character that is no letter
 
 ## Amendments
