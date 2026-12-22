@@ -89,6 +89,17 @@ class AlignerWordsTest {
     }
 
     @Test
+    fun aStandaloneDotAtTheEndOfAPieceDoesNotHaveWhiteSpaceOnBothSides() {
+        assertEquals(listOf("error"), wordsGivenFor("Error ."))
+        assertEquals(listOf("the", "symbols", "are", "and", "slash"), wordsGivenFor("The symbols are . and /."))
+    }
+
+    @Test
+    fun theExclamationIsNamedBeforeADigitOutsideAscii() {
+        assertEquals(listOf("accept", "exclamation", "here"), wordsGivenFor("Accept `!٢` here."))
+    }
+
+    @Test
     fun silentSymbolsAndComparisonPairsAreDroppedInsideWords() {
         for (symbols in listOf("_", ":", ";", ",", "<", ">", "|", "^", "()", "[]", "{}", "\"", "“”", ">=", "<=", "!=")) {
             assertParts("a b", "a${symbols}b")

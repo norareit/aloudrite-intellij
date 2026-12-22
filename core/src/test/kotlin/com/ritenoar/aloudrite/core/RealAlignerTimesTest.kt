@@ -1,6 +1,8 @@
 package com.ritenoar.aloudrite.core
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Locale
 import kotlin.math.abs
@@ -31,6 +33,16 @@ class RealAlignerTimesTest {
     @Test
     fun atOneAndAHalfWordsAfterSpokenSymbolsStartWhereTheReferenceHasThem() =
         assertTheStartsAreThoseOfTheReference("1.5", SPOKEN_SYMBOL_SENTENCES)
+
+    @Test
+    fun theWindowsPathReferenceOmitsTheUnspokenDriveColon() = withTheRealEngineAndAligner { real ->
+        val piece = piecesOfWordsOf(WINDOWS_PATH_SENTENCE.text).single()
+        val word = piece.words.single { "\\" in it.text }
+        val phonemes = real.phonemesOf((piece.spoken as Words).text)
+        assertTrue(phonemes, phonemes.contains("sˈiː bˈækslæʃ"))
+        assertFalse(phonemes, phonemes.contains("kˈoʊlən"))
+        assertFalse(referenceWordsOf(word, WINDOWS_PATH_SENTENCE.wordsOf).contains("colon"))
+    }
 
     @Test
     fun atNormalSpeedEveryWordOfASentenceWithASymbolThatStandsAloneHasAStart() = assertEveryWordHasAStart("1.0")
@@ -65,12 +77,14 @@ class RealAlignerTimesTest {
     private fun RealEngineAndAligner.comparedWordsOf(piece: ReadingSegment, sentence: ReferencedSentence, speed: ReadingSpeed, where: String): List<ComparedWord> {
         val samples = audioOf(piece, speed)
         val text = (piece.spoken as Words).text
-        val phonemes = EspeakPhonemes.sentencesOf(text, voice.accent.espeakLanguage).joinToString(" | ") { String(it, 0, it.size) }
-        println("$where: $text: $phonemes")
+        println("$where: $text: ${phonemesOf(text)}")
         val reference = checkNotNull(startsOf(samples, piece.words.map { referenceWordsOf(it, sentence.wordsOf) })) { "No reference alignment for $where" }
         val starts = startsOf(samples, partsOfThePiece(piece, ::isSpelledOutByEspeak)) ?: piece.words.map { null }
         return piece.words.indices.map { ComparedWord(piece.words[it].text, starts[it], reference[it]) }
     }
+
+    private fun RealEngineAndAligner.phonemesOf(text: String): String =
+        phonemeRows.rowsOf(text, voice.accent.espeakLanguage).joinToString(" | ") { String(it, 0, it.size) }
 
     private fun assertEveryWordHasAStart(speedText: String) = withTheRealEngineAndAligner { real ->
         val speed = checkNotNull(parsedSpeed(speedText))
@@ -163,6 +177,11 @@ class RealAlignerTimesTest {
             ),
         )
 
+        val WINDOWS_PATH_SENTENCE = ReferencedSentence(
+            "The key `C:\\Users\\stef\\AppData` is only there on Windows machines.", "is",
+            mapOf("C:\\Users\\stef\\AppData" to "c colon backslash users backslash stef backslash app data"),
+        )
+
         // The sentences of "Observed behavior" of unit 0054, with the words of the reference written by hand
         val SPOKEN_SYMBOL_SENTENCES = listOf(
             REFERENCED_SENTENCES[0],
@@ -179,10 +198,7 @@ class RealAlignerTimesTest {
                     "sherpa-onnx" to "sherpa onnx", "eSpeak" to "e speak", "NG" to "n g", "2.0" to "two point zero",
                 ),
             ),
-            ReferencedSentence(
-                "The key `C:\\Users\\stef\\AppData` is only there on Windows machines.", "is",
-                mapOf("C:\\Users\\stef\\AppData" to "c colon backslash users backslash stef backslash app data"),
-            ),
+            WINDOWS_PATH_SENTENCE,
             ReferencedSentence(
                 "It costs $12.50 a month and is paid on the 1st of the month.", "a",
                 mapOf("$12.50" to "dollar twelve point five zero", "1st" to "first"),

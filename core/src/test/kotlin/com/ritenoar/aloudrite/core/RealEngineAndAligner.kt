@@ -1,12 +1,18 @@
 package com.ritenoar.aloudrite.core
 
 import org.junit.Assume.assumeTrue
+import java.nio.file.Files
 import java.nio.file.Path
 
 // What the tests with the real engine and the real forced aligner share: the check that their models are in place, which
 // skips the test where one is not, and the audio of a piece as the engine makes it
 
-class RealEngineAndAligner(val engine: KokoroSpeechEngine, val aligner: WordAligner, val voice: Voice)
+class RealEngineAndAligner(
+    val engine: KokoroSpeechEngine,
+    val aligner: WordAligner,
+    val voice: Voice,
+    val phonemeRows: PhonemeRows,
+)
 
 fun withTheRealEngineAndAligner(use: (RealEngineAndAligner) -> Unit) {
     assumeTrue(isSpeechSupported(System.getProperty("os.name"), System.getProperty("os.arch")))
@@ -16,8 +22,10 @@ fun withTheRealEngineAndAligner(use: (RealEngineAndAligner) -> Unit) {
     val alignerFolder = alignerFolderInPlace()
     val voice = checkNotNull(voiceNamed("af_heart"))
 
+    val tokenLines = Files.readAllLines(speechFolder.resolve(TOKENS_FILE_NAME))
+    val phonemeRows = PhonemeRows(tokenCodePointsOf(tokenLines), EspeakPhonemes::sentencesOf)
     KokoroSpeechEngine(speechFolder, speechModel.modelFileName, engineThreadCount(Runtime.getRuntime().availableProcessors()), debugOutput = false).use { engine ->
-        ForcedWordAligner(alignerFolder).use { aligner -> use(RealEngineAndAligner(engine, aligner, voice)) }
+        ForcedWordAligner(alignerFolder).use { aligner -> use(RealEngineAndAligner(engine, aligner, voice, phonemeRows)) }
     }
 }
 
