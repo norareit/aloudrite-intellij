@@ -218,7 +218,7 @@ symbol that stands alone keep their test that every word has a start.
 
 - [x] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*SpelledNamesTest' --tests '*WordAlignmentTest'
   --tests '*ReadingAloudHeardTest'` passes
-- [ ] With the fp32 model, the int8 model and the aligner model in place, `./gradlew :core:cleanTest :core:test
+- [x] With the fp32 model, the int8 model and the aligner model in place, `./gradlew :core:cleanTest :core:test
   --tests '*RealAlignerTimesTest' --tests '*RealAlignerTest' --tests '*EspeakSpelledNamesTest' --tests
   '*EspeakPhonemesTest'` passes and none of it is reported as skipped, at both speeds
 - [x] Look at the starts that `RealAlignerTimesTest` prints for the sentences 1 to 8 of the spec, and check the
@@ -229,7 +229,7 @@ symbol that stands alone keep their test that every word has a start.
   the commit of the tests and once on the fix, which compares the starts with the voice's own times. For the pieces of
   the section "Spoken symbols", record in `record.md` the share by the alignment before and after, and the start and
   the voice's time of the words of the table of "Observed behavior"
-- [ ] In temporary worktrees, instrument the measurement for the "Spoken symbols" paragraphs to report individual
+- [x] In temporary worktrees, instrument the measurement for the "Spoken symbols" paragraphs to report individual
   starts. Use the existing grouping's chosen splits as well as joins, keeping the whole source word across each of
   its phoneme spans, so that a path spoken as several phoneme words can be counted. Run this probe the same way
   before and after the fix, and record its results separately from the unmodified measurement

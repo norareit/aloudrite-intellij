@@ -94,5 +94,15 @@ timestamp: 2026-12-22T15:24:53Z
   `origin/master` leaves `ReadingSegments`, `SpokenMarkdown`, `PhonemeRows`, `EspeakPhonemes`, the estimate and engine
   files unchanged. Inspected the added production code for name lists: symbol names are table data, and spelling uses
   only the comparison of the two eSpeak readings.
+- 2026-12-22T16:27:49Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, The dedicated real-model
+  run passed: 6 tests in `RealAlignerTimesTest`, 2 in `RealAlignerTest`, 1 in `EspeakSpelledNamesTest` and 6 in
+  `EspeakPhonemesTest`, with none skipped. Both timing suites ran at 1.0× and 1.5×.
+- 2026-12-22T16:27:49Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Probe starts in seconds
+  (alignment / voice, before to after) at 1.0×: sentence 1 “covers” 5.88/6.42 to 6.36/6.42; 2 “covers” 5.94/6.49 to
+  6.44/6.49; 3 “before” 2.94/3.02 to 2.94/3.02; 4 “nor” 0.81/1.66 to 1.57/1.66; 5 “pull” 3.32/4.21 to 4.15/4.21; 6 “is”
+  2.29/3.67 to 3.59/3.67; 7 “month” 1.74/2.35 to 2.25/2.35; 8 “that” 1.94/2.77 to 2.74/2.77. At 1.5×, 1 “covers”
+  3.65/4.04 to 3.98/4.05 and 8 “that” 1.23/1.62 to 1.60/1.62. The fixed 1.0× value for “pull” came from the first of up
+  to four supplemental attempts on sentence 5 that passed the probe’s audio checks. Verified each reported start against
+  its phoneme group, not against an on-screen highlight.
 
 ## Amendments
