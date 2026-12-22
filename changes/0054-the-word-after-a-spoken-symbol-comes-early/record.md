@@ -157,5 +157,10 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T17:04:12Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, At `5c52f12`,
   `./gradlew cleanTest test buildPlugin` passed with 1,221 tests, 8 skipped and no failures. All six real timing tests
   ran without skips. The status stays `in-progress`.
+- 2026-12-22T17:07:35Z [Junie, google/gemini-4-neon] as the reviewer, on the variant `sol`, reviewed the unit at
+  `8dc8968` as a delta review from `0a648a7`. Verified `C3` as fixed and returned no new findings. Blocking findings:
+  none. The findings are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T170706Z-google-gemini-4-neon.md`. Ran
+  the full suites and the build on that commit with the three models in place. Did not verify the highlight in the IDE
 
 ## Amendments
