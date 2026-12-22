@@ -20,7 +20,8 @@ fun partsOf(word: HeardWord): List<String> =
 // checks that the lexicon of the model holds no line for it
 const val WORD_THE_LEXICON_LACKS = "emoji"
 
-// A part in which there is neither a letter nor a digit, though it is not punctuation only, is a symbol
+// A part in which neither a letter nor an ASCII digit is found is given whole as the word the lexicon lacks. A symbol is the
+// case that matters, and a fraction such as "½" or a character that is not seen is given so too
 private fun spokenWordsOf(part: String): List<String> {
     if (part.codePoints().anyMatch { it > MAXIMUM_BASIC_CODE_POINT }) return listOf(WORD_THE_LEXICON_LACKS)
     return RUN_OF_LETTERS_OR_NUMBER.findAll(part).flatMap { wordsOfRun(it.value) }.toList()
