@@ -142,5 +142,10 @@ timestamp: 2026-12-22T15:24:53Z
   of `7b6dc3a`. It verified `C1` and `C2` as fixed and returned no new findings. Only the unit record changed since the
   reviewed tree, so no additional build or tests were needed. The plan has no open tasks. The status stays
   `in-progress`.
+- 2026-12-22T17:00:59Z [Junie, google/gemini-4-neon] as the reviewer, on the variant `sol`, reviewed the unit at
+  `0a648a7` as a full review. Returned `C3`. Blocking findings: `C3`. The findings are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T170016Z-google-gemini-4-neon.md`. Ran
+  the full suites and the build on that commit with the three models in place, and the regression tests at `ee9ea4c`.
+  Did not verify the highlight in the IDE or the numbers of the temporary probe
 
 ## Amendments
