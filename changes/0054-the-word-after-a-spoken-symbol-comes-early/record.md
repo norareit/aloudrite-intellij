@@ -165,5 +165,11 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T17:08:05Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Took up the delta review
   of `8dc8968`. It verified `C3` as fixed and returned no new findings. Only the unit record changed since the reviewed
   tree, so the full test and build results still apply. The plan has no open tasks. The status stays `in-progress`.
+- 2026-12-22T17:14:44Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, on the variant `sol`, reviewed the unit at
+  `6ce31c7` as a full review. Returned `S1`, `S2`, `S3` and `S4`. Blocking findings: `S1`, `S2`, `S3`, `S4`. The
+  findings are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T171357Z-openai-gpt-6.2-sol.md`. Ran
+  the full suites and the build with all three models in place, and the regression suites at `ee9ea4c`. Did not rerun
+  the model-duration probe or verify the highlight in the IDE.
 
 ## Amendments
