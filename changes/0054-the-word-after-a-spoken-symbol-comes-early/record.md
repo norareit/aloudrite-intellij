@@ -23,5 +23,9 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T15:41:02Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, made BTR2 requirement 10 of the spec.
   BTR1 is still undecided. The status stays `draft`
 - 2026-12-22T15:41:23Z [human] left BTR1 out, and chose to have the spec reviewed before deciding on its approval
+- 2026-12-22T15:47:38Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` in full
+  at `ce0b104`. Findings F1, F2, F3, F4 and F5 are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T154707Z-openai-gpt-6.3-astra.md`.
+  Could not verify the original 67-sentence trial, its model-duration measurements or the highlights in the IDE.
 
 ## Amendments
