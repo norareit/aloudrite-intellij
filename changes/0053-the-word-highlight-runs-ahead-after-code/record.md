@@ -154,5 +154,15 @@ timestamp: 2026-12-22T00:21:34Z
   Ran the full suites on `aee21c3` and the tests of the times at `8f32b99`, before the fix, where they failed as R5
   asks. Did not verify the highlight in a running IDE, where the voice says the words other than by the reference
   alignment, or the 11-sentence aggregate measurement
+- 2026-12-22T02:18:48Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`,
+  regression run of `C2`: none, since only a comment changed and the code does what it did before
+- 2026-12-22T02:18:49Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, fixed
+  `P2` and `C2` of the review of `aee21c3`, accepted by the definition of the orchestrator. `P2`: steps 3 and 4 of the
+  rule in `plan.md` now say what the code does with combining marks, characters that are not seen and a part in which
+  nothing is found. `C2`, in `2293fc8`: the comment above `spokenWordsOf` now names every part that is given as the word
+  the lexicon lacks, and not symbols only. No finding is proposed for declining
+- 2026-12-22T02:18:49Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, ran
+  `./gradlew cleanTest test buildPlugin` on `410b2e8`: it passed, with 1207 tests, 0 failures and 22 skipped,
+  `RealAlignerTest` and `RealAlignerTimesTest` run and not skipped. The status stays `in-progress`
 
 ## Amendments
