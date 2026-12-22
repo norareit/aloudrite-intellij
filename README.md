@@ -106,7 +106,14 @@ it. The speech engine gives the time of each piece it makes, a sentence or the p
 colon or semicolon, and none for the words in it, so the plugin finds the words in the audio. Once the engine has made a
 whole piece, the plugin aligns that audio with the words of the piece, by the forced aligner of sherpa-onnx and its
 model
-`english-mfa-v3.1.0`, which gives the time at which each word starts. It does so on a thread of its own, so that a
+`english-mfa-v3.1.0`, which gives the time at which each word starts. The aligner knows words by its lexicon, so a word
+is given to it as the words the voice says for it, as far as its characters tell. Code and paths are cut at the
+punctuation and symbols inside them, at the capitals of a joined name and between letters and digits, so that
+`core/WordAlignment.kt` is given as "core word alignment kt". Each number is given in words, with "point" for the point
+of a version or a decimal and a grouped number as one number, so that `1.13.8` is given as "one point thirteen point
+eight". A symbol that stands alone, such as `=`, is given like an emoji as a word that the lexicon lacks. The highlight
+still covers the whole word, from the start of the first of the words given for it. The aligning is done on a thread of
+its own, so that a
 reading
 never waits for it. A word is highlighted a fixed time after the start the aligner gives for it,
 `WORD_DELAY_MILLISECONDS`
@@ -528,7 +535,10 @@ The automated tests that run the real engine, without playing anything, run only
 Without the model they are reported as skipped. `RealAlignerTest` also runs the real aligner, and runs only where the
 fp32 model and the aligner model are in their folders. It makes each of the 11 sentences of the trial of unit 0028 at
 1.0× and at 1.5× and aligns it, and passes when the aligner gives each word one interval, in the order of the text,
-within the audio of the piece.
+within the audio of the piece. `RealAlignerTimesTest` runs only where the same two models are in their folders. At the
+same two speeds it makes sentences that hold code, paths and numbers, and passes when each word after the code, path or
+number starts within 0.25 seconds of where a reference has it, which is the same audio aligned with the words written
+out by hand. For two sentences with a symbol that stands alone it passes when every word has a start.
 
 ### The aligner model
 
@@ -706,7 +716,7 @@ otherwise. It downloads both speech models from Hugging Face, through the instal
 into the folder `aloudrite` in it, prints how long each took, and checks that each model holds exactly the files of its
 list. It is also how a machine gets the models for the tests that run the real engine, which look in the folder that
 `XDG_DATA_HOME` names on Linux. Put the aligner model `english-mfa-v3.1.0` in the same folder as well for
-`RealAlignerTest`,
+`RealAlignerTest` and `RealAlignerTimesTest`,
 and run the tests with `XDG_DATA_HOME` set to that folder. Gradle does not take the variable as an input, so `--rerun`
 makes the test run again:
 

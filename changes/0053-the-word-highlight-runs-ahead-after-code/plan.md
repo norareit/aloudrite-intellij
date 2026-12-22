@@ -125,7 +125,7 @@ package.
   space, the cut of a part into runs, the cut at capitals and the words of a run are separate functions (R1, R2, R4,
   R7, R8)
 - [x] Update the comments of `partsOf` and of `WORD_THE_LEXICON_LACKS` to say what the aligner is given and why (R3)
-- [ ] Rewrite the sentence of the section of the highlight in `README.md` that says the plugin aligns the audio "with
+- [x] Rewrite the sentence of the section of the highlight in `README.md` that says the plugin aligns the audio "with
   the words of the piece", to say that a word is given to the aligner as the words the voice says for it, as far as its
   characters tell: cut at the punctuation and symbols inside it, at the capitals of a joined name and between letters
   and digits, each number in words with "point" for the point of a version or a decimal and a grouped number as one,
@@ -155,4 +155,4 @@ package.
 - [x] The tests of `AlignerWordsTest.kt`, `WordAlignmentTest.kt` and `RealAlignerTimesTest.kt`, before the code they
   cover, with the outcome of their run in `record.md`
 - [x] `NumberWords.kt` and the new `partsOf`, with which every test passes
-- [ ] The README
+- [x] The README
