@@ -6,6 +6,7 @@ import java.util.Locale
 
 internal data class WordBoundaries(val beforeIsBlank: Boolean, val afterIsBlank: Boolean)
 
+// A dot after inline code has no space next to the closing quote, even when it is a separate HeardWord.
 fun partsOfThePiece(piece: ReadingSegment, isSpelledOut: (name: String) -> Boolean): List<List<String>> {
     val text = (piece.spoken as? Words)?.text ?: return emptyList()
     var afterWord = 0
@@ -18,33 +19,68 @@ fun partsOfThePiece(piece: ReadingSegment, isSpelledOut: (name: String) -> Boole
     }
 }
 
-// The words that a word of the plugin is given to the aligner as, which are those the voice says for it as far as its
-// characters tell. The aligner finds only a short stretch of speech for a word that its lexicon lacks, so a path or a number
-// given whole would leave the words after it to be placed over its own speech. A word of punctuation only has none, which is
-// also a word of weight 0 in the estimate, so that the alignment never shows it
-@Suppress("UNUSED_PARAMETER")
-internal fun partsOf(word: HeardWord, betweenWhiteSpace: WordBoundaries, isSpelledOut: (name: String) -> Boolean): List<String> =
-    word.text.split(WHITE_SPACE)
-        .map { part -> part.trim { isPunctuation(it.code) } }
-        .filter { it.isNotEmpty() }
-        .flatMap { spokenWordsOf(it) }
-
-// The word given for what the voice says that the lexicon of the aligner has no word for: a symbol that stands alone and an
-// emoji. The aligner gives no interval for either, so that a piece that held one would have no alignment at all. Given a word
-// its lexicon lacks, it places the speech of the name there, which keeps the words around it where they are heard. A test
-// checks that the lexicon of the model holds no line for it
-const val WORD_THE_LEXICON_LACKS = "emoji"
-
-// A part in which neither a letter nor an ASCII digit is found is given whole as the word the lexicon lacks. A symbol is the
-// case that matters, and a fraction such as "½" or a character that is not seen is given so too
-private fun spokenWordsOf(part: String): List<String> {
-    if (part.codePoints().anyMatch { it > MAXIMUM_BASIC_CODE_POINT }) return listOf(WORD_THE_LEXICON_LACKS)
-    return RUN_OF_LETTERS_OR_NUMBER.findAll(part).flatMap { wordsOfRun(it.value) }.toList()
-        .ifEmpty { listOf(WORD_THE_LEXICON_LACKS) }
+// A path or number given whole would leave the next word to be placed over its speech. The aligner instead gets
+// the parts of each word that the voice says, without changing the word's range in the file.
+internal fun partsOf(word: HeardWord, boundaries: WordBoundaries, isSpelledOut: (name: String) -> Boolean): List<String> {
+    val parts = word.text.split(WHITE_SPACE)
+    return parts.flatMapIndexed { index, part ->
+        val beforeIsBlank = index > 0 || boundaries.beforeIsBlank
+        val afterIsBlank = index < parts.lastIndex || boundaries.afterIsBlank
+        spokenWordsOf(part, beforeIsBlank && afterIsBlank, isSpelledOut)
+    }
 }
 
-private fun wordsOfRun(run: String): List<String> =
-    if (run.first() in '0'..'9') wordsOfNumber(run) else run.split(CAPITAL_OF_A_JOINED_NAME).map { it.lowercase(Locale.ROOT) }
+// An emoji or a symbol with no spoken name in the table still needs an interval if the plugin counts it as a word.
+// The aligner can place it when given a word that its lexicon lacks.
+const val WORD_THE_LEXICON_LACKS = "emoji"
+
+private fun spokenWordsOf(part: String, betweenWhiteSpace: Boolean, isSpelledOut: (name: String) -> Boolean): List<String> {
+    if (part.codePoints().anyMatch { it > MAXIMUM_BASIC_CODE_POINT }) return listOf(WORD_THE_LEXICON_LACKS)
+    val tokens = tokensOf(part)
+    val symbols = namedSymbolsIn(tokens, betweenWhiteSpace)
+    return tokens.flatMapIndexed { index, token ->
+        when (token.kind) {
+            TokenKind.SYMBOL -> symbols[index].orEmpty()
+            TokenKind.NUMBER -> wordsOfNumber(token.text)
+            TokenKind.LETTERS -> wordsOfLetters(token.text, isSpelledOut)
+        }
+    }.ifEmpty {
+        if (part.any { !isPunctuation(it.code) }) listOf(WORD_THE_LEXICON_LACKS) else emptyList()
+    }
+}
+
+private enum class TokenKind { LETTERS, NUMBER, SYMBOL }
+
+private data class Token(val text: String, val kind: TokenKind)
+
+private fun tokensOf(part: String): List<Token> = LETTERS_NUMBER_OR_SYMBOL.findAll(part).map { match ->
+    val kind = when {
+        match.groups["symbol"] != null -> TokenKind.SYMBOL
+        match.groups["number"] != null -> TokenKind.NUMBER
+        else -> TokenKind.LETTERS
+    }
+    Token(match.value, kind)
+}.toList()
+
+private fun namedSymbolsIn(tokens: List<Token>, betweenWhiteSpace: Boolean): Map<Int, List<String>> = buildMap {
+    // A dot before a symbol is spoken only if that symbol is spoken in its own context.
+    for (index in tokens.indices.reversed()) {
+        val token = tokens[index]
+        if (token.kind != TokenKind.SYMBOL) continue
+        val words = wordsOfSymbol(
+            token.text.single(), tokens.getOrNull(index - 1)?.text, tokens.getOrNull(index + 1)?.text,
+            containsKey(index + 1), tokens.size == 1 && betweenWhiteSpace,
+        )
+        if (words.isNotEmpty()) put(index, words)
+    }
+}
+
+private fun wordsOfLetters(run: String, isSpelledOut: (name: String) -> Boolean): List<String> =
+    run.split(CAPITAL_OF_A_JOINED_NAME).flatMap { name ->
+        val lowered = name.lowercase(Locale.ROOT)
+        if (canBeSpelledOut(name) && isSpelledOut(name)) name.map { it.toString().lowercase(Locale.ROOT) }
+        else listOf(lowered)
+    }
 
 // The voice says "point" between the parts of a version and of a decimal
 private fun wordsOfNumber(number: String): List<String> =
@@ -59,7 +95,8 @@ private const val LETTERS = "[\\p{M}\\p{Cf}]*\\p{L}[\\p{L}\\p{M}\\p{Cf}]*"
 // The digits of one number, with commas only where they group it by thousands
 private const val DIGITS = "(?:[0-9]{1,3}(?:,[0-9]{3})+(?![0-9])|[0-9]+)"
 
-private val RUN_OF_LETTERS_OR_NUMBER = Regex("$LETTERS(?:['\u2019]$LETTERS)*|$DIGITS(?:\\.$DIGITS)*")
+private val LETTERS_NUMBER_OR_SYMBOL =
+    Regex("$LETTERS(?:['\u2019]$LETTERS)*|(?<number>$DIGITS(?:\\.$DIGITS)*)|(?<symbol>.)", RegexOption.DOT_MATCHES_ALL)
 
 // Before a capital after a lowercase letter, and before the last of several capitals where a lowercase letter follows it, but
 // not where that letter is the "s" that ends a plural such as "URLs"

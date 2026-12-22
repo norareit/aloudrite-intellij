@@ -80,5 +80,10 @@ timestamp: 2026-12-22T15:24:53Z
   measurement probe to the plan because the existing report has no word starts and rejects a source word spoken as
   multiple phoneme words. The probe will keep the source word over each of those spans and print the model-duration
   start next to the alignment start.
+- 2026-12-22T16:23:50Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, The focused run with
+  fp32, int8 and the real aligner passed all 83 tests without skips. Checked the timings and phonemes printed by
+  `RealAlignerTimesTest` at both speeds: the Windows path includes a colon before the first backslash, and the currency
+  and versions use individual digits after a point. The references reproduce those readings, while the plugin keeps the
+  spec symbol table and existing number conversion. The compared starts after both still passed.
 
 ## Amendments

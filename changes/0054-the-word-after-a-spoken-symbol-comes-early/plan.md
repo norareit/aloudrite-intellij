@@ -195,12 +195,12 @@ symbol that stands alone keep their test that every word has a start.
   models in place, `RealAlignerTimesTest` at the commit of the tests. Confirm that at 1.0× the times fail for the
   sentences 1, 2, 4, 7 and 8 of the spec, that the tests that pin existing behavior pass, and that those that fail are
   those that the tasks above add or change. Record the outcome in `record.md` (R7)
-- [ ] Write `SpokenSymbols.kt`: the names of the symbols of the table as a map from the character to its words, and a
+- [x] Write `SpokenSymbols.kt`: the names of the symbols of the table as a map from the character to its words, and a
   function that tells whether the character at a place of a part is said, given the tokens around it and whether a
   symbol after it is said, by step 3 of the rule (R2, R4)
-- [ ] Write `isSpelledOut` in `SpelledNames.kt` by the approach, with a comment that says why the letters are joined
+- [x] Write `isSpelledOut` in `SpelledNames.kt` by the approach, with a comment that says why the letters are joined
   by full stops (R3, R11)
-- [ ] Rewrite `partsOf` in `AlignerWords.kt` to the rule above, with the cut into tokens, the words of a run of
+- [x] Rewrite `partsOf` in `AlignerWords.kt` to the rule above, with the cut into tokens, the words of a run of
   letters and the words of a part as separate functions, each at one level. Update the comments of `partsOf`, of
   `partsOfThePiece` and of `WORD_THE_LEXICON_LACKS`, which now stands for a symbol that is not said by name and that
   the lexicon has no word for (R2, R3, R4, R6)
@@ -216,12 +216,12 @@ symbol that stands alone keep their test that every word has a start.
 
 ## Verification
 
-- [ ] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*SpelledNamesTest' --tests '*WordAlignmentTest'
+- [x] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*SpelledNamesTest' --tests '*WordAlignmentTest'
   --tests '*ReadingAloudHeardTest'` passes
 - [ ] With the fp32 model, the int8 model and the aligner model in place, `./gradlew :core:cleanTest :core:test
   --tests '*RealAlignerTimesTest' --tests '*RealAlignerTest' --tests '*EspeakSpelledNamesTest' --tests
   '*EspeakPhonemesTest'` passes and none of it is reported as skipped, at both speeds
-- [ ] Look at the starts that `RealAlignerTimesTest` prints for the sentences 1 to 8 of the spec, and check the
+- [x] Look at the starts that `RealAlignerTimesTest` prints for the sentences 1 to 8 of the spec, and check the
   references against the phonemes of each piece, as `AGENTS.md` asks of a unit that changes the text handed to the
   aligner
 - [ ] `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1 ./gradlew :core:cleanTest :core:test --tests
@@ -247,5 +247,5 @@ symbol that stands alone keep their test that every word has a start.
 - [x] The tests of `AlignerWordsTest.kt`, `SpelledNamesTest.kt`, `EspeakSpelledNamesTest.kt`,
   `ReadingAloudHeardTest.kt` and `RealAlignerTimesTest.kt`, before the code they cover, with the outcome of their run
   in `record.md`
-- [ ] `SpokenSymbols.kt`, `isSpelledOut` and the new `partsOf`, with which every test passes
+- [x] `SpokenSymbols.kt`, `isSpelledOut` and the new `partsOf`, with which every test passes
 - [ ] The README
