@@ -7,6 +7,11 @@ phonemes handed to the engine and the estimate are not touched, so the highlight
 and the voice hears what it heard before (R5). Two things are added to what `partsOf` in `AlignerWords.kt` gives for a
 word: the names of the symbols that the voice says, and the letters of a name that the voice spells.
 
+The crash correction requested after the review is the exception to unchanged speech input. In the shared
+`EspeakPhonemes.sentencesOf` call, cut an overlong run after each 20 dotted Unicode letters, counting across white
+space. Keep the text on each side and concatenate the native sentence lists in order. Other input still goes
+through one native call, unchanged.
+
 ### What a word needs that it lacks today
 
 `partsOf` takes a `HeardWord` alone. Two of the new rules need more:

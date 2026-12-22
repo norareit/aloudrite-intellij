@@ -5,6 +5,10 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 
+// Leave room below the native crash threshold even when the letters take several bytes each
+private const val MAX_DOTTED_LETTERS = 20
+private val DOTTED_LETTER = Regex("""\p{L}\.""")
+
 // The only class that names a class of piper-phonemize. eSpeak NG gives the phonemes of the text of a piece.
 //
 // eSpeak NG can be initialized once in a process, with the folder that holds `espeak-ng-data`, and it reads the files of
@@ -27,6 +31,10 @@ object EspeakPhonemes {
     @Synchronized
     fun sentencesOf(text: String, language: String): List<IntArray> {
         checkNotNull(linkFolder) { "eSpeak NG has no data folder yet, see useDataOf" }
+        return textForEspeak(text).flatMap { part -> nativeSentencesOf(part, language) }
+    }
+
+    private fun nativeSentencesOf(text: String, language: String): List<IntArray> {
         val result = PiperPhonemize.text(text, language) ?: return emptyList()
         return result.use { phonemes -> List(phonemes.numSentences) { phonemes.getPhonemes(it) } }
     }
@@ -51,4 +59,26 @@ object EspeakPhonemes {
         Files.createSymbolicLink(newLink, espeakDataFolder)
         Files.move(newLink, folder.resolve(MODEL_DATA_DIRECTORY_NAME), StandardCopyOption.ATOMIC_MOVE)
     }
+}
+
+private fun textForEspeak(text: String): List<String> {
+    val parts = mutableListOf<String>()
+    var partStart = 0
+    var previousLetterEnd = 0
+    var lettersInRun = 0
+    for (letter in DOTTED_LETTER.findAll(text)) {
+        val letterStart = letter.range.first
+        if (letterStart > 0 && Character.isLetter(text.codePointBefore(letterStart))) continue
+        // eSpeak NG can join dotted letters even when white space separates them
+        if (!(previousLetterEnd until letterStart).all { text[it].isWhitespace() }) lettersInRun = 0
+        if (lettersInRun == MAX_DOTTED_LETTERS) {
+            parts += text.substring(partStart, letterStart)
+            partStart = letterStart
+            lettersInRun = 0
+        }
+        lettersInRun++
+        previousLetterEnd = letter.range.last + 1
+    }
+    parts += text.substring(partStart)
+    return parts
 }
