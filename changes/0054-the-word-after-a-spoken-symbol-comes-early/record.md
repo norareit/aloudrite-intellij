@@ -162,5 +162,8 @@ timestamp: 2026-12-22T15:24:53Z
   none. The findings are in
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-22T170706Z-google-gemini-4-neon.md`. Ran
   the full suites and the build on that commit with the three models in place. Did not verify the highlight in the IDE
+- 2026-12-22T17:08:05Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Took up the delta review
+  of `8dc8968`. It verified `C3` as fixed and returned no new findings. Only the unit record changed since the reviewed
+  tree, so the full test and build results still apply. The plan has no open tasks. The status stays `in-progress`.
 
 ## Amendments
