@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: approved
+status: in-progress
 timestamp: 2026-12-22T15:24:53Z
 ---
 
@@ -66,5 +66,7 @@ timestamp: 2026-12-22T15:24:53Z
   that is not committed: comparing a name with its letters joined by full stops, between words in lower case, gives
   every name of R3 as the spec has it and spells no ordinary word of the README, where letters joined by hyphens
   misjudge "RAM". The status stays `approved`
+- 2026-12-22T16:15:32Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Began the work. The
+  status is `in-progress`
 
 ## Amendments

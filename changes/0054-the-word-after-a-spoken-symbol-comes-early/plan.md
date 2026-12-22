@@ -136,7 +136,7 @@ symbol that stands alone keep their test that every word has a start.
 
 ## Tasks
 
-- [ ] In `samples/markdown-features.md`, add a section headed "Spoken symbols" after "HTML comments" and before
+- [x] In `samples/markdown-features.md`, add a section headed "Spoken symbols" after "HTML comments" and before
   "Chapter 1: The tower", holding the sentences 1 to 8 of "Observed behavior" in the spec, in that order, each as a
   paragraph of its own and written as the spec writes it. Add a sentence to the opening paragraph of the file saying
   that a section of sentences with symbols and names that the voice says comes before the two chapters (R10)
@@ -236,7 +236,7 @@ symbol that stands alone keep their test that every word has a start.
 
 ## Commit Points
 
-- [ ] The section "Spoken symbols" of the sample file
+- [x] The section "Spoken symbols" of the sample file
 - [ ] The new signatures and their callers, with no change of behavior
 - [ ] The tests of `AlignerWordsTest.kt`, `SpelledNamesTest.kt`, `EspeakSpelledNamesTest.kt`,
   `ReadingAloudHeardTest.kt` and `RealAlignerTimesTest.kt`, before the code they cover, with the outcome of their run
