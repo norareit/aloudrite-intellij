@@ -57,5 +57,8 @@ timestamp: 2026-12-22T15:24:53Z
   spelled out
 - 2026-12-22T16:02:55Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, added that as requirement 11, with
   tests on names that the spec does not mention. The status stays `draft`
+- 2026-12-22T16:03:32Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `c0175c8` as a delta from `e57a40d` and had no findings. The review is in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T160319Z-openai-gpt-6.3-astra.md`.
 
 ## Amendments
