@@ -148,5 +148,11 @@ timestamp: 2026-12-22T00:21:34Z
   `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T021206Z-google-gemini-4-neon.md`.
   Only `record.md` changed since `31ad1d3`, so the Gradle suites were not rerun; `npm run check-changes` passed. Did not
   verify the highlights in a running IDE or rerun the 11-sentence aggregate measurement
+- 2026-12-22T02:17:04Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `opus-5-6`, reviewed the
+  unit at `aee21c3` as a full review. Returned `P2` and `C2`. Blocking findings: none. The findings are in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T021633Z-anthropic-claude-opus-5-5.md`.
+  Ran the full suites on `aee21c3` and the tests of the times at `8f32b99`, before the fix, where they failed as R5
+  asks. Did not verify the highlight in a running IDE, where the voice says the words other than by the reference
+  alignment, or the 11-sentence aggregate measurement
 
 ## Amendments
