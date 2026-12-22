@@ -71,6 +71,14 @@ class AlignerWordsTest {
     }
 
     @Test
+    fun aCharacterThatIsNotSeenAndACombiningMarkStayBeforeTheFirstLetter() {
+        val words = piecesOfWordsOf("We \u200Bread this aloud.").flatMap { it.words }
+
+        assertEquals(listOf("we", "\u200Bread", "this", "aloud"), words.flatMap { partsOf(it) })
+        assertParts("\u0301read", "\u0301Read")
+    }
+
+    @Test
     fun aHashIsCutBetweenLettersAndDigits() {
         assertParts("two hundred sixty nine ca eight b", "269ca8b")
     }
