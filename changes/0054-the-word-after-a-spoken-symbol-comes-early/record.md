@@ -46,5 +46,8 @@ timestamp: 2026-12-22T15:24:53Z
   given no word, as now, and R4 is on a symbol that is a word of its own for the plugin. F7: the decision on names now
   says that they are judged between words in lower case. None is declined, and the human is asked to confirm this with
   the approval. The status stays `draft`
+- 2026-12-22T16:01:54Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `e57a40d` as a delta from `8aeb7e8`. Finding F8 is in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T160140Z-openai-gpt-6.3-astra.md`.
 
 ## Amendments
