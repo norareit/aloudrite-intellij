@@ -13,7 +13,7 @@ services:
     image: aloudrite-intellij-sandbox
 
     # Leave the host usable. Overridable from the environment for a heavier run.
-    mem_limit: ${SANDBOX_MEM_LIMIT:-8g}
+    mem_limit: ${SANDBOX_MEM_LIMIT:-12g}
     cpus: ${SANDBOX_CPUS:-6}
 
     environment:
