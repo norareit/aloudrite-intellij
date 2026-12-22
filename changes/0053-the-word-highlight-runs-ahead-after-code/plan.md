@@ -16,10 +16,13 @@ The rule that `partsOf` follows for a word, in this order:
 
 1. Split the text at white space, and strip each part of punctuation at both ends, as today
 2. A part that holds a character above U+FFFF is the unknown word, as today
-3. A part that is only symbols, of the Unicode categories `MATH_SYMBOL`, `CURRENCY_SYMBOL`, `MODIFIER_SYMBOL` and
-   `OTHER_SYMBOL`, such as `=`, `+` or ❤, is the unknown word (R7)
+3. A part in which step 4 finds no run of letters and no number is the unknown word, whatever its characters. The case
+   that matters is a part that is only symbols, such as `=`, `+` or ❤ (R7), and `=-=`, `½`, digits other than ASCII and
+   a zero-width space alone are given so too
 4. Any other part is cut into runs of letters and runs of ASCII digits, every other character being a cut and
    dropped, with these exceptions:
+    * A combining mark and a character that is not seen, of the Unicode category `Cf`, such as a soft hyphen or a
+      zero-width space, stay in the run of letters they are in, also before its first letter (R4)
     * An apostrophe, `'` or `’`, between two letters stays in the run, so that "don't" is still given as "don't",
       which the lexicon of the aligner holds
     * A `.` between two runs of digits joins them into one number with points, said with "point" between its parts
