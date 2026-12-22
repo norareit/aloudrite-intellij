@@ -68,14 +68,16 @@ The phonemes that the plugin hands the engine show what the voice says in Americ
 |---|---|---|
 | `/` `\` `@` `=` `+` `*` `#` `%` `&` `~` | slash, backslash, at, equals, plus, asterisk, hash, percent, and, tilde | everywhere |
 | `$` `£` `€` `°` `§` `×` `©` `→` | dollar, pound, euros, degrees, section, times, copyright, right arrow | everywhere |
-| `.` | dot | before a letter or a symbol that is said, as in `agent.sh` and `./gradlew`, and not at the end of a word |
+| `.` | dot | before a letter or a symbol that is said, as in `agent.sh` and `./gradlew`, and alone. Not at the end of a word, nor between two single letters, as in "e.g." |
 | `.` | point | between digits, which unit 0053 gives already |
 | `-` | dash | between digits only |
 | `!` | exclamation | before a letter or a digit, and not at the end of a word |
 | `_` `:` `;` `,` `<` `>` `\|` `^`, brackets and quotation marks | nothing | everywhere |
 
 Whether a name is spelled out does not follow from its capitals: "APP", "API", "URL", "HTTP" and "SET" are spelled,
-"JSON", "README" and "PATH" are read as words, and "md", "kt" and "npm" are spelled in lower case.
+"JSON", "README" and "PATH" are read as words, and "md", "kt" and "npm" are spelled in lower case. It can also depend on
+the sentence: "APP" is spelled between words in lower case, and read as "app" where the sentence is short and mostly in
+capitals.
 
 ## Fix
 
@@ -89,14 +91,15 @@ voice spells as its letters.
    that audio aligned with the words the voice says, written out by hand with the names of the symbols and the letters
    of "APP".
 2. A symbol of the table is given to the aligner under its name where the table says it is said, and not where it is
-   not.
+   not, but for the pairs `>=`, `<=` and `!=`, which are given as they are now.
 3. "APP", "API", "URL", "HTTP", "SET", "md", "kt" and "npm" are given as their letters, and "JSON", "README" and "PATH"
-   as words. Every other name is given as the voice says it: as letters where it spells the name, and else as a word.
-4. A symbol that stands alone is given under its name where the voice says it. One that the voice does not say is given
-   as the word that the dictionary of the aligner lacks, as it is now.
+   as words. Every other name is given as letters where the voice spells it between words in lower case, and else as a
+   word.
+4. A symbol that stands alone is given under its name where the table says it is said. Any other is given as it is now:
+   one that the plugin counts as punctuation, such as `-` or `_`, as no word, and one that it does not, such as `<`, as
+   the word that the dictionary of the aligner lacks.
 5. The highlight covers the same characters for every word as before, and what the voice is given is unchanged.
-6. The words given for a sentence without symbols that are said and without names that are spelled out are the same as
-   before.
+6. The words given for a sentence are the same as before where requirements 2, 3 and 4 change none of them.
 7. Regression tests cover requirements 2, 3 and 4 without the aligner, and requirement 1 with the real engine and
    aligner. At 1.0×, the tests of requirement 1 fail before the fix for sentences 1, 2, 4, 7 and 8, which were wrong in
    each run that measured them.
@@ -104,7 +107,8 @@ voice spells as its letters.
    voice says, as under "Decisions".
 9. The README no longer says that the names of punctuation are not given, and says what is given for symbols and for
    names that are spelled out.
-10. `samples/markdown-features.md` holds the sentences 1 to 8 in a section of their own before the two chapters, each as
+10. The project's sample file of the Markdown features holds the sentences 1 to 8 in a section of their own before the
+    two chapters, each as
     a paragraph, so that they can be listened to in the sandbox IDE. (was BTR2)
 
 ## Decisions
@@ -127,10 +131,15 @@ voice spells as its letters.
   and 10 written for it. In the 12, the words more than 0.25 seconds from the voice went from 13 to 0. In the other 55
   they went from 27 to 14, of which 5 are in sentence 8, before "APP" was given as letters.
 - A limitation: the voice says `>=` as "greater or equal" and `!=` as "not equals", in one breath. Given as those words,
-  the "10" after `>=` came 0.3 seconds late at 1.5×, where it is right today. Such a pair is given as it is now, and
-  requirement 2 does not hold for the symbols in it.
+  the "10" after `>=` came 0.3 seconds late at 1.5×, where it is right today. Such a pair is given as it is now, and so
+  is `<=`, which the voice says in the same way.
 - A limitation: "backslash" and "tilde" are not in the dictionary of the aligner, so each is one unknown word. The words
   after the backslashes of sentence 6 are right with it.
+- A limitation: a name is judged by how the voice says it between words in lower case, and not in its own sentence. In a
+  short sentence mostly in capitals, such as "The APP is SET.", the voice reads both as words, and the plugin gives
+  their letters.
+- A limitation: the table goes by the characters around a symbol. An abbreviation joined to the next word, as
+  `Mr.Smith`, is given a "dot" that the voice does not say. Text that is written with its spaces has no such case.
 - The names are those of American English, as unit 0053 has it for numbers.
 
 ## Non-goals

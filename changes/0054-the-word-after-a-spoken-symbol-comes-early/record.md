@@ -27,5 +27,14 @@ timestamp: 2026-12-22T15:24:53Z
   at `ce0b104`. Findings F1, F2, F3, F4 and F5 are in
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T154707Z-openai-gpt-6.3-astra.md`.
   Could not verify the original 67-sentence trial, its model-duration measurements or the highlights in the IDE.
+- 2026-12-22T15:55:35Z [human] asked the specifier to process the findings of the spec review, and to name any that
+  needed a decision
+- 2026-12-22T15:55:35Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, processed the spec review, after
+  reading from the phonemes how the voice says the cases it names. F1: a name is judged between words in lower case, a
+  short sentence mostly in capitals is a limitation, and R6 now gives way to R2, R3 and R4. F2: a symbol alone that is
+  not said is given as now, which for punctuation is no word. F3: a dot alone is said, and a dot between two single
+  letters, as in "e.g.", is not, which the review did not name. `Mr.Smith` is a limitation. F4: `<=` is given as now,
+  like `>=`. F5: R10 names the sample file without its path. None is declined, and the human is asked to confirm this
+  with the approval. The status stays `draft`
 
 ## Amendments
