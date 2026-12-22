@@ -73,5 +73,36 @@ timestamp: 2026-12-22T00:21:34Z
   cases to `AlignerWordsTest` that the plan did not name, listed in `plan.md`. Those on a combining mark and a soft
   hyphen keep such a word to the parts it had before, as R4 asks, where the plan would have cut at every
   character that is no letter
+- 2026-12-22T01:54:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, wrote the
+  fix in `7e6c87f`. With both models in place on Linux x64, `RealAlignerTimesTest` passed in each of the 7 runs of the
+  new code before that commit, and `RealAlignerTest`, `AlignerWordsTest` and `WordAlignmentTest` in the one run that
+  held them, none skipped. In the first of these runs every start after the code in sentences 1 and 10, at both speeds,
+  was that of the reference to two decimals. The engine does not make the same samples twice, and "covers" of sentence 1
+  at 1.5× came at 3.66 in some runs and at 3.99 in others, in both alignments alike. In 4 pieces of audio made again,
+  aligning each 15 times gave it one start per piece
+- 2026-12-22T01:54:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, departed
+  from the rule in `plan.md` in one point: a combining mark and a character that is not seen, as a soft hyphen, stay in
+  the run of letters, so that R4 holds for words with them. Its step 3 is met by giving `WORD_THE_LEXICON_LACKS` for any
+  part in which nothing is left to cut, which also covers symbols with punctuation between them, as `=-=`
+- 2026-12-22T01:54:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, ran
+  `HighlightFollowingMeasurement` before and after the fix. For the 11 sentences of the trial, the share by the
+  alignment with the delay was 96.6% before and 96.7% after at 1.0×, and 90.8% before and 91.6% after at 1.5×. The
+  shares are not the same to the decimal, as the plan expected: the audio of the engine differs from run to run, and at
+  1.5× the measurement left out another piece in each run. A test shows that the words given for these sentences are the
+  same as before
+- 2026-12-22T01:54:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, compared
+  the starts of the 12 sentences of the spec with where the voice says the words, by the durations of the speech model,
+  in a temporary worktree that is removed. Every word after the code, path, first version or symbol starts at most 0.15
+  seconds before the voice, at both speeds, but for "covers" after the path that ends in a slash: at 1.0× it comes 0.54
+  seconds early in sentence 1 and 0.55 in sentence 9, and at 1.5× 0.39 and 0.06. The voice says "slash" for the last
+  character of the path, and the aligner lays "covers" over it. The reference of the spec leaves the slash out too, so
+  R1 and R2 hold. Giving "slash" as a word would move "covers" more than 0.25 seconds from the reference, so it needs a
+  change of the spec, and the README names the limitation
+- 2026-12-22T01:54:25Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, on the variant `opus-5-6`, ran
+  `./gradlew cleanTest test buildPlugin` on `54b0f04`: it passed, with 1206 tests, 0 failures and 22 skipped, which are
+  the measurements, the real download and the tests that need the int8 model, which is not in this sandbox.
+  `RealAlignerTest` and `RealAlignerTimesTest` ran. `npm run check-changes` passed. The diff from `origin/master`
+  touches neither `ReadingSegments`, `SpokenMarkdown`, the estimate nor the engine. Did not look at the highlight in the
+  IDE, which does not run in the sandbox. The status stays `in-progress`
 
 ## Amendments

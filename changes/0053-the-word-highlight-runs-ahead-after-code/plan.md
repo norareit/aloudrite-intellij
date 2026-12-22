@@ -135,18 +135,18 @@ package.
 
 ## Verification
 
-- [ ] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*WordAlignmentTest'` passes
-- [ ] With the fp32 model and the aligner model in place, `./gradlew :core:cleanTest :core:test --tests
+- [x] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*WordAlignmentTest'` passes
+- [x] With the fp32 model and the aligner model in place, `./gradlew :core:cleanTest :core:test --tests
   '*RealAlignerTimesTest' --tests '*RealAlignerTest'` passes and is not reported as skipped, at both speeds
-- [ ] Look at the starts that `RealAlignerTimesTest` prints or compares for sentences 1 and 10, and check them against
+- [x] Look at the starts that `RealAlignerTimesTest` prints or compares for sentences 1 and 10, and check them against
   the spec's references, as `AGENTS.md` asks of a unit that changes the text handed to the aligner
-- [ ] `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1 ./gradlew :core:cleanTest :core:test --tests
+- [x] `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1 ./gradlew :core:cleanTest :core:test --tests
   com.ritenoar.aloudrite.core.HighlightFollowingMeasurement` gives, for the 11 sentences of the trial, the same shares
   by the alignment as on the branch before the fix, and the outcome is recorded in `record.md` (R4)
-- [ ] `git diff` from the head of the default branch touches no file of `ReadingSegments`, `SpokenMarkdown`, the
+- [x] `git diff` from the head of the default branch touches no file of `ReadingSegments`, `SpokenMarkdown`, the
   estimate or the engine (R3)
-- [ ] `./gradlew test` and `./gradlew buildPlugin` pass on the final tree
-- [ ] `npm run check-changes` passes
+- [x] `./gradlew test` and `./gradlew buildPlugin` pass on the final tree
+- [x] `npm run check-changes` passes
 
 ## Commit Points
 
