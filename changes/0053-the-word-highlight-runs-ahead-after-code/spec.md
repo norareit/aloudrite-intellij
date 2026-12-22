@@ -97,9 +97,9 @@ The agent reproduced the times that the highlight uses, and did not look at the 
 The aligner knows words by the dictionary of its model. A word that the dictionary lacks is given to it as one unknown
 word, for which it finds only a short stretch of speech. The plugin splits the words it gives only at white space, so a
 path that is spoken for five seconds is one unknown word, and so is each number, as the dictionary holds no digits. The
-aligner then lays the words after it over the speech of the path. It still gives each word one interval, with its text,
-in order and within the audio. The plugin checks no more than that, and that no interval ends before it starts, so the
-wrong times are used in place of the estimate.
+aligner then lays the words after it over the speech of the path. It still gives each word one interval, with its text.
+The plugin checks that, that the starts are in order and within the audio, and that each end is finite and not before
+its start. The wrong times pass all of it, so they are used in place of the estimate.
 
 A symbol such as "=" or "+" is not punctuation to the plugin, so one that stands alone is given to the aligner as a
 word. The aligner gives no start for it, the starts are then one fewer than the words, and the plugin drops them all.

@@ -40,5 +40,14 @@ timestamp: 2026-12-22T00:21:34Z
 - 2026-12-22T01:08:49Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
   `bc83ff9` as a delta from `d93be03`. Findings F4, F5 and F6 are in
   `.reviews/0053-the-word-highlight-runs-ahead-after-code/spec-review-2026-12-22T010824Z-openai-gpt-6.3-astra.md`.
+- 2026-12-22T01:09:24Z [human] asked the specifier to process the findings of both spec reviews, and of the first to
+  name any that needed a decision
+- 2026-12-22T01:09:25Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, processed the delta spec review. F4:
+  the root cause now says which checks are on the starts and which on the ends. F5 corrects the entry on the first
+  review: leaving the symbol out moved the start of "6" at 1.0× only, to 0.94 against 1.32 with "equals". At 1.5× it
+  came at 0.76 with either, and at 0.74 with the unknown word. The spec already names 1.0× only. F6 corrects the same
+  entry: a decision on each finding is the human's, so it was wrong to say that none was needed. The specifier fixed F1
+  to F6 at the human's request, declined none, and asks the human to confirm this with the approval. The status stays
+  `draft`
 
 ## Amendments
