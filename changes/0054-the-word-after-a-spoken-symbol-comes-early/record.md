@@ -61,5 +61,10 @@ timestamp: 2026-12-22T15:24:53Z
   `c0175c8` as a delta from `e57a40d` and had no findings. The review is in
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T160319Z-openai-gpt-6.3-astra.md`.
 - 2026-12-22T16:04:08Z [human] approved the spec. The status is `approved`
+- 2026-12-22T16:13:52Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote `plan.md` against the tree of the
+  unit's branch. Tried the check of a spelled name with eSpeak NG on the data of the int8 model, by a temporary test
+  that is not committed: comparing a name with its letters joined by full stops, between words in lower case, gives
+  every name of R3 as the spec has it and spells no ordinary word of the README, where letters joined by hyphens
+  misjudge "RAM". The status stays `approved`
 
 ## Amendments
