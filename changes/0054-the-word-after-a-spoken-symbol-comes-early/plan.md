@@ -224,7 +224,7 @@ symbol that stands alone keep their test that every word has a start.
 - [x] Look at the starts that `RealAlignerTimesTest` prints for the sentences 1 to 8 of the spec, and check the
   references against the phonemes of each piece, as `AGENTS.md` asks of a unit that changes the text handed to the
   aligner
-- [ ] `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1 ./gradlew :core:cleanTest :core:test --tests
+- [x] `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1 ./gradlew :core:cleanTest :core:test --tests
   com.ritenoar.aloudrite.core.HighlightFollowingMeasurement`, run after the sample file holds the new section, once on
   the commit of the tests and once on the fix, which compares the starts with the voice's own times. For the pieces of
   the section "Spoken symbols", record in `record.md` the share by the alignment before and after, and the start and
@@ -237,7 +237,7 @@ symbol that stands alone keep their test that every word has a start.
   `PhonemeRows`, `EspeakPhonemes`, the estimate or the engine (R5)
 - [x] `grep` of the new and changed code shows no list of names or words other than the table of symbols and the words
   of numbers (R11)
-- [ ] `./gradlew test` and `./gradlew buildPlugin` pass on the final tree
+- [x] `./gradlew test` and `./gradlew buildPlugin` pass on the final tree
 - [x] `npm run check-changes` passes
 
 ## Commit Points

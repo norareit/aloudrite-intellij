@@ -104,5 +104,16 @@ timestamp: 2026-12-22T15:24:53Z
   3.65/4.04 to 3.98/4.05 and 8 “that” 1.23/1.62 to 1.60/1.62. The fixed 1.0× value for “pull” came from the first of up
   to four supplemental attempts on sentence 5 that passed the probe’s audio checks. Verified each reported start against
   its phoneme group, not against an on-screen highlight.
+- 2026-12-22T16:38:31Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, The unmodified
+  `HighlightFollowingMeasurement` passed at `ee9ea4c` and `9d7ffde` when run serially after the concurrent attempts hit
+  the sandbox memory limit. It omitted all ten pieces of the eight paragraphs at both speeds, because its grouping
+  rejects split words or its whitespace runs do not match the source words. The heading alone counted at 100% with 70 ms
+  delay at both speeds on both revisions. The section measurements above therefore come from the temporary probe, not
+  the unmodified benchmark.
+- 2026-12-22T16:38:31Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Ran
+  `./gradlew cleanTest test buildPlugin` with the final code, tests, sample and README of `8a99507`. The build passed
+  and produced `aloudrite-intellij-1.1.0.zip`; of 1,221 tests, 8 were skipped and none failed. The dedicated real-model
+  tests ran without skips. The sandbox has no display, so the on-screen highlights were not checked. The status stays
+  `in-progress`.
 
 ## Amendments
