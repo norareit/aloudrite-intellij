@@ -53,5 +53,9 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T16:02:29Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, fixed F8: the table now says that a
   dot after inline code is not said where it is a full stop, and no longer that it is never said there, since the voice
   says it before a letter. The status stays `draft`
+- 2026-12-22T16:02:54Z [human] decided that the spec forbids a list of names or words that decides which names are
+  spelled out
+- 2026-12-22T16:02:55Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, added that as requirement 11, with
+  tests on names that the spec does not mention. The status stays `draft`
 
 ## Amendments

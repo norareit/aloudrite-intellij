@@ -111,6 +111,9 @@ voice spells as its letters.
 10. The project's sample file of the Markdown features holds the sentences 1 to 8 in a section of their own before the
     two chapters, each as
     a paragraph, so that they can be listened to in the sandbox IDE. (was BTR2)
+11. The plugin holds no list of names or words, in its code or in a file, that decides which names are spelled out. The
+    tests of requirement 3 also cover names that this spec does not mention, some that the voice spells and some that it
+    reads as a word. The table of symbols and the words for numbers are no such list.
 
 ## Decisions
 
@@ -121,7 +124,8 @@ voice spells as its letters.
   right start would fail its test. The spec of unit 0053 stays as it is, and only the references in the tests change.
 - **What the voice says decides whether a name is spelled, and not a rule on capitals.** A rule that spells every run of
   capitals gives "JSON" and "PATH" wrongly, and misses "npm". The plugin can ask for the phonemes of a name between
-  words in lower case, so it can tell. How it does so is for the plan.
+  words in lower case, so it can tell. How it does so is for the plan. A list of names was rejected by the human, as it
+  would fix only the names in it.
 - **A table of symbols over the times of the speech model itself.** The model knows how long each sound lasts, so its
   own times would need no table, no words for numbers and no aligner. sherpa-onnx does not give them, so the plugin
   would have to run the model through ONNX Runtime in place of sherpa-onnx. The human rejected that as too much for what
