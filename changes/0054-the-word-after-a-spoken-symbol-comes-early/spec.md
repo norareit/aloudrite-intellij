@@ -68,7 +68,7 @@ The phonemes that the plugin hands the engine show what the voice says in Americ
 |---|---|---|
 | `/` `\` `@` `=` `+` `*` `#` `%` `&` `~` | slash, backslash, at, equals, plus, asterisk, hash, percent, and, tilde | everywhere |
 | `$` `£` `€` `°` `§` `×` `©` `→` | dollar, pound, euros, degrees, section, times, copyright, right arrow | everywhere |
-| `.` | dot | before a letter or a symbol that is said, as in `agent.sh` and `./gradlew`, and with white space on both sides. Not at the end of a word or right after inline code, as the full stop of sentence 8, nor between two single letters, as in "e.g." |
+| `.` | dot | before a letter or a symbol that is said, as in `agent.sh` and `./gradlew`, and with white space on both sides. Not as a full stop, at the end of a word or on its own after inline code, as in sentence 8, nor between two single letters, as in "e.g." |
 | `.` | point | between digits, which unit 0053 gives already |
 | `-` | dash | between digits only |
 | `!` | exclamation | before a letter or a digit, and not at the end of a word |

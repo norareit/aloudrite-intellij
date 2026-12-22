@@ -49,5 +49,9 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T16:01:54Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
   `e57a40d` as a delta from `8aeb7e8`. Finding F8 is in
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early/spec-review-2026-12-22T160140Z-openai-gpt-6.3-astra.md`.
+- 2026-12-22T16:02:28Z [human] asked the specifier to process the finding of the second delta spec review
+- 2026-12-22T16:02:29Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, fixed F8: the table now says that a
+  dot after inline code is not said where it is a full stop, and no longer that it is never said there, since the voice
+  says it before a letter. The status stays `draft`
 
 ## Amendments
