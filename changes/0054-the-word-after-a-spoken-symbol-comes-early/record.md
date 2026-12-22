@@ -22,5 +22,6 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-22T15:41:01Z [human] took BTR2
 - 2026-12-22T15:41:02Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, made BTR2 requirement 10 of the spec.
   BTR1 is still undecided. The status stays `draft`
+- 2026-12-22T15:41:23Z [human] left BTR1 out, and chose to have the spec reviewed before deciding on its approval
 
 ## Amendments
