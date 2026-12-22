@@ -128,5 +128,9 @@ timestamp: 2026-12-22T15:24:53Z
   and `C2`: none, both fixes are comments only. Compared both Kotlin files with `af65c28` after removing comment lines;
   the non-comment text is identical. Removed the final stops from the new comments and documented why silent punctuation
   gets no alignment start.
+- 2026-12-22T16:48:59Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, At `faeda7c`, verified
+  that neither updated Kotlin file has a comment block ending with a full stop. `./gradlew cleanTest test buildPlugin`
+  passed with 1,221 tests, 8 skipped and no failures. The real alignment timing, real aligner and eSpeak spelling tests
+  ran without skips. The status stays `in-progress`.
 
 ## Amendments
