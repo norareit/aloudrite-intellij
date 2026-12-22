@@ -133,5 +133,10 @@ timestamp: 2026-12-22T00:21:34Z
   on `S1`: the starts named there are those of the raw intervals. The review found that the aligner leaves the
   zero-width space out of the text it returns, so `wordStartsOf` rejects the alignment and the sentence is highlighted
   by the estimate. It names this the fallback from before the fix, kept as R4 asks. The status stays `in-progress`
+- 2026-12-22T02:11:17Z [Antigravity CLI, google/gemini-4-neon] as the reviewer, on the variant `opus-5-6`, reviewed the
+  unit at `31ad1d3` as a full review. Returned no findings. Blocking findings: none. The findings are in
+  `.reviews/0053-the-word-highlight-runs-ahead-after-code--opus-5-6/review-2026-12-22T021049Z-google-gemini-4-neon.md`.
+  Ran the full suites and verified the pre-fix regression tests at `8f32b99` and `e7ae06a`. Did not verify the
+  highlights in a running IDE or rerun the 11-sentence aggregate measurement
 
 ## Amendments
