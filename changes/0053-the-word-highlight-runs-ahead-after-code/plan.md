@@ -94,6 +94,8 @@ package.
       ❤ is given as it is
     * `(Well-Known)!` as "well", "known", which replaces its assertion in the test of the splitting at white space,
       and `Don't` still as "don't"
+    * found by the review, `S1`: a character that is not seen, as a zero-width space, and a combining mark before the
+      first letter of a word, which stay in it as before
     * found during the work: a curly apostrophe and one beside a cut, a combining mark and a soft hyphen inside a word,
       which stay in it as before, a symbol with punctuation inside, `=-=`, a heart with a variation selector, `<=` and
       `$` as `WORD_THE_LEXICON_LACKS`, and a grouped number with a decimal
@@ -141,8 +143,10 @@ package.
 - [x] Look at the starts that `RealAlignerTimesTest` prints or compares for sentences 1 and 10, and check them against
   the spec's references, as `AGENTS.md` asks of a unit that changes the text handed to the aligner
 - [x] `ALOUDRITE_MEASURE_HIGHLIGHT_FOLLOWING=1 ./gradlew :core:cleanTest :core:test --tests
-  com.ritenoar.aloudrite.core.HighlightFollowingMeasurement` gives, for the 11 sentences of the trial, the same shares
-  by the alignment as on the branch before the fix, and the outcome is recorded in `record.md` (R4)
+  com.ritenoar.aloudrite.core.HighlightFollowingMeasurement`, run before and after the fix, shows no loss for the 11
+  sentences of the trial in the share by the alignment, and both shares are recorded in `record.md`. They are an
+  observation and need not be equal, as the audio of the engine and the pieces left out differ from run to run. That the
+  words given for these sentences are the same as before is shown by the test in `AlignerWordsTest.kt` (R4)
 - [x] `git diff` from the head of the default branch touches no file of `ReadingSegments`, `SpokenMarkdown`, the
   estimate or the engine (R3)
 - [x] `./gradlew test` and `./gradlew buildPlugin` pass on the final tree
