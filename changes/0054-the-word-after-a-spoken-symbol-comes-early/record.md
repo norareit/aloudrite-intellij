@@ -198,5 +198,11 @@ timestamp: 2026-12-22T15:24:53Z
   uncommon highlight error is acceptable without changing those boundaries.
 - 2026-12-22T23:44:41Z [human] on the variant `sol`, decided the proposed decline of `S3`: declined. An exclamation mark
   before a supplementary digit is unlikely in the documents read, and a wrong highlight there is acceptable.
+- 2026-12-22T23:44:55Z [human] on the variant `sol`, Decision on R5: speech input may change only to prevent the crash
+  on overlong runs of dotted letters. Ordinary text must reach eSpeak NG unchanged. The guard may cut below the observed
+  crash threshold to leave room for multibyte letters.
+- 2026-12-22T23:44:55Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Added the requested
+  crash correction to the plan. Guard the shared eSpeak entry point rather than only the spelling probe, because a
+  document can contain the same run. The status stays `in-progress`.
 
 ## Amendments

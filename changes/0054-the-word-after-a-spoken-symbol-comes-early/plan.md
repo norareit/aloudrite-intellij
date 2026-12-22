@@ -237,6 +237,14 @@ symbol that stands alone keep their test that every word has a start.
   spelling changes them. Pin the original cut and the whole-name spelling branch without eSpeak. Use the same
   lower-case context and no name list (R3, R6, R11)
 
+- [ ] Add four regressions for the long mixed-case name from unit 0009, a Markdown document with a long run of
+  dotted letters, a run across spaces and a run of non-ASCII dotted letters. Run each separately on the test-only
+  commit and record the result, since a native crash stops the worker before it can run another test
+- [ ] Guard only the overlong dotted-letter runs at `EspeakPhonemes.sentencesOf`. Count Unicode letters across
+  white space, cut well below the native crash threshold and keep the sentence results in order. Verify name
+  classification, the phoneme rows and real engine audio, and run both full suites and the plugin build with all
+  three models in place
+
 ## Verification
 
 - [x] `./gradlew :core:test --tests '*AlignerWordsTest' --tests '*SpelledNamesTest' --tests '*WordAlignmentTest'
@@ -256,8 +264,9 @@ symbol that stands alone keep their test that every word has a start.
   starts. Use the existing grouping's chosen splits as well as joins, keeping the whole source word across each of
   its phoneme spans, so that a path spoken as several phoneme words can be counted. Run this probe the same way
   before and after the fix, and record its results separately from the unmodified measurement
-- [x] `git diff` from the head of the default branch touches no file of `ReadingSegments`, `SpokenMarkdown`,
-  `PhonemeRows`, `EspeakPhonemes`, the estimate or the engine (R5)
+- [x] Before the separately requested crash correction, `git diff` from the head of the default branch touched no file
+  of `ReadingSegments`, `SpokenMarkdown`, `PhonemeRows`, `EspeakPhonemes`, the estimate or the engine (R5). The crash
+  correction changes only `EspeakPhonemes` in production code
 - [x] `grep` of the new and changed code shows no list of names or words other than the table of symbols and the words
   of numbers (R11)
 - [x] `./gradlew test` and `./gradlew buildPlugin` pass on the final tree
