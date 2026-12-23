@@ -62,4 +62,10 @@ of the publishing guide once the task is implemented and merged.
   archive made is `aloudrite-intellij-1.1.1.zip`, with the jars of the plugin and of `core` at 1.1.1, and the change
   notes in it are the section of 1.1.1. The files that name the libraries and their sources are those of `v1.1.0`. Did
   not run `./gradlew verifyPlugin` or `signPlugin`, which part 8 of the publishing guide has
+- 2026-12-23T16:10:09Z [Claude Code, anthropic/claude-opus-5-6] as the reviewer, reviewed the unit at `d1b9935` as a
+  full review. Returned `S1` and `S2`. Blocking findings: none. The findings are in
+  `.reviews/0055-release-1-1-1/review-2026-12-23T161009Z-anthropic-claude-opus-5-6.md`. Ran both test suites and the
+  build on that commit, and trials of the three claims of the changelog in a copy of the tree. Did not run
+  `verifyPlugin`, `signPlugin` or `checkModelSources`, and did not verify the highlight or the change notes in a running
+  IDE, or anything on macOS
 
