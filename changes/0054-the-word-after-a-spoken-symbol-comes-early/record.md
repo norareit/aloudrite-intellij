@@ -231,5 +231,9 @@ timestamp: 2026-12-22T15:24:53Z
   `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-23T001722Z-anthropic-claude-opus-5-5.md`.
   Ran the full suites and the build on that commit with the three models in place, and the trials of the guard each in a
   process of its own, in a worktree apart from the tree under review. Did not verify the highlight in the IDE
+- 2026-12-23T00:19:44Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Accepted `C4`, `C5` and
+  `C6` of the review of `e1a44e5`. Added a plan task to cover the cut directly and use a conservative reset for both
+  missed joins. This keeps the protection at the shared boundary rather than adding special cases for particular names
+  and separators.
 
 ## Amendments
