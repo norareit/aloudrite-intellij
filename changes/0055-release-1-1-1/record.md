@@ -51,4 +51,15 @@ of the publishing guide once the task is implemented and merged.
 - 2026-12-23T13:08:40Z [human] approved the record. The status is `approved`
 - 2026-12-23T16:03:42Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, began the work, after the variants
   run of unit 0049 was finished and scored. The status is `in-progress`
+- 2026-12-23T16:07:05Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, set the version to 1.1.1 in
+  `build.gradle.kts` and added the section of 1.1.1 to `CHANGELOG.md`, as the record gives it, and verified the work on
+  Linux x64 on the host, with Gradle at low priority and four workers. At `5e0e34c`,
+  `./gradlew :test --rerun :core:test --rerun buildPlugin` ran 1235 tests with no failure and 8 skipped:
+  `RealModelDownloadTest` and the measurements `ReadingTimeMeasurement`, `EngineSilenceMeasurement`,
+  `EngineLengthsMeasurement`, `HighlightFollowingMeasurement`, `FirstAudioMeasurement` (two tests) and
+  `EngineThreadsMeasurement`. Both tests of `ChangeNotesTest` ran. A first try stopped before any test, as the IDE of
+  the developer synced the project at the same moment and both unpacked the same archive in the cache of Gradle. The
+  archive made is `aloudrite-intellij-1.1.1.zip`, with the jars of the plugin and of `core` at 1.1.1, and the change
+  notes in it are the section of 1.1.1. The files that name the libraries and their sources are those of `v1.1.0`. Did
+  not run `./gradlew verifyPlugin` or `signPlugin`, which part 8 of the publishing guide has
 
