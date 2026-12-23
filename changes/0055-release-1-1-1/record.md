@@ -74,4 +74,8 @@ of the publishing guide once the task is implemented and merged.
 - 2026-12-23T16:11:22Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, regression run of `S1` and `S2`:
   none, as both are settled in the text of the changelog and of the record, and no test can tell which example is true.
   The reviewer measured that 1.1.0 already placed the words after "API" right, and not those after "APP"
+- 2026-12-23T16:13:58Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, fixed `S1` and `S2` at `c0b7104`, in
+  the text of `CHANGELOG.md` and of this record. There, on Linux x64 on the host,
+  `./gradlew :test --rerun :core:test --rerun buildPlugin` ran 1235 tests with no failure and the same 8 skipped, and
+  the change notes in `aloudrite-intellij-1.1.1.zip` name `APP`
 
