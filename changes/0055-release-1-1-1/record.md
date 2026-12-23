@@ -1,6 +1,6 @@
 ---
 kind: task
-status: in-progress
+status: implemented
 timestamp: 2026-12-23T13:06:16Z
 ---
 
@@ -83,4 +83,5 @@ of the publishing guide once the task is implemented and merged.
   findings are in `.reviews/0055-release-1-1-1/review-2026-12-23T161619Z-anthropic-claude-opus-5-6.md`. Ran both test
   suites, the build and the change check on that commit. Did not run `verifyPlugin`, `signPlugin` or
   `checkModelSources`, and did not verify the highlight or the change notes in a running IDE, or anything on macOS
+- 2026-12-23T16:34:44Z [human] set the unit to implemented, on the review at `1ca1d8b`. The status is `implemented`
 
