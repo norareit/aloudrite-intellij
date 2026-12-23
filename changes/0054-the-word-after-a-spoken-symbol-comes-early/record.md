@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: in-progress
+status: implemented
 timestamp: 2026-12-22T15:24:53Z
 ---
 
@@ -267,5 +267,6 @@ timestamp: 2026-12-22T15:24:53Z
   Ran the full suites and the build on that commit with the three models in place, the inputs of `C4` and `C5` each in a
   process of its own, and the Markdown files of the repository through the cut, in worktrees apart from the tree under
   review. Did not verify the highlight in the IDE
+- 2026-12-23T13:00:05Z [human] set the unit to implemented, on the review at `04540d8`. The status is `implemented`
 
 ## Amendments
