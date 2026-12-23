@@ -260,5 +260,12 @@ timestamp: 2026-12-22T15:24:53Z
   download; all real eSpeak, spelling and aligner tests ran, including the seven real timing tests. The plugin build
   produced `aloudrite-intellij-1.1.0.zip` at `1207d69` and it remained up to date at `fcc1f3e`, which changes only a
   test. The status stays `in-progress` for review.
+- 2026-12-23T00:32:29Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `sol`, reviewed the unit
+  at `04540d8` as a delta review from `e1a44e5`. `C4`, `C5` and `C6` are settled. Returned `C7`. Blocking findings:
+  none. The findings are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-23T003156Z-anthropic-claude-opus-5-5.md`.
+  Ran the full suites and the build on that commit with the three models in place, the inputs of `C4` and `C5` each in a
+  process of its own, and the Markdown files of the repository through the cut, in worktrees apart from the tree under
+  review. Did not verify the highlight in the IDE
 
 ## Amendments
