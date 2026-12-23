@@ -78,4 +78,9 @@ of the publishing guide once the task is implemented and merged.
   the text of `CHANGELOG.md` and of this record. There, on Linux x64 on the host,
   `./gradlew :test --rerun :core:test --rerun buildPlugin` ran 1235 tests with no failure and the same 8 skipped, and
   the change notes in `aloudrite-intellij-1.1.1.zip` name `APP`
+- 2026-12-23T16:16:19Z [Claude Code, anthropic/claude-opus-5-6] as the reviewer, reviewed the unit at `1ca1d8b` as a
+  delta review from `d1b9935`. Verified `S1` and `S2` as fixed and returned no findings. Blocking findings: none. The
+  findings are in `.reviews/0055-release-1-1-1/review-2026-12-23T161619Z-anthropic-claude-opus-5-6.md`. Ran both test
+  suites, the build and the change check on that commit. Did not run `verifyPlugin`, `signPlugin` or
+  `checkModelSources`, and did not verify the highlight or the change notes in a running IDE, or anything on macOS
 
