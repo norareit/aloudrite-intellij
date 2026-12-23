@@ -241,5 +241,24 @@ timestamp: 2026-12-22T15:24:53Z
 - 2026-12-23T00:20:33Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C4`
   and `C5`: at `22f55a2`, two of four `EspeakTextTest` tests failed. The old rule returned a single part for the dotted
   combining-mark and punctuation-joined cases instead of cutting. The run did not call eSpeak NG.
+- 2026-12-23T00:23:39Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Fixed `C4` in `1207d69`:
+  count dotted combining marks as well as dotted letters at the shared boundary. The pure test cuts a dotted uppercase
+  expansion without dropping any of its characters.
+- 2026-12-23T00:23:40Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Fixed `C5` in `1207d69`:
+  reset only at an undotted word of two or more letters between blanks, rather than at punctuation. The pure test covers
+  all six reviewed separators. A temporary corpus probe found that all 32,364 spoken pieces and 28,256 raw lines of the
+  194 tracked Markdown files passed to the cut returned a single part equal to the input. The probe was removed
+  afterwards.
+- 2026-12-23T00:23:40Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, Fixed `C6`: the cut is
+  an internal pure function. At `1207d69` all four direct tests passed with `XDG_DATA_HOME` pointed at an empty
+  directory, with no eSpeak NG calls or model data. They cover empty input, repeated prose abbreviations, suffixes of
+  ordinary words, the exact limit, repeated cuts, and preservation of punctuation and Unicode at the cuts.
+- 2026-12-23T00:26:45Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, At `fcc1f3e`, the four
+  direct tests passed again with no models, including a dotted run starting at the first character. On Linux x64 with
+  the int8, fp32 and forced-aligner models in place, `./gradlew cleanTest test buildPlugin` passed on the same code and
+  tests. The suites reported 1,235 tests, 8 skipped and no failures. The skips were the opt-in measurements and real
+  download; all real eSpeak, spelling and aligner tests ran, including the seven real timing tests. The plugin build
+  produced `aloudrite-intellij-1.1.0.zip` at `1207d69` and it remained up to date at `fcc1f3e`, which changes only a
+  test. The status stays `in-progress` for review.
 
 ## Amendments

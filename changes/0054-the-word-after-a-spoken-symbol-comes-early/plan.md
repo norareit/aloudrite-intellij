@@ -249,7 +249,7 @@ symbol that stands alone keep their test that every word has a start.
   white space, cut well below the native crash threshold and keep the sentence results in order. Verify name
   classification, the phoneme rows and real engine audio, and run both full suites and the plugin build with all
   three models in place
-- [ ] Address C4, C5 and C6 of the review of `e1a44e5`: test the pure cut before changing its behavior, including
+- [x] Address C4, C5 and C6 of the review of `e1a44e5`: test the pure cut before changing its behavior, including
   dotted marks, runs joined by punctuation, the cut boundary and ordinary prose with repeated abbreviations. Use
   one conservative reset rule, check that the repository's Markdown still reaches eSpeak NG unchanged, and run both
   suites and the plugin build with the real models
