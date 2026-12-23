@@ -1,0 +1,1617 @@
+{
+  "version": 1,
+  "unit": "0050-read-inline-code-within-its-sentence",
+  "set": "variants/set-in-turn.json",
+  "scoringFile": "variants/scoring.json",
+  "scoring": {
+    "measured": {
+      "time": 1,
+      "review-rounds": 1,
+      "blocking-findings": 0,
+      "open-findings": 2,
+      "checks": 2,
+      "tokens": 1,
+      "cost": 1
+    },
+    "judged": [
+      {
+        "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+        "weight": 4
+      },
+      {
+        "criterion": "The code is easy to read and to change, and its tests are to the point",
+        "weight": 3
+      },
+      {
+        "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+        "weight": 2
+      }
+    ]
+  },
+  "scorer": {
+    "harness": "opencode",
+    "model": "openai/gpt-6.3-astra",
+    "effort": "high"
+  },
+  "checks": "./gradlew test",
+  "usage": ".variants/usage.json",
+  "reweighted": null,
+  "commit": "c0354387123a4b2c95023ab55e17550033aaeb32",
+  "ranking": [
+    {
+      "rank": 1,
+      "total": 9.5,
+      "variants": [
+        "sol"
+      ]
+    },
+    {
+      "rank": 2,
+      "total": 8.8,
+      "variants": [
+        "neon-junie"
+      ]
+    },
+    {
+      "rank": 3,
+      "total": 8.6,
+      "variants": [
+        "sonnet",
+        "opus"
+      ]
+    },
+    {
+      "rank": 5,
+      "total": 7.7,
+      "variants": [
+        "neon-agy"
+      ]
+    }
+  ],
+  "recommended": [
+    "sol"
+  ],
+  "without": [
+    {
+      "criterion": "time",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "review-rounds",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "open-findings",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "checks",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "tokens",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "cost",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "The code is easy to read and to change, and its tests are to the point",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    }
+  ],
+  "cases": [
+    {
+      "text": "An opening quotation mark hides the only whitespace after a long clause, suppressing the ordinary clause cut.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T003401Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T003816Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T003636Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "isCutAfter probes the prefix with the leading space and moves the mark when needed. The long-comma test expects two pieces."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The scanner checks endsASentenceOrAClause at the recorded start of the quoted span, before the mark can obscure the space."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "maskedForCuts makes the opening mark visible as whitespace and the cutter splits at the recorded code start."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "endsWhereAPieceCuts checks the current clause length before quoting. The long-colon test expects a cut."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The scanner explicitly tests endsALongEnoughClause before a left mark followed by masked code whitespace."
+        }
+      }
+    },
+    {
+      "text": "When nonblank code supplies the only space for a sentence or long-clause cut, quote placement fails to keep both the cut and the literal leading space inside the quotes.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T003401Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "sol",
+          "review": "review-2026-12-20T005023Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T004534Z-openai-gpt-6.2-sol.md",
+          "label": "S4"
+        },
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T005521Z-anthropic-claude-opus-5-5.md",
+          "label": "S5"
+        },
+        {
+          "variant": "opus",
+          "review": "review-2026-12-20T003333Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "withTheCode appends the leading space before the left mark when it enables a cut. Both sentence and long-clause tests put it in the preceding piece. The separately reported trailing space in nonblank list code is retained."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The code remains intact between addedMark calls, and startsOfCodeThatStartsWithWhiteSpace locates the cut before the opening mark for both boundaries."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "quotedCode wraps the entire literal. leadingCodeStarts moves the cut back to the opening mark, including for a long clause."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "quotedSpan prefixes the quoted body with code.slice(0, leadingWhiteSpace). Tests expect the first piece to take that space after both a full stop and a colon."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "appendRange copies the entire code between marks. The scanner cuts before the mark at either qualifying boundary, as both segment tests assert."
+        }
+      }
+    },
+    {
+      "text": "Adding the full stop of a list item trims marked trailing whitespace, including a final whitespace-only span that should contribute one space.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T003816Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sol",
+          "review": "review-2026-12-20T005023Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T003636Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "opus",
+          "review": "review-2026-12-20T003333Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "endOfTheCode protects only marks with nonblank text. It preserves the space in `x ` but trims the whole mark in - one` ` before quoting."
+        },
+        "opus": {
+          "verdict": "present",
+          "reason": "The filter it.start < text.length uses the trimmed length, excluding a final whitespace-only mark. Nonblank code keeps its trailing spaces, but - one` ` loses its space."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The slice extends through the last code mark regardless of content. Tests check both Run “x ”. and one followed by a space and a full stop."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The trim loop stops at any marked character. Tests retain both the space in `echo ` and one space for an entirely blank span."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "isInNonBlankCode protects spaces in nonblank literals only. The loop still trims all of a final blank span when adding a stop."
+        }
+      }
+    },
+    {
+      "text": "A literal backtick at the start of code can map to an opening delimiter, extending the strong highlight onto the delimiter.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T003401Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "codeWords counts and skips the opening backticks before matching offsets. The double-backtick test checks the literal backtick pair."
+        },
+        "opus": {
+          "verdict": "present",
+          "reason": "The Code branch retains the generic literal mapping over the whole node. The quoted flag does not change the source offset search."
+        },
+        "sol": {
+          "verdict": "present",
+          "reason": "CodeMark gains quote metadata but the literal still uses wordsOf from the node start without skipping the delimiter."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "The Code branch still calls wordsOf on the entire node, so the first literal backtick can match the first delimiter."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The forward quoting pass copies offsets from wordsOf(inline.literal, inline), which still searches from the opening backticks."
+        }
+      }
+    },
+    {
+      "text": "No end-to-end reading test verifies that prose and inline code reach the engine in one quoted call.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T003401Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T003816Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sol",
+          "review": "review-2026-12-20T005023Z-openai-gpt-6.2-sol.md",
+          "label": "C5"
+        },
+        {
+          "variant": "opus",
+          "review": "review-2026-12-20T003333Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "ReadingAloudWithoutThePlatformTest drives reading.read and asserts the single quoted sentence in both textsMade and heard()."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "ReadAlongPreviewTest runs a reading, checks the single quoted call and both highlight layers, and verifies unchanged document and page text."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "ReadFromTheCaretTest presses the action and checks that textsMade contains just the quoted sentence with its comma."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "A core reading test asserts textsMade, and ReadAlongPreviewTest checks the engine call and both views during playback."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The tests check placed parts, pieces, words and estimates, but none starts a reading and asserts calls recorded by an engine stand-in."
+        }
+      }
+    },
+    {
+      "text": "A short clause moves leading code whitespace outside the quotation marks even though no cut occurs.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T004505Z-openai-gpt-6.2-sol.md",
+          "label": "S4"
+        },
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T004517Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "movesTheMark requires an actual cut. The short Then, example keeps the space inside."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "quotedCode wraps the whole span and the separate cut check does not move literal characters."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "quotedCode wraps the entire nonblank span regardless of clause length."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "endsWhereAPieceCuts measures from the current piece start. Both short Choose: tests retain the space inside."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The short-clause test expects one piece with the leading space after the opening mark."
+        }
+      }
+    },
+    {
+      "text": "Selecting just the code word at a list item's end pulls unselected trailing code spaces into the selection through the synthetic full stop.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T004505Z-openai-gpt-6.2-sol.md",
+          "label": "S5"
+        },
+        {
+          "variant": "opus",
+          "review": "review-2026-12-20T004002Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "withoutCodeSpaceAfter removes marked spaces beyond selection.end while retaining the stop. The x-only test expects “x”."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "charactersTouched excludes the backward-mapped stop when its preceding space is untouched. Tests cover zero, one and two selected spaces."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The stop maps to the last retained character of the mark, not back to x across trailing spaces."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The stop takes words.offsets[end - 1] after preserving marked spaces, so selecting x alone does not touch the stop past those spaces."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The trim loop stops at the last space of nonblank code and assigns that offset to the stop. A selection of x does not reach it."
+        }
+      }
+    },
+    {
+      "text": "The plan's approach or file list still describes the initial implementation, notably omitting the changes to TextPieces.kt made during repairs.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T004505Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T005605Z-google-gemini-4-neon.md",
+          "label": "P1"
+        },
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T004517Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T004534Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "not-judged",
+          "reason": "The diff shows cutter and reading test changes but excludes the plan's file list and approach."
+        },
+        "opus": {
+          "verdict": "not-judged",
+          "reason": "Neither the plan's approach nor its file list is supplied."
+        },
+        "sol": {
+          "verdict": "not-judged",
+          "reason": "The diff does not include plan.md to compare with the cutter changes."
+        },
+        "neon-junie": {
+          "verdict": "not-judged",
+          "reason": "The approach and repair tasks in plan.md are outside the diff."
+        },
+        "neon-agy": {
+          "verdict": "not-judged",
+          "reason": "The final plan is unavailable to compare with the forward pass and TextPieces.kt changes."
+        }
+      }
+    },
+    {
+      "text": "Where prose whitespace already separates a sentence or long clause from code, the code's own leading space is still lost from the quotes in a whole or caret-started reading.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T005605Z-google-gemini-4-neon.md",
+          "label": "S6"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "movesTheMark excludes an existing cut and startsInTheSpaceOf restores the code start for a caret. Tests cover both paths."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "Nonblank code is masked entirely with placeholders. The prose whitespace run stops before the code on the caret path as well as after quoting."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "leadingCodeStarts records the unquoted start as well as the quoted one. A cut in a combined whitespace run stops at that start."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "endsWhereAPieceCuts protects a whole reading when prose ends in space, but the unquoted caret scan still consumes the combined whitespace run. Sentences.kt does not restore the code start."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The special cut needs an added left mark. Before quoting, the caret scan still consumes prose and leading code space together, with no sentence-start adjustment."
+        }
+      }
+    },
+    {
+      "text": "A normalized line break in multiline code matches a later literal space, shifting strong highlights to other words or the closing backtick.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T005605Z-google-gemini-4-neon.md",
+          "label": "S7"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "isReadFrom matches a code space to CR or LF. The multiline test checks source words across line breaks and a blockquote continuation."
+        },
+        "opus": {
+          "verdict": "present",
+          "reason": "The code literal still goes through wordsOf without matching a normalized space to a source newline."
+        },
+        "sol": {
+          "verdict": "present",
+          "reason": "The added opening-quote flag changes cutting, not wordsOf's source matching of normalized code spaces."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "Code still uses the generic exact-character offset search, so the normalized space can skip over run to the next source space."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "appendRange copies the generic literal offsets unchanged. The source matcher has no code-specific line-ending rule."
+        }
+      }
+    },
+    {
+      "text": "The plan's opening-mark rule omits the exception for a cut that already falls before the code.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T011116Z-anthropic-claude-opus-5-5.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "not-judged",
+          "reason": "The implementation shows the exception, but plan.md is excluded."
+        },
+        "opus": {
+          "verdict": "not-judged",
+          "reason": "No plan text accompanies the implementation diff."
+        },
+        "sol": {
+          "verdict": "not-judged",
+          "reason": "The final approach text is not in the supplied material."
+        },
+        "neon-junie": {
+          "verdict": "not-judged",
+          "reason": "The diff cannot show which qualification the plan gives for moving the mark."
+        },
+        "neon-agy": {
+          "verdict": "not-judged",
+          "reason": "The spec and code do not show what the plan says about mark placement."
+        }
+      }
+    },
+    {
+      "text": "Extended comments on word splitting and source offsets were not rewrapped, leaving an overlong line or a stray mid-line break.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet",
+          "review": "review-2026-12-20T011116Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The wordsOf and PlacedWords comments are both reflowed across lines of surrounding width."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The word-run and offsets paragraphs use wrapped lines, without the reported long line or break after heading, code."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "Both the new word-run description and the offsets paragraph are reflowed."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The blank-character and endOf explanations are wrapped over multiple lines."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The offset explanation is wrapped and the short blank-character comment fits on one line."
+        }
+      }
+    },
+    {
+      "text": "A new selection test uses a one-character variable name.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T003816Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The test passes selected text to selecting and uses named tuple elements, not a local named x."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The test uses selectionOf with markdown and selected. The single character is fixture text only."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The test constructs the selection from a local named range."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The list-item selection local is named codeSelection."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The test uses xStart for the offset and constructs the selection inline."
+        }
+      }
+    },
+    {
+      "text": "Whitespace-only code after an already complete list sentence hides its ending and causes a second, standalone full stop.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T004517Z-openai-gpt-6.2-sol.md",
+          "label": "S4"
+        },
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T004534Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "endedAsASentence checks the trimmed text before deciding how much code to preserve."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The check on words.text.trimEnd() sees the original stop and returns the existing parts."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The existing sentence end is detected on trimmed text before extending the retained range to the code end."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The sentence-end check uses trimEnd() before the mark-aware trim loop. The Done. test expects no extra stop."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The trimEnd() check returns before appending punctuation. The two-item regression test expects just Done. and Next. with no extra call."
+        }
+      }
+    },
+    {
+      "text": "After a sentence end or long clause the cutter separates punctuation such as a comma or full stop from directly preceding whitespace-only code.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T005720Z-anthropic-claude-opus-5-5.md",
+          "label": "S5"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "Blank code becomes one marked space. The ordinary whitespace scan still cuts after it in Is it a space? ` `. Or not."
+        },
+        "opus": {
+          "verdict": "present",
+          "reason": "Blank spans remain CODE_WHITE_SPACE and are excluded from startsOfCode. The whitespace branch still cuts without checking following punctuation."
+        },
+        "sol": {
+          "verdict": "present",
+          "reason": "hasLeadingCodeSpace excludes wholly blank spans, so the cut still falls at the end of the whitespace run before a following stop."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "scanPieces suppresses a sentence or clause cut when marked whitespace ends immediately before following punctuation. Tests cover list, comma and full-stop cases."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The exceptional cut handles quoted code only. A blank span has no mark around it and the ordinary run still cuts before following punctuation."
+        }
+      }
+    },
+    {
+      "text": "The word-boundary loops and word-splitting condition run far past the file's normal line width.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T005720Z-anthropic-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "Both word-boundary loops and the blank predicate are split across lines."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The loops are wrapped, and separates names the added condition in wordsOf."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The loop conditions and standsForNothing check are each wrapped."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "sameWordAt shortens both loops and the blank predicate is wrapped."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "wordStart and wordEnd each put the bound, code edge and two whitespace tests on a single line of over 140 characters."
+        }
+      }
+    },
+    {
+      "text": "Clause-cut repairs leave duplicated sentence-or-long-clause decisions, a redundant clause helper or a redundant block argument to quoting.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T005720Z-anthropic-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "isCutAfter delegates to the existing cutter and addedBeside takes the block from code."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "endsASentenceOrAClause is shared by the two branches. quotedCode does not take a separate copy of code.block."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "One cut condition serves both forms of text, and quoteAt obtains the block from its code argument."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "Both paths call cutsAtWhiteSpace, there is no separate endsAClause extraction, and quotedSpan takes just code and before."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The new left-mark branch repeats endsASentence or cutsAtClauses and endsALongEnoughClause from the ordinary whitespace branch. Both must track changes to the cut rule."
+        }
+      }
+    },
+    {
+      "text": "A no-break space in prose is mistaken for marked code whitespace, suppressing the normal sentence or clause cut before punctuation.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T010337Z-anthropic-claude-opus-5-5.md",
+          "label": "S6"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The added cut probe does not exempt prose whitespace before punctuation from ordinary cuts."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The new start set comes from code marks, and ordinary whitespace cuts are not skipped based on a no-break character."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "Only positions recorded from actual marks can move the cut. A prose no-break space alone is not such a position."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "punctuationAfterCode requires membership in a CodeMark. Tests cover both literal and entity no-break spaces in prose."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The left-quote branch does not suppress ordinary cuts after prose no-break spaces before a dash or quote."
+        }
+      }
+    },
+    {
+      "text": "A single commit mixes the punctuation-cut behavior change with unrelated refactorings.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T010337Z-anthropic-claude-opus-5-5.md",
+          "label": "C5"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "not-judged",
+          "reason": "The cumulative diff does not identify individual commit contents."
+        },
+        "opus": {
+          "verdict": "not-judged",
+          "reason": "The aggregate changes do not establish commit separation."
+        },
+        "sol": {
+          "verdict": "not-judged",
+          "reason": "A tree diff cannot establish which changes shared a commit."
+        },
+        "neon-junie": {
+          "verdict": "not-judged",
+          "reason": "Both kinds of edits are visible, but their commit boundaries and any recorded exception are not."
+        },
+        "neon-agy": {
+          "verdict": "not-judged",
+          "reason": "The material supplies no per-commit diffs or record of exceptions."
+        }
+      }
+    },
+    {
+      "text": "The exception for punctuation after code whitespace is unexplained, duplicates punctuation categories and treats an opening straight quote as following punctuation.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T010337Z-anthropic-claude-opus-5-5.md",
+          "label": "C6"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "not-applicable",
+          "reason": "The cutter has no punctuation-after-code exception or classifier."
+        },
+        "opus": {
+          "verdict": "not-applicable",
+          "reason": "The cutter records nonblank code starts but has no following-punctuation predicate."
+        },
+        "sol": {
+          "verdict": "not-applicable",
+          "reason": "The leading-code-start adjustment does not classify punctuation after blank code."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The cutter documents the exception, reuses isPunctuation and looks beyond straight quotes. A test keeps the opening quote of Yes with the new sentence."
+        },
+        "neon-agy": {
+          "verdict": "not-applicable",
+          "reason": "There is no rule suppressing cuts based on punctuation following blank code."
+        }
+      }
+    },
+    {
+      "text": "A closing straight single or double quote immediately after whitespace-only code can start a separate punctuation-only piece.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie",
+          "review": "review-2026-12-20T012053Z-google-gemini-4-neon.md",
+          "label": "S7"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "After a question mark the ordinary whitespace cut consumes the blank code and leaves the closing quote for the next piece."
+        },
+        "opus": {
+          "verdict": "present",
+          "reason": "The ordinary whitespace branch still cuts after blank code following a question mark, regardless of the closing quote ahead."
+        },
+        "sol": {
+          "verdict": "present",
+          "reason": "Blank spans are not leadingCodeStarts, so the scanner still cuts after their space and before a closing quote."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "isFollowingPunctuation looks through straight quotes and recognizes end of text, whitespace and closing punctuation. Tests cover both quote characters."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The special case for an added left mark cannot protect an unquoted blank span followed by a closing straight quote."
+        }
+      }
+    },
+    {
+      "text": "New Kotlin comments end with full stops contrary to the style of the surrounding comments.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sol",
+          "review": "review-2026-12-20T003555Z-claude-opus-5-5.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The new and changed comment blocks end without full stops."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "No new comment block ends with a full stop. The period on the renamed constant line in RealAlignerTest is internal to an existing two-line comment."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The comments in Sentences, SpokenMarkdown and QuotedCode now end without full stops."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The new quoting and cutting comments and revised block comments omit terminal full stops."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The added comments on the forward pass, cuts and offsets use the surrounding terminal style."
+        }
+      }
+    },
+    {
+      "text": "The comment on partsOfTheBlock discusses silences without explaining what the function returns.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol",
+          "review": "review-2026-12-20T003555Z-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The comment still describes the words of the block at the given place."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The description of the block's words remains before the example about silence."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The comment explicitly identifies the indices of word parts in the given block."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The comment retains the description of the block's words before mentioning intervening silence."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The comment identifies the words of the block at the requested place."
+        }
+      }
+    },
+    {
+      "text": "The quoting path guards against an empty code span even though parsing and clipping do not produce one.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol",
+          "review": "review-2026-12-20T003555Z-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "withTheCode handles whitespace-only text without a separate empty-span guard. words.code.isEmpty() checks the list of marks."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The quoting loop chooses oneSpaceFor or quotedCode without a separate empty-span branch."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "quotedCode goes directly to blank normalization or quoting, without the old empty-text return."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "Inside the mark loop, withQuotedCode calls quotedSpan only if code.text.isNotEmpty(), guarding the unreachable empty slice."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The mark loop has no empty-span guard. appendRange's empty-range check also serves real gaps of length zero between spans."
+        }
+      }
+    },
+    {
+      "text": "The updated inline-code row in the guide's pause table ends one column before the other rows.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol",
+          "review": "review-2026-12-20T003555Z-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The inline-code row and neighboring rows are all 107 characters wide."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The inline-code and adjacent rows all end at column 107."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The changed row matches the 107-character neighboring rows."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "All rows of the widened table end at column 139."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The widened table consistently ends at column 136."
+        }
+      }
+    },
+    {
+      "text": "Quoting repeatedly copies or rescans the growing paragraph for each code span, making preparation quadratic on code-heavy input.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T003636Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T004534Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "Each iteration concatenates the accumulated PlacedWords with new slices. isCutAfter also rescans prefixes for code beginning with whitespace."
+        },
+        "opus": {
+          "verdict": "present",
+          "reason": "Each span adds slices to the growing quoted value using PlacedWords.plus, copying the text and offsets repeatedly."
+        },
+        "sol": {
+          "verdict": "present",
+          "reason": "The loop repeatedly adds slices to immutable quoted, and each slice maps over code marks."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "result += repeatedly copies the accumulated text and offsets. endsWhereAPieceCuts also masks and scans the prefix for qualifying spans."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "withQuotedCode appends ranges and marks to preallocated buffers in a forward pass, without scanning the accumulated text for cuts."
+        }
+      }
+    },
+    {
+      "text": "A standalone symbol in code is passed literally to the aligner, so a missing interval costs the whole joined sentence its word alignment.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T005521Z-anthropic-claude-opus-5-5.md",
+          "label": "S6"
+        },
+        {
+          "variant": "opus",
+          "review": "review-2026-12-20T005819Z-anthropic-claude-opus-5-5.md",
+          "label": "S4"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "The max_threads sample is one piece with a separate equals sign. The shared original partsOf mapping for basic-plane symbols is unchanged."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "partsOf maps parts without letters or digits to WORD_FOR_A_SYMBOL. Unit tests cover operators and RealAlignerTest includes both reported sentences."
+        },
+        "sol": {
+          "verdict": "present",
+          "reason": "The joined sample retains the standalone symbol and no WordAlignment change replaces it with an alignable token."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "The code and prose share a piece, and only added marks are skipped. The original aligner mapping still passes a standalone equals sign literally."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The word splitter retains standalone symbols in the joined piece and the original supplementary-character-only substitution remains."
+        }
+      }
+    },
+    {
+      "text": "The withQuotedCode function nests a conditional inside another conditional inside its span loop, exceeding two levels.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T005521Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The loop delegates span handling to withTheCode and contains no nested conditional."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The loop contains one conditional expression choosing between oneSpaceFor and quotedCode."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The loop delegates the blank-code decision to quotedCode."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "The loop's two checks are siblings. quotedSpan handles the remaining decisions separately."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The loop has only the blank/nonblank branch. The nonblank path appends the entire marked range without a third-level check."
+        }
+      }
+    },
+    {
+      "text": "Before quoting, joining consecutive Markdown parts repeatedly copies the growing paragraph for every inline span now that silences no longer break the row.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T005521Z-anthropic-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "addInline feeds codeWords directly into the same row as prose. The existing row join and copying PlacedWords.plus remain; the single-part test confirms joining before quotes."
+        },
+        "opus": {
+          "verdict": "present",
+          "reason": "The Code branch now adds only marked words to the row. The original joining path and text and offset concatenation remain before withQuotedCode."
+        },
+        "sol": {
+          "verdict": "present",
+          "reason": "The placed-parts test shows one unquoted paragraph. The change removes the separators without replacing the row's repeated immutable concatenations."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "Removing both silence entries keeps each code span in the growing row. The join is unchanged and plus concatenates text and offset lists."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The buffer optimization is in withQuotedCode, after placement. addInline still sends adjacent parts through the unchanged row join using copying plus."
+        }
+      }
+    },
+    {
+      "text": "The forward quoting pass checks an invariant that always holds for ordered number marks, and the special cut before an opening quote lacks its rationale.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T005521Z-anthropic-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "not-applicable",
+          "reason": "There is no forward number-mark accumulator or special scanner branch before a left quote. Placement uses a prefix probe."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "There is no redundant number check, and the start-set comment explains why code whitespace requires a cut before the mark."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "There is no manual number check, and comments explain masking the quote and keeping leading whitespace with the next piece."
+        },
+        "neon-junie": {
+          "verdict": "not-applicable",
+          "reason": "The implementation slices placed words and moves marks using a cut predicate rather than manually shifting number marks and cutting at the quote."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "appendRange copies each eligible number without checking number.start against from. The scanner explains why a cut after whitespace would be wrong."
+        }
+      }
+    },
+    {
+      "text": "A caret reading can mistake a literal curly quote followed by a space at the start of code for an added mark and start halfway through the sentence.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-agy",
+          "review": "review-2026-12-20T010417Z-anthropic-claude-opus-5-5.md",
+          "label": "C5"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "No scanner branch recognizes a raw left mark. The caret adjustment requires an all-whitespace prefix, not a literal quote."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The start set requires whitespace at the actual mark start and uses quoted metadata. A literal curly quote does not qualify."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The special start requires actual leading whitespace and uses hasOpeningQuote metadata rather than the literal quote character."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "scanPieces uses masked text for the whitespace boundary and does not infer a code start from a raw curly quote."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The scanner compares scanned[index], where the literal quote is masked. PartOfTheFileTest checks that the caret reading starts with Done."
+        }
+      }
+    },
+    {
+      "text": "A selection starting inside an address and crossing a soft line break loses the selected text after the break because the touched characters are assumed contiguous.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus",
+          "review": "review-2026-12-20T004858Z-google-gemini-4-neon.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "absent",
+          "reason": "The original all-indices selection remains, and withoutCodeSpaceAfter removes only out-of-selection whitespace in code, not prose following an address."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "charactersTouched again filters all indices, excluding a backward-mapped stop only under a specific condition. Tests cover both bare and bracketed addresses across a break."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The change adds code-edge checks to word expansion, not a contiguous-prefix restriction to charactersTouched."
+        },
+        "neon-junie": {
+          "verdict": "absent",
+          "reason": "Only the word-edge loops change in PartOfTheFile. The original first-to-last touched range still spans a gap."
+        },
+        "neon-agy": {
+          "verdict": "absent",
+          "reason": "The original selection filter remains. The new word-boundary checks do not stop the search for later touched characters."
+        }
+      }
+    },
+    {
+      "text": "The guide incorrectly promises that code stays whole unless the code itself exceeds the piece limit, overlooking bytes used by preceding prose.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus",
+          "review": "review-2026-12-20T005819Z-anthropic-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sonnet": {
+          "verdict": "present",
+          "reason": "The current Inline code paragraph still says code is handed over whole unless it is too long for one piece."
+        },
+        "opus": {
+          "verdict": "absent",
+          "reason": "The guide says the limit can fall inside code and explicitly counts the words before it in the sentence."
+        },
+        "sol": {
+          "verdict": "absent",
+          "reason": "The whole-code wording is historical under Until unit 0050. The current text says the sentence is cut at the usual piece limits."
+        },
+        "neon-junie": {
+          "verdict": "present",
+          "reason": "The Now paragraph retains the whole-code promise despite the shared piece budget."
+        },
+        "neon-agy": {
+          "verdict": "present",
+          "reason": "The Now paragraph still conditions splitting on the code itself being too long for one piece."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "sonnet",
+      "branch": "feature-0050-read-inline-code-within-its-sentence--sonnet",
+      "commit": "097a87422a66cdbec3f91e485ffe591a934f06cf",
+      "scored": true,
+      "reason": null,
+      "letter": "A",
+      "measured": {
+        "time": {
+          "value": 2962,
+          "score": 7.7
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 8,
+          "score": 5.6
+        },
+        "open-findings": {
+          "value": 4,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 19027900,
+          "score": 10
+        },
+        "cost": {
+          "value": 7.4852,
+          "score": 8.3
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The diff removes the silences, excludes added marks from word weights, handles partial selections and supplies the guide and ten samples. At a sentence or long-clause cut, withTheCode moves leading code space outside the quotes, and endedAsASentence drops a final whitespace-only span from a list item such as - one`   ` instead of retaining one space before the added stop."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The engine-call test and the checks for multiline offsets, literal backticks, selections and weights are useful and specific. Quoting is harder to change because it probes the piece cutter twice with a dummy follower, then separately adjusts sentence starts and repairs whitespace after selection."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The change uses PlacedWords slicing and addition, named constants, descriptive test names and the existing stand-ins and segment helpers. The new code-edge rule is repeated in both word-boundary loops, and the offset test hard-codes slice positions rather than using the code mark."
+        }
+      ],
+      "total": 8.6,
+      "rank": 3
+    },
+    {
+      "name": "opus",
+      "branch": "feature-0050-read-inline-code-within-its-sentence--opus",
+      "commit": "1a4eeb9a05159aeccfb2a2d2004572c77dc9305c",
+      "scored": true,
+      "reason": null,
+      "letter": "E",
+      "measured": {
+        "time": {
+          "value": 2511,
+          "score": 9.1
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 5,
+          "score": 8.3
+        },
+        "open-findings": {
+          "value": 5,
+          "score": 8.3
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 19964043,
+          "score": 9.5
+        },
+        "cost": {
+          "value": 10.000587,
+          "score": 6.2
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The diff covers quoted engine calls, both highlight layers, unchanged file and preview text, selections, documentation and all ten samples. It also changes alignment for symbol-only words outside inline code, explicitly replacing the prior heart behavior, and endedAsASentence discards trailing whitespace-only code in an item such as - one`   `."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "Small quoting helpers and explicit code metadata keep the cut logic understandable, and the preview test checks the call, both ranges and unchanged content together. Selection handling relies on a decreasing offset to identify an added stop, and withQuotedCode rebuilds even parts with no code and repeatedly copies the accumulated prefix for multiple spans."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The change follows the existing placed-range, named-constant and helper-based testing patterns, including the real-aligner trial loop and RecordingPage fixture. The repeated boundary conditions and the compressed nested calls in the Code branch are less consistent with the surrounding small predicates and multiline formatting."
+        }
+      ],
+      "total": 8.6,
+      "rank": 3
+    },
+    {
+      "name": "sol",
+      "branch": "feature-0050-read-inline-code-within-its-sentence--sol",
+      "commit": "3da57e2c5032ff35343bf7092a5382c70373d57a",
+      "scored": true,
+      "reason": null,
+      "letter": "C",
+      "measured": {
+        "time": {
+          "value": 2291,
+          "score": 10
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 4,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 4,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 22286579,
+          "score": 8.5
+        },
+        "cost": {
+          "value": 6.216614,
+          "score": 10
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The code preserves leading whitespace inside the quotes across cuts, excludes added marks from words, retains blank code in list items and includes the required documentation and samples. For a sentence end followed by whitespace-only code and a full stop, as in Is it a space? ` `. Next., the scanner still cuts after the code space, leaving the stop in a separate call below the byte limit."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "Quoting is a short transformation after selection, and CutText keeps the information needed to move a cut before an opening quote in the cutter itself. Tests cover the button-to-engine path, offsets, weights and byte limits, though the selection test makes readers match parallel lists of inputs and expected outputs."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "CodeMark keeps its constructor invariant and carries the new flag through shifting and clipping, while quotedCode composes the existing PlacedWords operations. The tests use the actual code range, the established segment helpers and the existing button and engine stand-ins with descriptive test names."
+        }
+      ],
+      "total": 9.5,
+      "rank": 1
+    },
+    {
+      "name": "neon-junie",
+      "branch": "feature-0050-read-inline-code-within-its-sentence--neon-junie",
+      "commit": "64af8d002aa010d76d359ec1c62314814a93f2b2",
+      "scored": true,
+      "reason": null,
+      "letter": "B",
+      "measured": {
+        "time": {
+          "value": 3653,
+          "score": 6.3
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 10,
+          "score": 4.5
+        },
+        "open-findings": {
+          "value": 4,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 21343555,
+          "score": 8.9
+        },
+        "cost": {
+          "value": 10.659048,
+          "score": 5.8
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The diff covers the ten samples, documentation, one-call playback, editor and preview ranges, and even punctuation after whitespace-only code. However, quotedSpan moves leading whitespace outside the marks at a cut: the test for ` Then` expects “Then” rather than “ Then”, contrary to R2."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "sameWordAt centralizes selection boundaries, and the preview and punctuation tests check observable results. The callback scanner, extra scan of the preceding text during quoting and straight-quote classification make the cut rules harder to follow, and the sample test repeats all ten sentences in two forms."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The implementation uses the existing placed-text operations and small named predicates, and the tests use the established JUnit, stand-in and RecordingPage helpers. Some selection tests repeat index arithmetic instead of using the range helper, and the sentence test still refers to silences that no longer exist."
+        }
+      ],
+      "total": 8.8,
+      "rank": 2
+    },
+    {
+      "name": "neon-agy",
+      "branch": "feature-0050-read-inline-code-within-its-sentence--neon-agy",
+      "commit": "7d74d99ae2a6ab6eb1ea6159a45d7974aecc3da9",
+      "scored": true,
+      "reason": null,
+      "letter": "D",
+      "measured": {
+        "time": {
+          "value": 3011,
+          "score": 7.6
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 6,
+          "score": 7.1
+        },
+        "open-findings": {
+          "value": 7,
+          "score": 6.3
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 28506162,
+          "score": 6.7
+        },
+        "cost": {
+          "value": 10.059953,
+          "score": 6.2
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The normal reading path quotes code in place, keeps punctuation with it and excludes the marks from word weights, and the documentation and samples are present. The caret test drops the leading space of ` Then` that the full-reading test preserves, and endedAsASentence trims away whitespace-only code before adding a list item's full stop."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The single forward pass avoids repeated prefix copies, but manually keeps text, offsets, ends, numbers and code ranges in sync, and the cutter recognizes an added quote by character pattern rather than its source range. The segment tests cover many boundaries but duplicate lengthy sample strings and do not exercise playback or preview highlights end to end."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 7,
+          "reason": "The tests retain the surrounding JUnit structure and segment helpers. The new builder duplicates the range-shifting work of PlacedWords, the two word-boundary loops repeat long conditions, and the sentence test still names the removed silences."
+        }
+      ],
+      "total": 7.7,
+      "rank": 5
+    }
+  ]
+}

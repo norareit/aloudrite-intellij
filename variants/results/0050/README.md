@@ -68,6 +68,20 @@ Neon each review the work of their own family last. The runs are set up in [`set
 * The code-only reports hold the same judgements as those of Astra, weighed by
   [`scoring-code-only.json`](../../scoring-code-only.json), which leaves out time, tokens, cost and review rounds
 
+### The pilot, `r1`
+
+`r1` was scored by Astra alone, and is not in the results above. In its reports, `sonnet` and `opus` without a version
+are Sonnet 5.5 and Opus 5.5.
+
+| Report | What it is | First |
+| --- | --- | --- |
+| [`r1-astra`](r1-astra.md) | All seven variants | sol and opus-5-6 (8.8) |
+| [`r1-astra-code-only`](r1-astra-code-only.md) | The same scoring, code only | opus-5-6 (9.1) |
+| [`r1-astra-first-five`](r1-astra-first-five.md) | An earlier scoring, before the two 5.6 variants were added | sol (9.5) |
+| [`r1-astra-false-checks`](r1-astra-false-checks.md) | Not valid: the scoring of `r1-astra` before its checks were corrected. Four test runs had failed on a Gradle lock, not on the code | sonnet-5-6 (8.2) |
+
+### Averages
+
 The averages of one scorer come from this command, run at the root of the project:
 
 ```shell

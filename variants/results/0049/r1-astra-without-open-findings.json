@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "unit": "0049-punctuation-in-inline-code-cuts-the-sentence",
+  "set": "variants/set.json",
+  "scoringFile": "variants/scoring.json",
+  "scoring": {
+    "measured": {
+      "time": 1,
+      "review-rounds": 1,
+      "blocking-findings": 1,
+      "checks": 2,
+      "tokens": 1,
+      "cost": 2
+    },
+    "judged": [
+      {
+        "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+        "weight": 4
+      },
+      {
+        "criterion": "The code is easy to read and to change, and its tests are to the point",
+        "weight": 3
+      },
+      {
+        "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+        "weight": 2
+      }
+    ]
+  },
+  "scorer": {
+    "harness": "opencode",
+    "model": "openai/gpt-6.3-astra",
+    "effort": "high"
+  },
+  "checks": "./gradlew test",
+  "usage": ".variants/usage.json",
+  "reweighted": null,
+  "commit": "081d1bd42f38d7e74a944fbbc966a2aed9f61671",
+  "ranking": [
+    {
+      "rank": 1,
+      "total": 9.2,
+      "variants": [
+        "sol"
+      ]
+    },
+    {
+      "rank": 2,
+      "total": 7.7,
+      "variants": [
+        "sonnet"
+      ]
+    },
+    {
+      "rank": 3,
+      "total": 7.4,
+      "variants": [
+        "opus"
+      ]
+    },
+    {
+      "rank": 4,
+      "total": 7.1,
+      "variants": [
+        "neon"
+      ]
+    }
+  ],
+  "recommended": [
+    "sol"
+  ],
+  "without": [
+    {
+      "criterion": "time",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "review-rounds",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "blocking-findings",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "checks",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "tokens",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "cost",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "The code is easy to read and to change, and its tests are to the point",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+      "first": [
+        "sol"
+      ],
+      "differs": false
+    }
+  ],
+  "variants": [
+    {
+      "name": "sonnet",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sonnet",
+      "commit": "9f47b2d5b004bc3fcfdcdc4fa0fd6c82818db058",
+      "scored": true,
+      "reason": null,
+      "letter": "C",
+      "measured": {
+        "time": {
+          "value": 1211,
+          "score": 6
+        },
+        "review-rounds": {
+          "value": 3,
+          "score": 5
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 2.5
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 7336821,
+          "score": 4.3
+        },
+        "cost": {
+          "value": 1.883153,
+          "score": 4
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 10,
+          "reason": "The scan preserves leading whitespace for prose boundaries, masks the rest of each span and measures bytes on the original text. The block walk keeps adjacent code spans together, and tests cover those boundaries as well as all three reported examples across pieces, highlights and caret starts; both documents state the rule."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "The named helpers separate code marking, boundary detection and byte measurement, and the paired caret and highlight tests make the edge cases clear. withCodeAsOneWord builds and copies a StringBuilder even when there are no marks."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "CodeMark, codeWordsOf and the sentence offset loop fit the existing Kotlin patterns, and the tests reuse heard, caretIn and sentencesIn. The new assertion wrappers and shared fixtures in the middle of ReadingSegmentsTest depart slightly from the nearby direct assertions with local Markdown inputs."
+        }
+      ],
+      "total": 7.7,
+      "rank": 2
+    },
+    {
+      "name": "opus",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--opus",
+      "commit": "205e17b08da76dfefb380a565a9a0e74bb6a7951",
+      "scored": true,
+      "reason": null,
+      "letter": "A",
+      "measured": {
+        "time": {
+          "value": 1141,
+          "score": 6.4
+        },
+        "review-rounds": {
+          "value": 2,
+          "score": 6.7
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 3.3
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 4808713,
+          "score": 6.6
+        },
+        "cost": {
+          "value": 2.259003,
+          "score": 3.3
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The marks reach both cuts, all three examples have piece, highlight and caret tests, and both documents state the rule. However, withCodeAsLetters masks even leading spaces, so in Done.`  run` Next. the prose full stop loses the whitespace that previously ended the sentence, contrary to requirement 3."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The named replacement letter and separate scans of masked and original text make the offset and byte rules clear, and the tests isolate each reported cut. The helper copies even unmarked prose, and the long comma example is repeated in several tests."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "CodeMark follows NumberMark's half-open offsets and PlacedWords' existing filter and map style. The tests put piecesIn beside the other helpers and reuse the descriptive JUnit names, sentencesIn, heard and caretIn."
+        }
+      ],
+      "total": 7.4,
+      "rank": 3
+    },
+    {
+      "name": "sol",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sol",
+      "commit": "2f0de70307959deaaf4354923772745bf3f48b44",
+      "scored": true,
+      "reason": null,
+      "letter": "D",
+      "measured": {
+        "time": {
+          "value": 731,
+          "score": 10
+        },
+        "review-rounds": {
+          "value": 1,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 0,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 3183102,
+          "score": 10
+        },
+        "cost": {
+          "value": 0.751754,
+          "score": 10
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The implementation carries marks through joins and selections, covers all nine requested regression outcomes and updates both documents. Filling the entire span with letters also hides leading spaces, so in Done.`  run` Next. the prose full stop no longer ends the sentence as requirement 3 requires."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "CodeMark.within isolates selection clipping, and textWithCodeAsLetters avoids copying plain prose while keeping the original text for byte counts. The tests check exact pieces and tricky closers, though the limit case uses a literal 400 and only ASCII, so it cannot distinguish bytes from characters."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The half-open marks and forEach offset adjustments mirror the number handling, and the tests use the existing descriptive names and caret helpers. The new piecesIn helper and class-level fixtures interrupt the run of tests rather than keeping inputs local like the neighboring examples."
+        }
+      ],
+      "total": 9.2,
+      "rank": 1
+    },
+    {
+      "name": "neon",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--neon",
+      "commit": "e60c7fbd7031da26c653ef159b0705e42970d695",
+      "scored": true,
+      "reason": null,
+      "letter": "B",
+      "measured": {
+        "time": {
+          "value": 1701,
+          "score": 4.3
+        },
+        "review-rounds": {
+          "value": 3,
+          "score": 5
+        },
+        "blocking-findings": {
+          "value": 5,
+          "score": 1.7
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 9143011,
+          "score": 3.5
+        },
+        "cost": {
+          "value": 3.174329,
+          "score": 2.4
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 10,
+          "reason": "Both cuts scan marked code as letters and spaces, preserving prose boundaries before leading spaces while keeping the original text for byte limits and speech. The tests cover all nine requested outcomes, selections, list items and surrounding punctuation, and both documents explain the rule."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The masking helper explains why spaces survive, and the caret and highlight tests demonstrate that distinction. The long inline expressions for marking code and checking clause length are harder to scan, and the limit test checks the first piece's size and ending but not the exact text of both pieces."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The range type, block-offset loop and JUnit assertions closely follow the neighboring number marks and sentence tests. The multi-step Code branch stands out among the direct expressions for other inline nodes."
+        }
+      ],
+      "total": 7.1,
+      "rank": 4
+    }
+  ]
+}

@@ -1,0 +1,1284 @@
+{
+  "version": 1,
+  "unit": "0049-punctuation-in-inline-code-cuts-the-sentence",
+  "set": "variants/set-3.json",
+  "scoringFile": "variants/scoring.json",
+  "scoring": {
+    "measured": {
+      "time": 1,
+      "review-rounds": 1,
+      "blocking-findings": 0,
+      "open-findings": 2,
+      "checks": 2,
+      "tokens": 1,
+      "cost": 1
+    },
+    "judged": [
+      {
+        "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+        "weight": 4
+      },
+      {
+        "criterion": "The code is easy to read and to change, and its tests are to the point",
+        "weight": 3
+      },
+      {
+        "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+        "weight": 2
+      }
+    ]
+  },
+  "scorer": {
+    "harness": "opencode",
+    "model": "openai/gpt-6.3-astra",
+    "effort": "high"
+  },
+  "checks": "./gradlew test",
+  "usage": ".variants/usage.json",
+  "reweighted": null,
+  "commit": "6d32143ceed4a1ad1865b775553756717efd71f2",
+  "ranking": [
+    {
+      "rank": 1,
+      "total": 9,
+      "variants": [
+        "sol-3",
+        "neon-junie-3"
+      ]
+    },
+    {
+      "rank": 3,
+      "total": 8.8,
+      "variants": [
+        "sonnet-3"
+      ]
+    },
+    {
+      "rank": 4,
+      "total": 8.7,
+      "variants": [
+        "neon-agy-3"
+      ]
+    },
+    {
+      "rank": 5,
+      "total": 8.5,
+      "variants": [
+        "opus-3"
+      ]
+    }
+  ],
+  "recommended": [
+    "sol-3",
+    "neon-junie-3"
+  ],
+  "without": [
+    {
+      "criterion": "time",
+      "first": [
+        "neon-junie-3"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "review-rounds",
+      "first": [
+        "neon-junie-3"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "open-findings",
+      "first": [
+        "sol-3"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "checks",
+      "first": [
+        "sol-3",
+        "neon-junie-3"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "tokens",
+      "first": [
+        "sol-3",
+        "neon-junie-3"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "cost",
+      "first": [
+        "neon-junie-3"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+      "first": [
+        "sol-3"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "The code is easy to read and to change, and its tests are to the point",
+      "first": [
+        "sol-3",
+        "neon-junie-3"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+      "first": [
+        "neon-junie-3"
+      ],
+      "differs": true
+    }
+  ],
+  "cases": [
+    {
+      "text": "Masking the leading whitespace of an inline span, including a span consisting entirely of whitespace, can erase the sentence break at a preceding prose period.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-3",
+          "review": "review-2026-12-19T192434Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "neon-agy-3",
+          "review": "review-2026-12-19T192500Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T192737Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sol-3",
+          "review": "review-2026-12-19T194031Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "sonnet-3",
+          "review": "review-2026-12-19T192504Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "The loop finds whitespace in the original text, and withCodeAsLetters leaves all whitespace intact. Both forms after Done. have regression tests."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "withCodeAsAWord starts filling at the first non-whitespace character or at mark.end, preserving both kinds of leading space."
+        },
+        "sol-3": {
+          "verdict": "present",
+          "reason": "codeWordsOf exempts blank spans, but textWithCodeAsLetters still overwrites the initial space of a nonblank span. In Open `README.md`.` Then` go. the scanner misses the outside period."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "CODE_WHITE_SPACE remains visible to isWhitespace even when the entire code span is whitespace."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "The scanner recognizes MASKED_CODE_WHITESPACE as whitespace. Both caret and highlight tests cover leading and blank spans after the period."
+        }
+      }
+    },
+    {
+      "text": "Piece and highlight assertions for the three observed examples share tests, so a failed piece assertion can prevent the sentence assertion from running.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-3",
+          "review": "review-2026-12-19T192434Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "ReadingSegmentsTest checks pieces and sentences in separate annotated methods for all three fixtures."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "ReadingSegmentsTest has six separate tests, including independent EndsNoPiece and EndsNoSentence tests for the full stop."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "The three shared fixtures are each used by two independent tests for pieces and highlighted sentences."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "Each example has an IsOnePiece test and a separate DoesNotEndTheSentence test."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "The question mark, full stop and commas each have distinct piece and sentence test methods."
+        }
+      }
+    },
+    {
+      "text": "The word join and the block join implement the same translation of both code-mark endpoints independently.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-3",
+          "review": "review-2026-12-19T192434Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "neon-agy-3",
+          "review": "review-2026-12-19T192500Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T192737Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sonnet-3",
+          "review": "review-2026-12-19T192504Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "Only shiftedBy computes the two new endpoints for the word and block joins."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "CodeMark.shiftedBy adds the character count to both endpoints for both joins."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "The internal CodeMark.shiftedBy operation is used for both concatenating words and joining a block."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The two callers supply text.length and passed to the same shiftedBy operation."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "PlacedWords.plus and sentenceStartsOf both call CodeMark.shiftedBy with their respective prefix lengths."
+        }
+      }
+    },
+    {
+      "text": "The numbered-item tests do not detect a missing code-mark shift when PlacedWords.plus prefixes the code with the item number.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-3",
+          "review": "review-2026-12-19T215035Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        },
+        {
+          "variant": "sol-3",
+          "review": "review-2026-12-19T192551Z-anthropic-claude-opus-5-5.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sonnet-3",
+          "review": "review-2026-12-19T194917Z-anthropic-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "theMarkOfInlineCodeThatStartsANumberedItemFollowsTheNumber requires 1, a b? c as one piece, exposing an unshifted mark."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "The added foo? b example puts the question mark beyond an unshifted six-character mark and checks both the intact piece and sentence."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "The a b? c test requires the whole first piece and sentence. Without the shift, the question mark at offset 6 falls outside [0,6)."
+        },
+        "neon-junie-3": {
+          "verdict": "present",
+          "reason": "The numbered-item test uses foo? bar, whose question mark at offset 6 remains masked even if the eight-character mark starts at zero."
+        },
+        "neon-agy-3": {
+          "verdict": "present",
+          "reason": "The only numbered example uses foo? bar. In 1, foo? bar the unshifted range [0,8) still masks the question mark and following space."
+        }
+      }
+    },
+    {
+      "text": "No regression test exercises a code span containing only whitespace, leaving the mask's handling of a span with no first word untested.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-3",
+          "review": "review-2026-12-19T215035Z-anthropic-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "aFullStopBeforeInlineCodeOfOneSpaceStillEndsTheSentence checks the two ranges for Done.` `Next."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "Wait.` `Then go. exercises the mark.end fallback and must produce two highlighted sentences."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "The blank-span highlight and caret tests exercise the isBlank branch of codeWordsOf after a prose period."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "Separate tests cover a single ordinary space and a single nonbreaking space between line breaks. The mask has no first-word fallback."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "The withBlankCode fixture checks both the caret start and the highlight after a span of three spaces."
+        }
+      }
+    },
+    {
+      "text": "New lines in TextPieces.kt exceed the configured 120-character width.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-3",
+          "review": "review-2026-12-19T215035Z-anthropic-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "present",
+          "reason": "The clause condition combining cutsAtClauses, endsAClause and isLongEnough at E.diff:598 is 123 characters without the diff prefix."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "The new signatures, comments and clause condition in TextPieces.kt are wrapped within 120 characters."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "The clause check spans two lines and no TextPieces.kt addition exceeds 120 characters."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The new TextPieces.kt lines fit the width, including the call to endsALongEnoughClause."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "No added TextPieces.kt line exceeds 120 characters; the longer additions are in tests."
+        }
+      }
+    },
+    {
+      "text": "Inline code duplicates the construction and source mapping of a placed Markdown literal instead of reusing wordsOf.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-agy-3",
+          "review": "review-2026-12-19T192500Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "wordsOfCode calls wordsOf(code.literal, code) rather than rebuilding the source offsets."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "The Code branch copies the result of wordsOf and supplies only the code list."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "codeWordsOf first calls wordsOf for the literal, including for blank spans."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The Code branch uses wordsOf and adds the mark in a copy of the placed words."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "codeWordsOf delegates offsets and block placement to wordsOf before adding a mark."
+        }
+      }
+    },
+    {
+      "text": "Invalid code marks are not validated against their text at the cutting boundary, leaving malformed ranges to be clipped, ignored or handled by low-level indexing operations.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-agy-3",
+          "review": "review-2026-12-19T192500Z-openai-gpt-6.2-sol.md",
+          "label": "C3"
+        },
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T192737Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "present",
+          "reason": "The unchecked start until end loop silently skips inverted marks and relies on array indexing for out-of-bounds positions."
+        },
+        "opus-3": {
+          "verdict": "present",
+          "reason": "CodeMark has no invariant checks. For an inverted in-bounds range, firstOrNull falls back to mark.end and fill silently writes an empty interval."
+        },
+        "sol-3": {
+          "verdict": "present",
+          "reason": "Neither CodeMark nor the cutter checks the range against the input. CharArray.fill can throw on invalid bounds, but there is no boundary check identifying the offending code mark and text."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "CodeMark requires start in 0..end, and maskedForCuts rejects any end beyond the text before masking. Selection clipping is separate."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "CodeMark requires a nonnegative start strictly before the end. maskedForCuts rejects ends past text.length with the mark and text length in the error."
+        }
+      }
+    },
+    {
+      "text": "A whitespace-only inline span between two soft line breaks can let the scanner count them as a blank line and split a sentence without a prose terminator.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-agy-3",
+          "review": "review-2026-12-19T193208Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T193615Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "present",
+          "reason": "The scanner takes the whitespace run from text itself. It preserves U+00A0, but the ordinary-space version still supplies a blank line to holdsABlankLine."
+        },
+        "opus-3": {
+          "verdict": "present",
+          "reason": "The mask leaves an all-space span untouched and holdsABlankLine receives the original substring. U+00A0 survives, but a code span of one ordinary space still leaves newline, space, newline."
+        },
+        "sol-3": {
+          "verdict": "present",
+          "reason": "codeWordsOf leaves blank spans unmarked. Although U+00A0 is not normalized, a span of one ASCII space passes straight through to holdsABlankLine between the two newlines."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The blank-line check uses the masked copy with CODE_WHITE_SPACE. The tests require one sentence for spans of either U+00A0 or an ordinary space between soft breaks."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "All marked whitespace becomes U+00A0 in the substring passed to holdsABlankLine, interrupting the blank-line match even for ordinary spaces."
+        }
+      }
+    },
+    {
+      "text": "The plan still describes the initial all-letter mask and omits the later regression coverage and direct cutter tests from its account of the work.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-agy-3",
+          "review": "review-2026-12-19T193208Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T193615Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "not-judged",
+          "reason": "No plan text is supplied to compare with the whitespace handling and cutter tests."
+        },
+        "opus-3": {
+          "verdict": "not-judged",
+          "reason": "The mask and tests are visible, but the final plan's approach and file list are excluded."
+        },
+        "sol-3": {
+          "verdict": "not-judged",
+          "reason": "The diff does not show how the plan describes the blank-span exception or its tests."
+        },
+        "neon-junie-3": {
+          "verdict": "not-judged",
+          "reason": "The plan is unavailable for comparison with the changed masking logic and tests."
+        },
+        "neon-agy-3": {
+          "verdict": "not-judged",
+          "reason": "The diff shows TextPiecesTest, not whether the plan now lists it or describes the whitespace mask."
+        }
+      }
+    },
+    {
+      "text": "The plan attributes the revised masking and validation approach to an earlier experiment on a different implementation and omits requirement references from added tasks.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-agy-3",
+          "review": "review-2026-12-19T193754Z-anthropic-claude-opus-5-5.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "not-judged",
+          "reason": "The diff contains neither the plan's historical claims nor its requirement links."
+        },
+        "opus-3": {
+          "verdict": "not-judged",
+          "reason": "The experiment description and task references are not in the diff."
+        },
+        "sol-3": {
+          "verdict": "not-judged",
+          "reason": "The material excludes the plan and the history of the initial experiment."
+        },
+        "neon-junie-3": {
+          "verdict": "not-judged",
+          "reason": "The final mask cannot establish what the plan claims was tried earlier or how its tasks are labeled."
+        },
+        "neon-agy-3": {
+          "verdict": "not-judged",
+          "reason": "Neither the plan's account of the trial nor the trial tree is supplied."
+        }
+      }
+    },
+    {
+      "text": "The record omits the required pre-fix regression run or explanation for accepted review repairs.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T193615Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "not-judged",
+          "reason": "The supplied tests do not establish which regression runs the implementer logged."
+        },
+        "opus-3": {
+          "verdict": "not-judged",
+          "reason": "The test additions do not show what was recorded about their pre-fix runs."
+        },
+        "sol-3": {
+          "verdict": "not-judged",
+          "reason": "The diff does not include the repair log in record.md."
+        },
+        "neon-junie-3": {
+          "verdict": "not-judged",
+          "reason": "The final record is unavailable, so neither the run entry nor a reason for omitting it can be checked."
+        },
+        "neon-agy-3": {
+          "verdict": "not-judged",
+          "reason": "The unit record and its regression entries are excluded."
+        }
+      }
+    },
+    {
+      "text": "The code mask uses a one-character variable name for its character index.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T193615Z-openai-gpt-6.2-sol.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "withCodeAsLetters names the character position index."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "The mask uses mark, wordStart and the implicit lambda argument it, not a one-character variable."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "The loop uses mark and delegates character replacement to fill without a one-character index."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "maskedForCuts iterates with for (index in mark.start until mark.end)."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "The inner masking loop names the position index."
+        }
+      }
+    },
+    {
+      "text": "A repair commit combines a behavior-preserving offset refactoring with changes to whitespace handling and range rejection.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T193615Z-openai-gpt-6.2-sol.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "not-judged",
+          "reason": "The cumulative patch does not identify which changes were committed together."
+        },
+        "opus-3": {
+          "verdict": "not-judged",
+          "reason": "The aggregate diff cannot show which edits accompanied the extraction of shiftedBy."
+        },
+        "sol-3": {
+          "verdict": "not-judged",
+          "reason": "The final sources do not show whether a refactoring shared a commit with a behavior change."
+        },
+        "neon-junie-3": {
+          "verdict": "not-judged",
+          "reason": "No individual repair commit or recorded exception is included in the diff."
+        },
+        "neon-agy-3": {
+          "verdict": "not-judged",
+          "reason": "The diff contains the final refactoring and behavior, not their commit boundaries."
+        }
+      }
+    },
+    {
+      "text": "The documentation commit leaves the README unwrapped while rewrapping unrelated guide content beyond the plan, without a recorded exception.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T215106Z-anthropic-claude-opus-5-5.md",
+          "label": "P3"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "not-judged",
+          "reason": "The README and emoji entry both have reflow hunks, but the plan, commit sequence and record needed to assess the reported process violation are missing."
+        },
+        "opus-3": {
+          "verdict": "not-judged",
+          "reason": "Both the README and the emoji entry show wrapping changes, but the commit, planned scope and wrap decisions are not supplied."
+        },
+        "sol-3": {
+          "verdict": "not-judged",
+          "reason": "The two documentation hunks do not show the pre-commit wrapping procedure, plan or recorded decisions."
+        },
+        "neon-junie-3": {
+          "verdict": "not-judged",
+          "reason": "Only the inline-code guide entry changes in the final diff. The documentation commit and record of any exception for the README are excluded."
+        },
+        "neon-agy-3": {
+          "verdict": "not-judged",
+          "reason": "The final document edits are local. The diff cannot establish the wrapping step or any recorded exception for pre-existing lines."
+        }
+      }
+    },
+    {
+      "text": "The Markdown placement code guards against an empty inline code literal that the parser cannot produce.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T215106Z-anthropic-claude-opus-5-5.md",
+          "label": "C5"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "wordsOfCode always adds CodeMark(0, code.literal.length)."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "The Code branch adds a mark spanning inline.literal.length unconditionally."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "isBlank handles real, nonempty whitespace-only spans, as exercised by the blank-span tests. It is not an empty-only guard."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The result of wordsOf is marked directly, with no empty-literal condition."
+        },
+        "neon-agy-3": {
+          "verdict": "present",
+          "reason": "codeWordsOf checks text.isEmpty() and returns unmarked words for that unreachable parser case."
+        }
+      }
+    },
+    {
+      "text": "The code does not explain why a nonbreaking space is needed to preserve prose breaks without bridging a blank line.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T215106Z-anthropic-claude-opus-5-5.md",
+          "label": "C6"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "not-applicable",
+          "reason": "The mask changes only non-whitespace characters and introduces no whitespace substitute."
+        },
+        "opus-3": {
+          "verdict": "not-applicable",
+          "reason": "The mask retains original leading whitespace rather than substituting a nonbreaking space."
+        },
+        "sol-3": {
+          "verdict": "not-applicable",
+          "reason": "Marked ranges are filled with letters; there is no nonbreaking-space placeholder."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The CODE_WHITE_SPACE comment explains the different treatment of U+00A0 by isWhitespace and holdsABlankLine."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "The comment on MASKED_CODE_WHITESPACE explains both recognition after outside punctuation and resetting holdsABlankLine."
+        }
+      }
+    },
+    {
+      "text": "The sentence scanner takes on mark validation or the combined clause-end and byte-threshold decision instead of keeping that work in dedicated helpers.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T215106Z-anthropic-claude-opus-5-5.md",
+          "label": "C7"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "present",
+          "reason": "The loop combines endsAClause and isLongEnough on different strings in a single long condition where the combined clause helper used to be."
+        },
+        "opus-3": {
+          "verdict": "present",
+          "reason": "The loop now combines endsAClause on searched with isLongEnough on text. The individual operations are named, but their combined decision moved out of endsALongEnoughClause."
+        },
+        "sol-3": {
+          "verdict": "present",
+          "reason": "The scan loop now tests endsAClause and compares utf8Length with MINIMUM_CLAUSE_BYTES directly instead of delegating the combined test."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "maskedForCuts validates the ranges, and endsALongEnoughClause takes both texts and encapsulates the punctuation and byte checks."
+        },
+        "neon-agy-3": {
+          "verdict": "present",
+          "reason": "Validation is in maskedForCuts, but the scanner itself combines endsAClause with a raw utf8Length comparison to MINIMUM_CLAUSE_BYTES."
+        }
+      }
+    },
+    {
+      "text": "The plan wrongly attributes the search for cut positions to the masking helper rather than the sentence and block scanner.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "neon-junie-3",
+          "review": "review-2026-12-19T215648Z-anthropic-claude-opus-5-5.md",
+          "label": "P4"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "not-judged",
+          "reason": "The final plan is unavailable to check which function it says finds the cuts."
+        },
+        "opus-3": {
+          "verdict": "not-judged",
+          "reason": "The implementation shows the two functions but not the plan's description of their roles."
+        },
+        "sol-3": {
+          "verdict": "not-judged",
+          "reason": "The plan's account of textWithCodeAsLetters and its caller is not visible."
+        },
+        "neon-junie-3": {
+          "verdict": "not-judged",
+          "reason": "The diff shows which function scans the copy but excludes the disputed wording in plan.md."
+        },
+        "neon-agy-3": {
+          "verdict": "not-judged",
+          "reason": "The plan passage describing maskedForCuts is not supplied."
+        }
+      }
+    },
+    {
+      "text": "Rewritten comments lose the guarantees that sentences are not cut at clauses and that a word slice excludes its end offset.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol-3",
+          "review": "review-2026-12-19T192551Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "The old no-clause wording is intact, and the slice comment preserves both range endpoints' meaning."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "The sentencesOf comment retains 'not at a clause' and slice retains 'up to and not including end'."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "sentencesOf explicitly says it does not cut at a clause, and slice explicitly excludes end."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The new comments still specify no clause cut and an exclusive slice end."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "Both the clause exclusion and the half-open slice description remain in the expanded comments."
+        }
+      }
+    },
+    {
+      "text": "Caret lookup stops at successive pauses between adjacent inline code spans and starts too late, even though the highlight covers the whole sentence.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sol-3",
+          "review": "review-2026-12-19T194031Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "present",
+          "reason": "The diff preserves both pauses around each span and changes neither the one-silence block traversal nor the caret path before the join."
+        },
+        "opus-3": {
+          "verdict": "present",
+          "reason": "Each Code node still adds two surrounding pauses. Only sentenceStartsOf changes in Sentences.kt, leaving the original single-pause limit in partsOfTheBlock."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "lastWordsInDirection skips any run of PlacedSilence and checks the next block ID. The adjacent-span test requires a caret in wait to start at Call."
+        },
+        "neon-junie-3": {
+          "verdict": "present",
+          "reason": "The only block-related edit adds marks to already collected words. The original walk still requires words immediately beyond a single silence."
+        },
+        "neon-agy-3": {
+          "verdict": "present",
+          "reason": "The Code branch keeps both pauses and the block walk is unchanged. Shifting marks in sentenceStartsOf cannot recover the words excluded by two consecutive pauses."
+        }
+      }
+    },
+    {
+      "text": "The masking helper allocates a full copy for ordinary prose even when there are no code marks.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-3",
+          "review": "review-2026-12-19T192504Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "withCodeAsLetters bypasses the character array and string construction for unmarked text."
+        },
+        "opus-3": {
+          "verdict": "present",
+          "reason": "withCodeAsAWord always calls text.toCharArray() and String(characters), even when the mark loop is empty."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "textWithCodeAsLetters immediately returns the input string when code.isEmpty()."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "The empty-list return precedes text.toCharArray() in maskedForCuts."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "maskedForCuts returns text for an empty list before creating the array."
+        }
+      }
+    },
+    {
+      "text": "A helper name suggests that code becomes one word although internal whitespace survives, and the scan obscures that whitespace positions have not changed.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-3",
+          "review": "review-2026-12-19T193908Z-google-gemini-4-neon.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "The helper is named withCodeAsLetters and the loop reads whitespace from text, using searched for punctuation."
+        },
+        "opus-3": {
+          "verdict": "absent",
+          "reason": "withCodeAsAWord really does replace every character from the first non-space through the end, including internal spaces. The scanner needs that copy."
+        },
+        "sol-3": {
+          "verdict": "absent",
+          "reason": "textWithCodeAsLetters fills whole marked ranges with letters, so the whitespace positions in the copy can genuinely differ."
+        },
+        "neon-junie-3": {
+          "verdict": "absent",
+          "reason": "maskedForCuts is named for its purpose and the CODE_WHITE_SPACE comment explains why the scanner uses the copy."
+        },
+        "neon-agy-3": {
+          "verdict": "absent",
+          "reason": "maskedForCuts makes no one-word claim and documents the whitespace substitution used for blank-line detection."
+        }
+      }
+    },
+    {
+      "text": "No test distinguishes measuring clause length in the original UTF-8 text from measuring it in the masked copy.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-3",
+          "review": "review-2026-12-19T194917Z-anthropic-claude-opus-5-5.md",
+          "label": "C5"
+        }
+      ],
+      "verdicts": {
+        "sonnet-3": {
+          "verdict": "absent",
+          "reason": "TextPiecesTest marks forty é characters before an outside comma and expects a split. The original exceeds 60 bytes while the letter mask does not."
+        },
+        "opus-3": {
+          "verdict": "present",
+          "reason": "The long-code tests use ASCII with commas inside the mark. None tests isLongEnough with multibyte marked text before an outside clause end."
+        },
+        "sol-3": {
+          "verdict": "present",
+          "reason": "The comma and byte-limit fixtures use ASCII, and no direct test puts an outside comma after multibyte code in the same piece."
+        },
+        "neon-junie-3": {
+          "verdict": "present",
+          "reason": "endsALongEnoughClause receives both strings, but the new cutter tests cover range validation, not a byte threshold that distinguishes them."
+        },
+        "neon-agy-3": {
+          "verdict": "present",
+          "reason": "The direct cutter tests reject invalid ranges only. No valid marked clause makes utf8Length differ across the threshold depending on the string measured."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "sonnet-3",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sonnet-3",
+      "commit": "31d630e2db172ab3e36f62b782f19cec173f903f",
+      "scored": true,
+      "reason": null,
+      "letter": "E",
+      "measured": {
+        "time": {
+          "value": 2502,
+          "score": 8.2
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 12876836,
+          "score": 9.8
+        },
+        "cost": {
+          "value": 5.199326,
+          "score": 9.5
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The punctuation mask, original-byte calculation, nine regression checks and documentation address the reported cases. The whitespace scan and holdsABlankLine still use unmodified text, so a space-only code span between two soft line breaks can still turn Alpha\n` `\nBeta. into two sentences."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "The masking helper has a plain-text fast path, and the test using forty accented letters directly distinguishes UTF-8 bytes from placeholder length. The long comma argument list is still duplicated across the shared fixture, expected piece and caret test."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The half-open marks, filter/map slicing and descriptive tests fit the surrounding Kotlin. The new TextPiecesTest case comes after the private checking helper rather than keeping the tests together before that helper."
+        }
+      ],
+      "total": 8.8,
+      "rank": 3
+    },
+    {
+      "name": "opus-3",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--opus-3",
+      "commit": "6af65e05f6727fd18f411612e2c72db4860b408e",
+      "scored": true,
+      "reason": null,
+      "letter": "A",
+      "measured": {
+        "time": {
+          "value": 2571,
+          "score": 8
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 4,
+          "score": 6
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 12587251,
+          "score": 10
+        },
+        "cost": {
+          "value": 8.724672,
+          "score": 5.6
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The marks reach both cuts, the tests cover all nine requested outcomes, and both documents state the rule. But withCodeAsAWord leaves a space-only span untouched, so in Alpha\n` `\nBeta. the joined text still presents a blank line to holdsABlankLine and can split one sentence."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "Separating the searched text from the original makes the byte calculation easy to follow, and the caret tests use an introduction to rule out a whole-file fallback. The masking helper unnecessarily copies even plain prose, and the two numbered-item tests repeat much of the same setup and checking."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "CodeMark follows NumberMark's half-open offsets and the existing filter/map style in slice. The new tests use the surrounding descriptive JUnit names, heard and caretIn helpers, and source-range assertions through sentencesIn."
+        }
+      ],
+      "total": 8.5,
+      "rank": 5
+    },
+    {
+      "name": "sol-3",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sol-3",
+      "commit": "081d0218d6bc029a77a5c3eddfa40ed0a9338c10",
+      "scored": true,
+      "reason": null,
+      "letter": "D",
+      "measured": {
+        "time": {
+          "value": 2051,
+          "score": 10
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 14110886,
+          "score": 8.9
+        },
+        "cost": {
+          "value": 4.914895,
+          "score": 10
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The change covers the requested cuts, tests and documentation and handles consecutive pauses for caret lookup. But textWithCodeAsLetters masks the leading space of nonblank code too, so in Open `README.md`.` Then` go. the outside full stop loses its following whitespace and no longer ends the sentence."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "The shared fixtures keep the nine regression checks concise, and the adjacent-span and closer-only cases test distinct failure modes. The blank-span exception in codeWordsOf puts part of the whitespace policy in Markdown conversion and the rest in the cutting helper, making their interaction harder to change."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "CodeMark follows the existing half-open mark model, and lastWordsInDirection retains the use of local helpers for block traversal. The tests sit beside related cases and use the existing caret, selection and highlight helpers with descriptive names."
+        }
+      ],
+      "total": 9,
+      "rank": 1
+    },
+    {
+      "name": "neon-junie-3",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--neon-junie-3",
+      "commit": "b6625028c04ea4b4b266fbab2e8559fbcebdcde3",
+      "scored": true,
+      "reason": null,
+      "letter": "C",
+      "measured": {
+        "time": {
+          "value": 2931,
+          "score": 7
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 8,
+          "score": 3.3
+        },
+        "open-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 13946716,
+          "score": 9
+        },
+        "cost": {
+          "value": 7.911592,
+          "score": 6.2
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The shared scan protects punctuation and closers, keeps prose boundaries and measures original bytes, with all requested regressions and documentation present. Consecutive Code nodes still produce back-to-back silences, and the sentence fix works only within the block parts already supplied to it, leaving the caret path across those pauses uncovered."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "The clause helper keeps the distinction between scanned punctuation and actual byte length explicit, and separate tests isolate leading spaces, blank lines and closing marks. The long argument list is repeated in several tests, and maskedForCuts walks the marks separately for validation and replacement."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The change extends the existing mark and block-offset patterns and keeps the descriptive JUnit cases in the corresponding test classes. The boolean whitespace assertion uses assertEquals(true, ...) instead of the assertTrue style available in the surrounding test suite."
+        }
+      ],
+      "total": 9,
+      "rank": 1
+    },
+    {
+      "name": "neon-agy-3",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--neon-agy-3",
+      "commit": "19ea6e6b2f42fd2cb8d086ecaa7b8c433f80219a",
+      "scored": true,
+      "reason": null,
+      "letter": "B",
+      "measured": {
+        "time": {
+          "value": 2152,
+          "score": 9.5
+        },
+        "review-rounds": {
+          "value": 6,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 5,
+          "score": 5
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 17037198,
+          "score": 7.4
+        },
+        "cost": {
+          "value": 6.717491,
+          "score": 7.3
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "Both cuts use the marks, preserve original bytes and handle leading white space, and the three examples and both documentation changes are covered. Each Code still contributes a pause on both sides, and the change to sentenceStartsOf only acts on already collected block parts, leaving caret continuity across adjacent spans with consecutive pauses unaddressed."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The mask explains why a non-breaking space preserves an outside sentence end without creating a blank line, and the tests check both effects. The long comma example is copied repeatedly in inputs and expectations, and three assertions exercise the same out-of-bounds check through forwarding functions."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "CodeMark sits alongside NumberMark, the offset accumulation uses the existing passed loop, and the tests reuse the established segment and caret helpers. The whitespace check uses assertEquals(true, ...) rather than the direct JUnit assertTrue idiom visible in the test suite."
+        }
+      ],
+      "total": 8.7,
+      "rank": 4
+    }
+  ]
+}
