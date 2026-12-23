@@ -1,0 +1,31 @@
+{
+  "scorer": {
+    "harness": "claude",
+    "model": "claude-fable-5-2",
+    "effort": "high"
+  },
+  "checks": "./gradlew test",
+  "measured": {
+    "time": 1,
+    "review-rounds": 1,
+    "blocking-findings": 0,
+    "open-findings": 2,
+    "checks": 2,
+    "tokens": 1,
+    "cost": 1
+  },
+  "judged": [
+    {
+      "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+      "weight": 4
+    },
+    {
+      "criterion": "The code is easy to read and to change, and its tests are to the point",
+      "weight": 3
+    },
+    {
+      "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "variants": [
+    {
+      "name": "sol-r4",
+      "lane": "lane1",
+      "command": "npx agentrite orchestrate {unit} --definition variants/build-opus-neon-sol.json --skip-permissions --role implementer-1=opencode/openai/gpt-6.2-sol,medium --role implementer-2=opencode/openai/gpt-6.2-sol,medium --role implementer-3=opencode/openai/gpt-6.2-sol,medium --role reviewer-neon=junie/gemini-4-neon,high"
+    },
+    {
+      "name": "sonnet-5-5-r4",
+      "lane": "lane2",
+      "command": "npx agentrite orchestrate {unit} --definition variants/build-sol-neon-opus.json --skip-permissions --role implementer-1=claude/claude-sonnet-5-5,medium --role implementer-2=claude/claude-sonnet-5-5,medium --role implementer-3=claude/claude-sonnet-5-5,medium --role reviewer-neon=junie/gemini-4-neon,high"
+    },
+    {
+      "name": "sonnet-5-6-r4",
+      "lane": "lane3",
+      "command": "npx agentrite orchestrate {unit} --definition variants/build-sol-neon-opus.json --skip-permissions --role implementer-1=claude/claude-sonnet-5-6,medium --role implementer-2=claude/claude-sonnet-5-6,medium --role implementer-3=claude/claude-sonnet-5-6,medium --role reviewer-neon=junie/gemini-4-neon,high"
+    },
+    {
+      "name": "opus-5-5-r4",
+      "lane": "lane1",
+      "command": "npx agentrite orchestrate {unit} --definition variants/build-sol-neon-opus.json --skip-permissions --role implementer-1=claude/claude-opus-5-5,medium --role implementer-2=claude/claude-opus-5-5,medium --role implementer-3=claude/claude-opus-5-5,medium --role reviewer-neon=junie/gemini-4-neon,high"
+    },
+    {
+      "name": "opus-5-6-r4",
+      "lane": "lane2",
+      "command": "npx agentrite orchestrate {unit} --definition variants/build-sol-neon-opus.json --skip-permissions --role implementer-1=claude/claude-opus-5-6,medium --role implementer-2=claude/claude-opus-5-6,medium --role implementer-3=claude/claude-opus-5-6,medium --role reviewer-neon=junie/gemini-4-neon,high"
+    },
+    {
+      "name": "neon-junie-r4",
+      "lane": "lane3",
+      "command": "npx agentrite orchestrate {unit} --definition variants/build-sol-opus-neon.json --skip-permissions --role implementer-1=junie/gemini-4-neon,medium --role implementer-2=junie/gemini-4-neon,medium --role implementer-3=junie/gemini-4-neon,medium --role reviewer-neon=junie/gemini-4-neon,high"
+    },
+    {
+      "name": "neon-agy-r4",
+      "lane": "lane1",
+      "command": "npx agentrite orchestrate {unit} --definition variants/build-sol-opus-neon.json --skip-permissions --role implementer-1=agy/gemini-4-neon,medium --role implementer-2=agy/gemini-4-neon,medium --role implementer-3=agy/gemini-4-neon,medium --role reviewer-neon=junie/gemini-4-neon,high"
+    }
+  ]
+}
