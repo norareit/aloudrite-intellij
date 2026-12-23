@@ -17,7 +17,8 @@ The units implemented since the tag of 1.1.0, both of which change the plugin ar
 | 0054 The word after a spoken symbol comes early | Yes | Yes, with the crash it prevents as an item of its own |
 
 What else was committed since that tag, outside these units, changes nothing in the archive: an instruction for agents,
-the memory of the sandbox, and the sets and results of the variants. The libraries in the archive are those of 1.1.0, so
+the memory of the sandbox, the sets and results of the variants with the script that averages their scores, and the
+amendment of unit 0052 that logs the publication of 1.1.0. The libraries in the archive are those of 1.1.0, so
 the release needs no source archives of its own.
 
 The task sets the version of the plugin and of its module `core` to 1.1.1, in the one place of the build that holds it,
@@ -28,7 +29,7 @@ and adds the section of 1.1.1 to the changelog, above that of 1.1.0:
 > ### Fixed
 >
 > - The highlight of the word being read no longer runs ahead of the voice after code, paths, numbers, symbols and
->   names that are spelled out, such as `API`.
+>   names that are spelled out, such as `APP`.
 > - A symbol that stands alone, as in `a + b`, no longer makes the highlight less precise for the whole sentence.
 > - A very long run of single letters with dots, such as `A.B.C.` and so on for some ninety letters, no longer crashes
 >   the IDE.
@@ -68,4 +69,9 @@ of the publishing guide once the task is implemented and merged.
   build on that commit, and trials of the three claims of the changelog in a copy of the tree. Did not run
   `verifyPlugin`, `signPlugin` or `checkModelSources`, and did not verify the highlight or the change notes in a running
   IDE, or anything on macOS
+- 2026-12-23T16:11:21Z [human] agreed to fix `S1` and `S2` of the review of `d1b9935`: the example in the changelog and
+  in the text quoted above becomes `APP`, and the paragraph on the other commits names the two that it left out
+- 2026-12-23T16:11:22Z [Claude Code, anthropic/claude-opus-5-6] as the implementer, regression run of `S1` and `S2`:
+  none, as both are settled in the text of the changelog and of the record, and no test can tell which example is true.
+  The reviewer measured that 1.1.0 already placed the words after "API" right, and not those after "APP"
 

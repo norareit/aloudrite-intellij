@@ -7,7 +7,7 @@ What is new in each version of the AloudRite plugin, the newest first.
 ### Fixed
 
 - The highlight of the word being read no longer runs ahead of the voice after code, paths, numbers, symbols and
-  names that are spelled out, such as `API`.
+  names that are spelled out, such as `APP`.
 - A symbol that stands alone, as in `a + b`, no longer makes the highlight less precise for the whole sentence.
 - A very long run of single letters with dots, such as `A.B.C.` and so on for some ninety letters, no longer crashes
   the IDE.
