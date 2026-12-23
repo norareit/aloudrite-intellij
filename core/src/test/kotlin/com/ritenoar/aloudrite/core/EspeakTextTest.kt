@@ -17,7 +17,7 @@ class EspeakTextTest {
     @Test
     fun leavesExactlyTwentyWholeAndPreservesEveryCharacterAtTheCuts() {
         val dottedLetter = "𝐀."
-        val first = "Start with " + dottedLetter.repeat(20) + "\u00A0"
+        val first = dottedLetter.repeat(20) + "\u00A0"
         val second = dottedLetter.repeat(20) + "\t"
         val last = dottedLetter + " and stop."
 
