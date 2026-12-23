@@ -11,7 +11,7 @@ val archiveSizeLimitInBytes = 30_000_000L
 
 allprojects {
     group = "com.ritenoar"
-    version = "1.1.0"
+    version = "1.1.1"
 
     repositories {
         mavenCentral()
