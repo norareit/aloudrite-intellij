@@ -61,7 +61,7 @@ object EspeakPhonemes {
     }
 }
 
-private fun textForEspeak(text: String): List<String> {
+internal fun textForEspeak(text: String): List<String> {
     val parts = mutableListOf<String>()
     var partStart = 0
     var previousLetterEnd = 0
