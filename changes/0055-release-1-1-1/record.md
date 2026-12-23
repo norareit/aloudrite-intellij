@@ -1,6 +1,6 @@
 ---
 kind: task
-status: draft
+status: approved
 timestamp: 2026-12-23T13:06:16Z
 ---
 
@@ -48,4 +48,5 @@ of the publishing guide once the task is implemented and merged.
 - 2026-12-23T13:06:16Z [Claude Code, anthropic/claude-opus-5-6] as the specifier, wrote the record of the task, as the
   developer asked. Compared the tree with the tag `v1.1.0` to find the units and commits since then and whether each
   changes the archive. The status is `draft`
+- 2026-12-23T13:08:40Z [human] approved the record. The status is `approved`
 
