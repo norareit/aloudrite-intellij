@@ -225,5 +225,11 @@ timestamp: 2026-12-22T15:24:53Z
   path sentence matched the same-audio reference at 6.36 and 3.98 seconds for “covers”, and the setting sentence at 2.94
   and 1.71 seconds for “before”, at 1.0× and 1.5× respectively. The build produced `aloudrite-intellij-1.1.0.zip`. The
   status stays `in-progress` for review.
+- 2026-12-23T00:18:01Z [Claude Code, anthropic/claude-opus-5-5] as the reviewer, on the variant `sol`, reviewed the unit
+  at `e1a44e5` as a delta review from `72f2f7c`. `S3` is settled by the decision of the human. Returned `C4`, `C5` and
+  `C6`. Blocking findings: `C6`. The findings are in
+  `.reviews/0054-the-word-after-a-spoken-symbol-comes-early--sol/review-2026-12-23T001722Z-anthropic-claude-opus-5-5.md`.
+  Ran the full suites and the build on that commit with the three models in place, and the trials of the guard each in a
+  process of its own, in a worktree apart from the tree under review. Did not verify the highlight in the IDE
 
 ## Amendments
