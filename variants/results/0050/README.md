@@ -26,6 +26,17 @@ tokens cost at API prices.
   average with both, but not in `r2` with Fable
 * Gemini 4 Neon scored higher through Junie than through Antigravity in every run with both scorers
 
+### The top three of each run
+
+| Run | Scorer | First | Second | Third |
+| --- | --- | --- | --- | --- |
+| `r2` | Astra | sol (9.2) | neon-junie (8.9) | opus-5-6 (8.7) |
+| `r2` | Fable | neon-junie (8.2) | opus-5-5 (8.1) | sol (8.0) |
+| `r3` | Astra | opus-5-6 (9.1) | sol (8.7) | sonnet-5-6 (8.4) |
+| `r3` | Fable | opus-5-6 (8.6) | sonnet-5-6 (8.3) | sol (7.8) |
+| `r4` | Astra | sonnet-5-6 (9.3) | neon-junie (8.6) | opus-5-6 (8.5) |
+| `r4` | Fable | sonnet-5-6 (8.9) | sol (8.6) | neon-junie (8.2) |
+
 ## The variants
 
 | Variant | Implementer, on medium effort | Harness |
