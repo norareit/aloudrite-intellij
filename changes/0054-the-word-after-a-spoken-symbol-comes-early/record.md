@@ -235,5 +235,11 @@ timestamp: 2026-12-22T15:24:53Z
   `C6` of the review of `e1a44e5`. Added a plan task to cover the cut directly and use a conservative reset for both
   missed joins. This keeps the protection at the shared boundary rather than adding special cases for particular names
   and separators.
+- 2026-12-23T00:20:32Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C6`:
+  at `fe9ff02`, `EspeakTextTest` could not compile because the pure cut was private. At `22f55a2` only its visibility
+  changed; the ordinary-text and exact-cut checks then passed without calling eSpeak NG.
+- 2026-12-23T00:20:33Z [OpenCode, openai/gpt-6.2-sol] as the implementer, on the variant `sol`, regression run of `C4`
+  and `C5`: at `22f55a2`, two of four `EspeakTextTest` tests failed. The old rule returned a single part for the dotted
+  combining-mark and punctuation-joined cases instead of cutting. The run did not call eSpeak NG.
 
 ## Amendments

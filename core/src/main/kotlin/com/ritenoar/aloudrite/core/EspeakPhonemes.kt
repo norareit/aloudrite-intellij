@@ -5,10 +5,6 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 
-// Leave room below the native crash threshold even when the letters take several bytes each
-private const val MAX_DOTTED_LETTERS = 20
-private val DOTTED_LETTER = Regex("""\p{L}\.""")
-
 // The only class that names a class of piper-phonemize. eSpeak NG gives the phonemes of the text of a piece.
 //
 // eSpeak NG can be initialized once in a process, with the folder that holds `espeak-ng-data`, and it reads the files of
@@ -61,23 +57,28 @@ object EspeakPhonemes {
     }
 }
 
+// Leave room below the native crash threshold even when the characters take several bytes each
+private const val MAX_DOTTED_CHARACTERS = 20
+private val DOTTED_CHARACTER = Regex("""[\p{L}\p{M}]\.""")
+private val UNDOTTED_WORD = Regex("""(?U)\s\p{L}{2,}\s""")
+
 internal fun textForEspeak(text: String): List<String> {
     val parts = mutableListOf<String>()
     var partStart = 0
-    var previousLetterEnd = 0
-    var lettersInRun = 0
-    for (letter in DOTTED_LETTER.findAll(text)) {
-        val letterStart = letter.range.first
-        if (letterStart > 0 && Character.isLetter(text.codePointBefore(letterStart))) continue
-        // eSpeak NG can join dotted letters even when white space separates them
-        if (!(previousLetterEnd until letterStart).all { text[it].isWhitespace() }) lettersInRun = 0
-        if (lettersInRun == MAX_DOTTED_LETTERS) {
-            parts += text.substring(partStart, letterStart)
-            partStart = letterStart
-            lettersInRun = 0
+    var previousDotEnd = 0
+    var dottedCount = 0
+    for (dotted in DOTTED_CHARACTER.findAll(text)) {
+        val start = dotted.range.first
+        if (start > 0 && Character.isLetter(text.codePointBefore(start))) continue
+        // eSpeak NG can join across punctuation and blanks; an undotted word between blanks breaks the run
+        if (UNDOTTED_WORD.containsMatchIn(text.substring(previousDotEnd, start))) dottedCount = 0
+        if (dottedCount == MAX_DOTTED_CHARACTERS) {
+            parts += text.substring(partStart, start)
+            partStart = start
+            dottedCount = 0
         }
-        lettersInRun++
-        previousLetterEnd = letter.range.last + 1
+        dottedCount++
+        previousDotEnd = dotted.range.last + 1
     }
     parts += text.substring(partStart)
     return parts
