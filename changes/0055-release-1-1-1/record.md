@@ -85,3 +85,13 @@ of the publishing guide once the task is implemented and merged.
   `checkModelSources`, and did not verify the highlight or the change notes in a running IDE, or anything on macOS
 - 2026-12-23T16:34:44Z [human] set the unit to implemented, on the review at `1ca1d8b`. The status is `implemented`
 
+
+## Amendments
+
+- 2026-12-23T17:57:00Z [Claude Code, anthropic/claude-opus-5-6] recorded that 1.1.1 was published on the JetBrains
+  Marketplace on 2026-12-23. The developer signed the archive, pushed the tag `v1.1.1` at `603267e`, made the release on
+  GitHub, uploaded the archive, reported that all went well, and showed the approval of JetBrains. Checked that the
+  signature is valid with the certificate of 1.0.0, that the Plugin Verifier found 1.1.1 compatible with both IDEs, that
+  the Marketplace lists 1.1.1 as approved and not hidden, that its change notes there are the section of the changelog,
+  and that the archive it serves holds the same files as the one the developer signed. Found no saved result of
+  `checkModelSources`, and did not look at the plugin in an IDE
