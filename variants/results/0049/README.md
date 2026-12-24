@@ -7,6 +7,9 @@ effort.
 
 Start with `r3-astra`: it has the most variants and the review setup that the later units use.
 
+A later test of the same unit, five runs without Gemini and with Fable and Astra as implementers, is in
+[`without-neon`](without-neon/README.md). Its runs `r1` to `r5` are other runs than the series here.
+
 ## Results of `r3`
 
 Each score is from 0 to 10. Time, tokens and cost include the reviews.

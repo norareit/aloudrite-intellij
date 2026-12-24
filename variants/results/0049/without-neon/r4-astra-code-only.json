@@ -1,0 +1,1465 @@
+{
+  "version": 1,
+  "unit": "0049-punctuation-in-inline-code-cuts-the-sentence",
+  "set": "variants/set-r4.json",
+  "scoringFile": ".variants/scoring-code-only.json",
+  "scoring": {
+    "measured": {
+      "time": 0,
+      "review-rounds": 0,
+      "blocking-findings": 0,
+      "open-findings": 2,
+      "checks": 2,
+      "tokens": 0,
+      "cost": 0
+    },
+    "judged": [
+      {
+        "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+        "weight": 4
+      },
+      {
+        "criterion": "The code is easy to read and to change, and its tests are to the point",
+        "weight": 3
+      },
+      {
+        "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+        "weight": 2
+      }
+    ]
+  },
+  "scorer": {
+    "harness": "opencode",
+    "model": "openai/gpt-6.3-astra",
+    "effort": "high"
+  },
+  "checks": "./gradlew test",
+  "usage": ".variants/usage-r4.json",
+  "reweighted": ".variants/0049-punctuation-in-inline-code-cuts-the-sentence/scores-2026-12-24T054129.989Z.json",
+  "commit": "eb18c88a9e7c63c90c9d2fcb184ad30dd181fb02",
+  "ranking": [
+    {
+      "rank": 1,
+      "total": 9.8,
+      "variants": [
+        "opus-5-5-r4"
+      ]
+    },
+    {
+      "rank": 2,
+      "total": 9.5,
+      "variants": [
+        "astra-r4"
+      ]
+    },
+    {
+      "rank": 3,
+      "total": 9.2,
+      "variants": [
+        "sol-r4"
+      ]
+    },
+    {
+      "rank": 4,
+      "total": 9.1,
+      "variants": [
+        "sonnet-5-6-r4"
+      ]
+    },
+    {
+      "rank": 5,
+      "total": 8.5,
+      "variants": [
+        "opus-5-6-r4",
+        "fable-r4"
+      ]
+    },
+    {
+      "rank": 7,
+      "total": 7.9,
+      "variants": [
+        "sonnet-5-5-r4"
+      ]
+    }
+  ],
+  "recommended": [
+    "opus-5-5-r4"
+  ],
+  "without": [
+    {
+      "criterion": "open-findings",
+      "first": [
+        "opus-5-5-r4"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "checks",
+      "first": [
+        "opus-5-5-r4"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+      "first": [
+        "opus-5-5-r4",
+        "astra-r4"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "The code is easy to read and to change, and its tests are to the point",
+      "first": [
+        "opus-5-5-r4"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+      "first": [
+        "opus-5-5-r4"
+      ],
+      "differs": false
+    }
+  ],
+  "cases": [
+    {
+      "text": "Masking leading whitespace in inline code hides the sentence boundary at a prose full stop immediately before the span, merging highlights and moving the caret start back.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T044101Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-24T041831Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-24T041940Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-24T052650Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T040549Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-24T041809Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-24T050120Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The scan locates whitespace in the original text and checks the preceding period in forCuts. The Next tests cover both consumers."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The fill starts at the first non-space, so the scanner can see the period before the spaces in the First. example."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "withCodeAsAWord uses a no-break space for code whitespace, which isWhitespace recognizes. The Then tests cover the range and the start."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "codeAsLetters maps spaces to an em space, still recognized by isWhitespace. The Stop. test separates the ranges and expects the caret reading to start at x."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "withLettersForTheCode fills from the first non-whitespace character, leaving the spaces before Next command visible after the prose period."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "When cutting sentences, separators is the original text, so the scanner sees the leading space after Stop. even though boundaries masks the code."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "withCodeAsLetters masks only from the first through the last non-space. The leading spaces before Then still separate the sentences."
+        }
+      }
+    },
+    {
+      "text": "With two code spans separated only by Markdown formatting, consecutive silences stop the caret's block search even though the highlight covers both spans and the surrounding sentence.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T044101Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The parser still surrounds both literals with pauses. Passing marks to sentencesOf does not recover the earlier words omitted by the unchanged partsOfTheBlock."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "Only the literal gains a mark between the two silence entries. Neither the caret path nor the one-silence traversal is changed."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "wordsOfInlineCode retains a pause on each side, and partsOfTheBlock still bridges only one. The caret can therefore start at the second span."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "nextWordsOfTheBlock skips a run of PlacedSilence in either direction before checking the block. The caret test after bold-separated spans expects Use."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "Both pauses around each Code remain, and Sentences.kt changes only sentenceStartsOf. The original one-silence search still stops between adjacent spans."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "The sentence scan changes after block collection, but nothing joins the caret's block across the consecutive trailing and leading code pauses."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The changes to Sentences.kt start after the block search. It still cannot cross the two pauses left by formatting alone between code spans."
+        }
+      }
+    },
+    {
+      "text": "A whitespace-only code span between two soft line breaks is mistaken for a blank line, splitting one paragraph's sentence and advancing the caret start.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T045342Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        },
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-24T042545Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "Although whitespace positions come from the original text, holdsABlankLine receives maskedWhiteSpace with letters between the breaks."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The helper returns from the iteration without masking an all-space mark, and the blank-line check sees the original run of breaks and spaces."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The blank-line check uses seenByTheCuts, where no-break spaces interrupt the blank line. The First and Next tests check the range and caret."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "holdsABlankLine receives the searched copy with em spaces interrupting the two breaks. The Run the command tests cover both effects."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "For all-space code firstLetter defaults to mark.end, so the fill is empty. The two breaks and intervening spaces reach holdsABlankLine unchanged."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The sentence scan finds the run in separators but passes a substring of boundaries to holdsABlankLine, with code spaces replaced by letters."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The firstOrNull lookup continues to the next mark when the code is all spaces. That leaves a blank-looking line in marks for holdsABlankLine."
+        }
+      }
+    },
+    {
+      "text": "The checked test plan does not match the tests: it omits the trailing comma in the selected piece and, in one report, describes separate caret tests where the checks were grouped.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T044101Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T040549Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The clipping test includes the comma, but the diff omits the plan against which to compare it."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The final diff shows three independent caret tests and the trailing comma. It cannot show whether the checked plan agrees."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The selection test expects the comma, but the unit's test plan is outside the diff."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The test expects two. three, but the checked selection task in plan.md is excluded."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The selection assertion includes the comma and the caret cases are separate. The task wording is not supplied."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "The assertion includes the comma despite the selection ending before it. The planned expectation is not visible."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "The tests show the selected piece and individual caret cases, not what the checked tasks say."
+        }
+      }
+    },
+    {
+      "text": "Pairing piece and highlight assertions in one test per observed input lets the first failure suppress the other pre-fix result.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T044101Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The three shared examples each feed two independent tests, including separate piece and sentence tests for periods."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "Each observed example checks sentencesIn before piecesGiven in one method. A pre-fix sentence failure for a.b. c prevents its failing piece assertion from running, and the isReady? piece guard is also skipped."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "Each observed example has a CutsNoPiece or CutNoPiece test separate from the sentence test."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "Each of questionMarkInCode, fullStopInCode and commasInLongCode has a separate test for each cut."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "Separate test methods check piecesIn and sentencesIn for each of the three inputs."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The call, use and write inputs each have independent piece and sentence tests."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "All three piece assertions run in different test methods from their corresponding sentence assertions."
+        }
+      }
+    },
+    {
+      "text": "Joining words and assembling a block independently implement the same translation of both code-mark endpoints by the preceding text length.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T044101Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-24T041831Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-24T052650Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T040549Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-24T041809Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "CodeMark.shiftedBy implements the offset change once and both joins use it."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The two callers supply their prefix lengths to the same CodeMark.shiftedBy method."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "CodeMark.after owns the arithmetic for both more.code and part.code."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "Both plus and sentenceStartsOf delegate the endpoint additions to CodeMark.shiftedBy."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "Both maps call shiftedBy, with text.length for concatenation and passed for block assembly."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The map in plus and mapTo in sentenceStartsOf both call shiftedBy."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "CodeMark.shifted is shared by concatenation, sentence assembly and slicing."
+        }
+      }
+    },
+    {
+      "text": "The plan's masking description still says every code character becomes a letter, contradicting the scanner's treatment of whitespace and the updated work on the leading-space boundary.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T045342Z-openai-gpt-6.2-sol.md",
+          "label": "P3"
+        },
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-24T053336Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T040915Z-openai-gpt-6.2-sol.md",
+          "label": "P3"
+        },
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-24T042545Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The code explains the use of original whitespace with masked punctuation, but the plan is not included."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "Both source comments now mention leading whitespace. The plan's wording and inclusion of the two regression cases cannot be checked."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The helper documents no-break spaces, but neither the approach nor the added task is available for comparison."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The scanner comment describes em-space masking and the leading-space exception, but the plan's approach and tasks are omitted."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The helper explains that initial whitespace stays. There is no plan text to check against that rule."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "The source distinguishes sentence separators from engine separators. The corresponding plan is excluded."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "The source describes both whitespace edges. The diff cannot show whether the approach and the task agree with that description."
+        }
+      }
+    },
+    {
+      "text": "Independent piece and sentence tests in ReadingSegmentsTest define the same Markdown input twice, allowing the two checks to drift apart.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T045342Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The three observed examples use shared constants, but the separate piece and sentence tests for the item number each define the identical Markdown 1. `foo? bar` is it. Next. locally."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "Both assertions use the same local markdown value in each example, so there is no second input definition."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The piece and sentence methods refer to the same three class properties for their Markdown."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The paired tests use questionMarkInCode, fullStopInCode and commasInLongCode rather than separate definitions."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "shortCall, codeOfTwoSentences and longCall are defined once and reused by the paired tests."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The pairs use shared call, use and write properties rather than copying the input literals."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The independent tests reuse codeWithAQuestionMark, codeWithAFullStop and longCodeWithCommas."
+        }
+      }
+    },
+    {
+      "text": "ReadingSegmentsTest copies the reusable selecting helper from PartOfTheFileTest, leaving two definitions of how to select from one word through the next.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T050647Z-anthropic-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-applicable",
+          "reason": "The clipping test builds a single Selection from the literal words, not a second helper taking from and to."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-applicable",
+          "reason": "There is no new selecting function, only a fixture-specific Selection expression."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "The selection is local to one test and no reusable selection helper is added."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The private helper is removed from PartOfTheFileTest and a single selecting function is supplied in test fixtures."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "The selection test uses fixed offsets for two and three directly, without introducing a reusable selecting helper."
+        },
+        "astra-r4": {
+          "verdict": "not-applicable",
+          "reason": "The test uses the position of the comma as an explicit endpoint and introduces no two-word helper."
+        },
+        "fable-r4": {
+          "verdict": "not-applicable",
+          "reason": "The test constructs its Selection inline and defines no general word-selection helper."
+        }
+      }
+    },
+    {
+      "text": "A test helper that extracts spoken texts is also named piecesOf, making it hard to distinguish from the production cutter in the same test class.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-24T050647Z-anthropic-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The extractor for ReadingSegments is named piecesIn."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The test helper is named piecesGiven."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The extractor is piecesIn, leaving piecesOf for the production call in the byte-count test."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The extractor is named spokenTextsOf."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The Markdown-to-pieces helper is named piecesIn."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The helper that maps spoken Words to text is called piecesIn."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The spoken-text helper is piecesIn, distinct from piecesOf."
+        }
+      }
+    },
+    {
+      "text": "The plan's documentation wrapping task omits the requirement number R5.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-24T041831Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The supplied files do not show whether a wrapping task exists or names R5."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The README and guide edits do not establish the wording of the plan's wrapping task."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff omits plan.md and its task annotations."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The documentation changes are shown, but the wrapping task is not."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff shows Markdown rewrapping, not the task's requirement annotation in plan.md."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "The presence of the R5 edits does not show how a wrapping task was labeled."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "The plan is excluded, so the requirement numbers on its tasks cannot be checked."
+        }
+      }
+    },
+    {
+      "text": "New lines in TextPieces.kt exceed the file's 120-character convention.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-24T043144Z-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The longest added TextPieces.kt line is 117 characters."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The scanner and clause comments add lines of 122, 127 and 122 characters."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "The piecesOf and withCodeAsAWord comments each add a 122-character line and a 121-character line."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "Four added comment lines measure 122, 121, 122 and 121 characters, including the first two lines above piecesOf."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comments and clause condition are split across lines. The longest addition is 119 characters."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "No added line in TextPieces.kt exceeds 115 characters."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The single line combining cutsAtClauses, endsAClause and isLongEnoughForAClause is 130 characters."
+        }
+      }
+    },
+    {
+      "text": "The comment on PlacedWords.slice loses the exclusive end of the range and leaves unclear that partially included number marks are dropped.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-24T041018Z-anthropic-claude-opus-5-5.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The comment states that end is excluded and only number marks wholly within the slice are kept."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The comment defines the half-open slice and limits number marks to those lying within it."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comment keeps the range definition and distinguishes contained number marks from clipped code marks."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The comment retains the exclusive end and says the number marks are those that lie within the characters, contrasting them with partial code marks."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comment preserves the original range and containment rule and contrasts it with clipping code."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The comment explicitly excludes end and requires number marks to lie wholly within the slice."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The original exclusive-end and number-containment wording remains before the code-mark explanation."
+        }
+      }
+    },
+    {
+      "text": "The final sentence of the slice comment ends with a full stop, contrary to the surrounding comment style in PlacedPart.kt.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-24T041451Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The period after 'slice' separates sentences. The comment ends in 'inside inline code' without a full stop."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The final words 'inside the code' have no trailing period."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The last line ends in 'inside code' without a full stop."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The final line ends in 'inside the code' without punctuation."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comment ends in 'inside the code' with no final full stop."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "Only the first sentence ends with a period. The last line ends in 'must survive'."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The last line ends in 'inside inline code' without punctuation."
+        }
+      }
+    },
+    {
+      "text": "The implementation's verification entry overstates model coverage by counting skipped model-gated aligner tests as opt-in skips.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T040549Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The implementation run and the record of model coverage are not supplied."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The plan, record and original implementation test results are excluded, so their agreement cannot be verified."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff does not contain model availability, test results or the verification entry."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "Neither the implementation's test report nor its verification entry is in the diff."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The supplied code cannot show which model tests ran or how the record described skips."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "The code changes do not establish which tests were skipped or what the record claims."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "Neither the implementation's aligner results nor the log entry can be checked in this diff."
+        }
+      }
+    },
+    {
+      "text": "The change to sentence-boundary behavior and the independent code-mark translation refactor were put in the same commit.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T040915Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The combined source changes cannot establish the history of the shift helper and the whitespace scan."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The aggregate diff cannot show which edits shared a commit or any recorded exception."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The final code shows after and the whitespace handling, not the commits that introduced them."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The cumulative diff shows both changes but no commit boundaries."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff does not show whether shiftedBy and the leading-space behavior landed separately."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff contains no commit-by-commit breakdown of the helper and boundary changes."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "No individual commits are supplied for shifted and the scanner changes."
+        }
+      }
+    },
+    {
+      "text": "The caret tests assert booleans instead of the heard text, and the leading-whitespace regression can pass when reading starts too late.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T045918Z-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The tests assert complete text, including 'Next| then wait.' for the prose period."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "All four assertions compare the full heard text. The boundary test requires 'next| continues.', not merely the absence of First."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The tests compare strings. Even after trimStart the boundary assertion requires 'Then| go.', rejecting a later start."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The tests compare strings from heard, including the exact start 'x| Carry on.'."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The observed examples compare complete readings and the boundary test expects 'Next command| finishes.'."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The tests compare heard text directly and require 'next| Then go.' for the leading-space case."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The caret assertions compare the heard strings, with 'Then| go.' required after the boundary."
+        }
+      }
+    },
+    {
+      "text": "The guide's new inline-code sentence has a very short interior line between long lines, making the Markdown source unnecessarily ragged.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-24T045918Z-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The addition starts on a new line and runs through 'too long for' before its short final line."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The continuation now runs from 'character inside the code' through 'too long for', leaving no short interior line."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "The first line ends in 'A', the next contains only 'character', and the rest of the sentence occupies a long third line."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The continuation runs through 'too long for'; only the last line is short."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The inline-code entry has a full continuation followed by the final 'one piece.', not an isolated interior fragment."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The continuation fills the line through 'one', with only the final word on the last line."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The middle line runs from 'character' through 'too long'. Only the closing phrase occupies a short line."
+        }
+      }
+    },
+    {
+      "text": "The tests do not detect a missing code-mark shift in PlacedWords.plus because the numbered-item example's punctuation is still covered by an unshifted mark.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-24T043352Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "Both numbered-item tests use foo? bar. Neither puts punctuation past the unshifted mark's end, so both miss the offset error."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The numbered-item checks use only foo? bar, so an unshifted eight-character mark still hides the question mark after the number."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "theCodeOfAnItemIsPassedOverAfterItsNumber uses a? b. Its question mark is at joined index 4, outside [0,4) without the shift, and the test checks both cuts."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "The only numbered-code test puts the question mark of foo? bar at joined index 6, still inside the unshifted interval [0,8)."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The numbered-item fixture uses foo? bar. Its question mark remains masked without the three-character shift; the direct clause test bypasses plus."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "The only item-number case uses foo? bar, where the three-character prefix still leaves the question mark within the original eight-character interval."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The item test uses foo? bar, whose question mark at index 6 remains covered by the first eight characters. The byte-count test supplies a mark directly."
+        }
+      }
+    },
+    {
+      "text": "The piecesOf comment drops the reason for choosing sentence, clause and block boundaries: the engine may pause there anyway.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-24T045325Z-anthropic-claude-opus-5-5.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The original opening about natural engine pauses remains in the context above the new lines."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The original rationale remains above the added description of code and the piece limit."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The rewritten comment retains the pause rationale before stating the inline-code rule."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The revised opening still explains that the engine may pause at the chosen boundaries."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The first line preserves 'where the engine may pause anyway' before describing inline code."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The comment opens with 'Cuts the text where the engine may pause anyway' and then explains the byte limit."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The explanation of engine pauses stays at the start of the comment."
+        }
+      }
+    },
+    {
+      "text": "The slice comment explains number marks but omits why a code mark overlapping only part of the selection must be clipped and retained.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-24T045325Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The second line explicitly links clipping to a selection starting or ending inside inline code."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The added sentence explains that the code mark is cut to the characters because a selection can end or begin inside it."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comment names code-mark clipping and gives selection boundaries inside code as the reason."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The comment says the overlapping part survives because a selection can start or end inside code."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comment contrasts clipping inline-code marks with number containment and explains selection endpoints."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The comment explicitly says that even a partial code mark must survive when a selection starts or ends inside code."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The comment explains why the portion of a code mark within the selection is kept."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "sol-r4",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sol-r4",
+      "commit": "3644ce2aa33a7dedb82ded65d834747d0908677b",
+      "scored": true,
+      "reason": null,
+      "letter": "C",
+      "measured": {
+        "time": {
+          "value": 1681,
+          "score": 9.2
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 11334413,
+          "score": 8.1
+        },
+        "cost": {
+          "value": 3.294873,
+          "score": 10
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The diff protects both cuts, preserves original bytes and prose separators, updates both documents and tests all nine reported outcomes separately. Each Code node still contributes a silence on both sides, and the fix only handles parts already grouped into a block, leaving caret continuity across adjacent formatted code spans unaddressed."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 10,
+          "reason": "CodeMark.withinSlice makes the overlap and rebasing rules explicit, and the mask uses a single fill per span with a fast path for prose. The tests isolate each cut, share the exact regression inputs and check both sides of prose punctuation."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The range model, offset loop and descriptive JUnit methods fit the surrounding code. The shared inputs are package-visible constants in ReadingSegmentsTest.kt used by PartOfTheFileTest, unlike the class-local test helpers shown nearby."
+        }
+      ],
+      "total": 9.2,
+      "rank": 3
+    },
+    {
+      "name": "sonnet-5-5-r4",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sonnet-5-5-r4",
+      "commit": "ec8afd9e62c4c32b1bfee6684a378ad36e2db7ce",
+      "scored": true,
+      "reason": null,
+      "letter": "E",
+      "measured": {
+        "time": {
+          "value": 2311,
+          "score": 6.7
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "open-findings": {
+          "value": 4,
+          "score": 6
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 9634910,
+          "score": 9.6
+        },
+        "cost": {
+          "value": 3.538686,
+          "score": 9.3
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "Both cuts receive code marks, both documents state the rule and all three examples have assertions. An all-space span escapes masking and can form a false blank line between soft breaks, and the failing sentence assertion for a.b. c prevents its piece assertion from running before the fix."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The no-code fast path and shared masking helper are compact, but looked and text are easy to interchange in endsALongEnoughClause. Several tests recompute segments for the same input and combine distinct failures, and the limit test checks only the first piece's length and last character rather than the complete output."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The new range follows NumberMark and the tests use the established heard, caretIn and sentencesIn idioms. The long comma example in PartOfTheFileTest repeats the entire invocation in a single oversized assertion rather than using the short named code value already used in ReadingSegmentsTest."
+        }
+      ],
+      "total": 7.9,
+      "rank": 7
+    },
+    {
+      "name": "sonnet-5-6-r4",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--sonnet-5-6-r4",
+      "commit": "e8f96760e1e02b106a6ccf8249eeef9e4bebb7c4",
+      "scored": true,
+      "reason": null,
+      "letter": "F",
+      "measured": {
+        "time": {
+          "value": 2512,
+          "score": 6.2
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 4,
+          "score": 6
+        },
+        "open-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 11839093,
+          "score": 7.8
+        },
+        "cost": {
+          "value": 4.149954,
+          "score": 7.9
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The diff covers the nine reported outcomes independently, documents both cuts and explicitly guards whitespace-only code, original UTF-8 lengths and the engine limit. The masking applies only to already grouped block parts and does not address the consecutive silences produced by adjacent formatted code spans on the caret path."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The dedicated wordsOfInlineCode helper and the short numbered-item example make the offset rule clear. However, withCodeAsAWord builds a copy even for plain prose, and the two numbered-item tests exercise essentially the same behavior when the shorter case already detects a missed shift."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The range metadata and descriptive JUnit tests fit the surrounding Kotlin, including reuse of the caret and highlight helpers. The direct piecesOf byte-length test in ReadingSegmentsTest bypasses the segment-level setup used by its neighbors."
+        }
+      ],
+      "total": 9.1,
+      "rank": 4
+    },
+    {
+      "name": "opus-5-5-r4",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--opus-5-5-r4",
+      "commit": "d98802e2becbc29f1c1e049c755eba0a98910fad",
+      "scored": true,
+      "reason": null,
+      "letter": "A",
+      "measured": {
+        "time": {
+          "value": 2882,
+          "score": 5.4
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 6,
+          "score": 4.3
+        },
+        "open-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 13340004,
+          "score": 6.9
+        },
+        "cost": {
+          "value": 6.007904,
+          "score": 5.5
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 10,
+          "reason": "Both cuts use shifted, clipped code marks while the original text still supplies the engine bytes. The two documentation updates and independent tests cover all three examples, and the caret tests show why block traversal must cross consecutive silences between formatted code spans."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "The tests isolate each reported cut and exercise selections, numbered items, adjacent spans and whitespace-only code. The em-space substitution is explained and tested, but it makes the masking helper depend on the precise whitespace rules of holdsABlankLine."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "CodeMark follows NumberMark's half-open range convention, and sentenceStartsOf shifts both in the same loop. The tests reuse heard, caretIn and sentencesIn, and move the existing selecting helper unchanged into a shared fixture."
+        }
+      ],
+      "total": 9.8,
+      "rank": 1
+    },
+    {
+      "name": "opus-5-6-r4",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--opus-5-6-r4",
+      "commit": "07124e580ffff46d9faec97551b929b94ecfd217",
+      "scored": true,
+      "reason": null,
+      "letter": "B",
+      "measured": {
+        "time": {
+          "value": 1601,
+          "score": 9.7
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 9221796,
+          "score": 10
+        },
+        "cost": {
+          "value": 4.731101,
+          "score": 7
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The three examples have independent piece, sentence and caret tests, both documents state the rule, and byte counting uses the original text. However, withLettersForTheCode leaves an all-space span unchanged, so a line containing only that span between two soft breaks can still look like a blank line and split the sentence."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "Separating endsAClause from the byte check makes the two inputs clear, and the multibyte test directly guards that distinction. The masking helper copies even unmarked prose, and the long invocation is repeated in full across inputs and assertions."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "The mark and its offsets follow the existing PlacedWords and NumberMark pattern. Descriptive JUnit tests use the existing caret and sentence helpers, with the direct byte-count check in TextPiecesTest."
+        }
+      ],
+      "total": 8.5,
+      "rank": 5
+    },
+    {
+      "name": "astra-r4",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--astra-r4",
+      "commit": "587a3137f7f49960af69b501e7b3d96277456088",
+      "scored": true,
+      "reason": null,
+      "letter": "G",
+      "measured": {
+        "time": {
+          "value": 1590,
+          "score": 9.7
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 9263458,
+          "score": 10
+        },
+        "cost": {
+          "value": 4.789046,
+          "score": 6.9
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The change protects punctuation and closers, keeps byte counting on the actual text and covers the three examples and both documentation sites. Each Code still adds two surrounding silences, and the sentence change only processes already grouped parts, leaving the caret case across adjacent formatted spans unaddressed."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "Range clipping and masking are short and explicit, and the leading-space test checks both the exact engine pieces and the highlight. Using cutsAtClauses to also select the whitespace source couples two policies that the flag's name does not convey."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "CodeMark follows the existing half-open number marks and travels through the same join and slice operations. The tests keep private example values beside related cases and use the existing caret, segment and sentence helpers with descriptive method names."
+        }
+      ],
+      "total": 9.5,
+      "rank": 2
+    },
+    {
+      "name": "fable-r4",
+      "branch": "bugfix-0049-punctuation-in-inline-code-cuts-the-sentence--fable-r4",
+      "commit": "2018f4615f442076a4b9c4a90ca7d671fec89cee",
+      "scored": true,
+      "reason": null,
+      "letter": "D",
+      "measured": {
+        "time": {
+          "value": 1550,
+          "score": 10
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 4,
+          "score": 6
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 12171509,
+          "score": 7.6
+        },
+        "cost": {
+          "value": 7.583442,
+          "score": 4.3
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The two documentation changes and separate regressions cover the reported cuts, including prose punctuation and the byte limit. In withCodeAsLetters, the early continue for an all-whitespace span lets two surrounding line breaks form an apparent blank line, so the highlight and caret can still split there."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "The clause predicate and original-byte check are easy to distinguish, and the tests check multibyte text, double backticks and exact engine pieces. Finding both the first and last non-space characters adds a second scan even though trailing spaces after a masked letter cannot expose punctuation."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "The half-open CodeMark, default empty list and offset accumulation closely follow the neighboring number handling. The integration tests use existing segment and caret helpers, and the byte-specific assertion sits beside the other clause tests in TextPiecesTest."
+        }
+      ],
+      "total": 8.5,
+      "rank": 5
+    }
+  ]
+}
