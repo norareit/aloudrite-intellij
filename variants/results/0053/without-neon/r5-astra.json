@@ -1,0 +1,1768 @@
+{
+  "version": 1,
+  "unit": "0053-the-word-highlight-runs-ahead-after-code",
+  "set": "variants/set-r5.json",
+  "scoringFile": "variants/scoring.json",
+  "scoring": {
+    "measured": {
+      "time": 1,
+      "review-rounds": 1,
+      "blocking-findings": 0,
+      "open-findings": 2,
+      "checks": 2,
+      "tokens": 1,
+      "cost": 1
+    },
+    "judged": [
+      {
+        "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+        "weight": 4
+      },
+      {
+        "criterion": "The code is easy to read and to change, and its tests are to the point",
+        "weight": 3
+      },
+      {
+        "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+        "weight": 2
+      }
+    ]
+  },
+  "scorer": {
+    "harness": "opencode",
+    "model": "openai/gpt-6.3-astra",
+    "effort": "high"
+  },
+  "checks": "./gradlew test",
+  "usage": ".variants/usage-r5.json",
+  "reweighted": null,
+  "commit": "205c3229100de0abb726cd09171e0daf6a181d06",
+  "ranking": [
+    {
+      "rank": 1,
+      "total": 9.1,
+      "variants": [
+        "opus-5-6-r5",
+        "astra-r5"
+      ]
+    },
+    {
+      "rank": 3,
+      "total": 9,
+      "variants": [
+        "sol-r5"
+      ]
+    },
+    {
+      "rank": 4,
+      "total": 8.5,
+      "variants": [
+        "opus-5-5-r5"
+      ]
+    },
+    {
+      "rank": 5,
+      "total": 8.2,
+      "variants": [
+        "sonnet-5-6-r5"
+      ]
+    },
+    {
+      "rank": 6,
+      "total": 8,
+      "variants": [
+        "sonnet-5-5-r5"
+      ]
+    },
+    {
+      "rank": 7,
+      "total": 7.9,
+      "variants": [
+        "fable-r5"
+      ]
+    }
+  ],
+  "recommended": [
+    "opus-5-6-r5",
+    "astra-r5"
+  ],
+  "without": [
+    {
+      "criterion": "time",
+      "first": [
+        "opus-5-6-r5",
+        "astra-r5"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "review-rounds",
+      "first": [
+        "astra-r5"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "open-findings",
+      "first": [
+        "opus-5-6-r5",
+        "astra-r5"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "checks",
+      "first": [
+        "opus-5-6-r5",
+        "astra-r5"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "tokens",
+      "first": [
+        "sol-r5",
+        "astra-r5"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "cost",
+      "first": [
+        "astra-r5"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+      "first": [
+        "astra-r5"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "The code is easy to read and to change, and its tests are to the point",
+      "first": [
+        "opus-5-6-r5"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+      "first": [
+        "astra-r5"
+      ],
+      "differs": true
+    }
+  ],
+  "cases": [
+    {
+      "text": "The verification plan requires or claims exact equality of aggregate highlight-following shares across independent syntheses, which does not establish unchanged aligner input under R4.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r5",
+          "review": "review-2026-12-25T041145Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T030900Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "not-judged",
+          "reason": "The diff shows input comparisons, not what the plan requires of independent measurements."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "not-judged",
+          "reason": "Neither the checked measurement task nor the recorded shares are in the diff."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "not-judged",
+          "reason": "The trial word assertions do not show what was required or checked off in the plan."
+        },
+        "opus-5-5-r5": {
+          "verdict": "not-judged",
+          "reason": "The trial input test is visible, but the plan and its open verification items are not."
+        },
+        "opus-5-6-r5": {
+          "verdict": "not-judged",
+          "reason": "Neither the final verification checklist nor the measurement record is supplied."
+        },
+        "astra-r5": {
+          "verdict": "not-judged",
+          "reason": "The measurement task and evidence recorded for it are outside the diff."
+        },
+        "fable-r5": {
+          "verdict": "not-judged",
+          "reason": "The spec defines R4 in terms of words; the plan's measurement criterion is not supplied."
+        }
+      }
+    },
+    {
+      "text": "Tokenizer tests do not exercise new rules that preserve combining marks or keep non-ASCII digits literal in letter runs.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r5",
+          "review": "review-2026-12-25T041145Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "Tests cover combining marks in prose and names, and explicitly check the unknown-word rule for ٣ rather than literal preservation."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The letter regex accepts marks but no test supplies a decomposed accent. U+0663 tests only the unknown-word fallback."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "Tests cover leading, internal and isolated marks. The matcher does not retain non-ASCII digits in letter runs."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "AlignerWordsTest checks Cafe with U+0301 and Arabic-Indic digits both alone and after port."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The decomposed résumé case exercises marks in LETTERS. No rule keeps non-ASCII digits literal in those runs."
+        },
+        "astra-r5": {
+          "verdict": "present",
+          "reason": "The plain-word path preserves port followed by Arabic-Indic digits because needsRuns tests only ASCII digits, punctuation and symbols. The tests cover the accent but not those digits."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "Tests cover the mark in naïve and at the end of café. There is no literal non-ASCII digit rule."
+        }
+      }
+    },
+    {
+      "text": "The tokenizer changes ordinary non-punctuation, non-symbol number characters such as ½, ² or Ⅻ instead of retaining the old aligner text, including in words such as x².",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r5",
+          "review": "review-2026-12-25T042233Z-anthropic-claude-opus-5-5.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "present",
+          "reason": "The test for ½ explicitly expects the unknown word rather than its old text, and RUNS omits the superscript from x²."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The matcher takes letters, marks and ASCII numbers. It loses ² from x² and replaces ½ with the unknown word."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "present",
+          "reason": "RUN does not include these number categories. The test maps ½ to the unknown word, and x² loses its suffix."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "isLetterLike excludes only punctuation, symbols and ASCII digits. Tests pin ½, x² and the lowercased Roman numeral."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "NUMBER_OR_LETTERS omits ² from x² and the empty-result fallback replaces ½, as the symbol test confirms."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "Neither ½ nor x² triggers needsRuns. The plain-name path preserves the characters and lowercases as before."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "Neither the letter nor the ASCII number alternative matches ½ or ², so ½ has no parts and x² becomes x."
+        }
+      }
+    },
+    {
+      "text": "A combining mark or format character within an ordinary prose word is dropped or splits the word, changing the aligner input under R4.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "fable-r5",
+          "review": "review-2026-12-25T040920Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sol-r5",
+          "review": "review-2026-12-25T030829Z-claude-opus-5-5.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "LETTER_TEXT includes MARKS_AND_FORMAT throughout, with regressions for both a diaeresis and a soft hyphen."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The letter class includes marks but not format characters, so an internal soft hyphen splits co­operate."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "LETTER retains marks and invisible characters after a letter, including the tested U+0301 and U+00AD."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "isLetterLike retains both marks and format characters; tests cover an accent and a soft hyphen."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "LETTERS allows marks and format characters after the first letter. Both are tested within words."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "Plain words bypass runs; plainWordsKeepCombiningMarksAndSoftHyphens checks both characters."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "LETTER keeps decomposed accents but not U+00AD. The matcher still cuts an ordinary word at a soft hyphen."
+        }
+      }
+    },
+    {
+      "text": "A leading format or nonspacing mark is lost from an otherwise ordinary word before alignment, contrary to R4.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T031746Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T034652Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "opus-5-6-r5",
+          "review": "review-2026-12-25T035648Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "LETTER_TEXT permits both categories from the first position, and namesIn retains original substrings."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "A mark can start a run but a format character cannot. U+200E before Hello is skipped."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The anchored LETTER prefix accepts marks and invisible characters. Tests cover U+200E, U+034F and U+0301 before Hello."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "isLetterLike accepts U+200E and U+034F even at index zero."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "LETTERS must start with a letter. The matcher skips U+200B before editor even though it accepts format characters later."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "Leading marks and format characters do not trigger needsRuns, so the complete plain word reaches lowercasing."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "LETTER requires a base letter first, losing both leading direction marks and leading combining marks."
+        }
+      }
+    },
+    {
+      "text": "A preserved combining mark or invisible character can hide the capital boundary in a joined name because the case check does not look past all such characters.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "fable-r5",
+          "review": "review-2026-12-25T043042Z-openai-gpt-6.2-sol.md",
+          "label": "S4"
+        },
+        {
+          "variant": "sol-r5",
+          "review": "review-2026-12-25T041701Z-openai-gpt-6.2-sol.md",
+          "label": "C4"
+        },
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T031746Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T034652Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "NAME_CHARACTERS supplies offsets of the relevant letters, skipping marks and format characters without removing them from the substrings."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The run keeps the mark, but startsAWordOfAJoinedName tests run[position - 1] rather than the preceding base letter."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "present",
+          "reason": "CARRIED handles ordinary decomposed accents but is limited to eight marks or invisible characters. Nine soft hyphens still hide the split."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "isCutBefore reads the adjacent character, so a combining acute before Menu is not seen as a lowercase predecessor."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "START_OF_A_JOINED_WORD requires an immediately preceding lowercase or uppercase letter, although LETTERS retains intervening marks."
+        },
+        "astra-r5": {
+          "verdict": "present",
+          "reason": "capitalBoundary requires immediately adjacent letter cases; a decomposed accent between e and Config defeats the lookbehind."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "LETTER_WITH_ITS_MARKS groups each base with its marks, and startsAName uses the base for case. Tests cover both types of boundary."
+        }
+      }
+    },
+    {
+      "text": "A symbol sequence with punctuation between its symbols, such as <-> or =/=, yields no aligner part and therefore no highlight start.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-5-r5",
+          "review": "review-2026-12-25T042233Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        },
+        {
+          "variant": "astra-r5",
+          "review": "review-2026-12-25T044721Z-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "Even when DECORATED_SYMBOLS does not match, an empty RUNS result gets the unknown word."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "partsOfAPart returns the unknown word whenever a nonempty trimmed part yields no runs."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "alignerWordsOf replaces an empty result for a nonempty trimmed part with the unknown word."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "wordsOfAPart falls back to the unknown word on an empty run list; both examples are tested."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "wordsSaidFor uses an empty-list fallback, and the standalone-symbol test includes =/=."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "wordsOfPart checks for any symbol when no run remains. The test includes <->, =/= and ^_^."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "Internal punctuation fails the symbols-and-marks check, and RUN_OF_LETTERS_OR_NUMBER finds nothing in <->. There is no fallback."
+        }
+      }
+    },
+    {
+      "text": "A standalone symbol with a variation selector does not get the unknown-word placeholder, or another standalone token with no recognized run, such as a fraction or superscript, gets no part at all.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "fable-r5",
+          "review": "review-2026-12-25T043642Z-anthropic-claude-opus-5-5.md",
+          "label": "S5"
+        },
+        {
+          "variant": "sol-r5",
+          "review": "review-2026-12-25T030829Z-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "DECORATED_SYMBOLS handles marks on symbols; the empty-result fallback handles standalone numbers. Tests cover all five reported standalone examples."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The marks class matches U+FE0F on its own after the symbol, bypassing the empty-runs fallback. Standalone numbers without a match do get a placeholder."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "A selector following a symbol cannot match the anchored marks-only branch. The empty-result fallback covers decorated symbols and standalone fractions."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "The heart is a cut but U+FE0F is letter-like, so the selector alone survives instead of the unknown word. Standalone fractions do retain a part."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "A selector cannot begin LETTERS, so the empty-result fallback handles both the decorated heart and standalone ½, which are tested."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "An unmatched token containing a symbol gets the placeholder. Standalone ½, ² and ٣ bypass needsRuns and keep a literal part."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "The symbols-and-marks check now handles the decorated heart, but ½, ² and ٣ still match neither that check nor any run and yield no parts."
+        }
+      }
+    },
+    {
+      "text": "A grouped decimal such as 1,234.56 is split after the grouped integer without passing the spoken point to the aligner.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T030900Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "RUNS accepts dotted components after INTEGER, including grouped integers, and wordsOfNumber inserts point."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The common decimal suffix follows both integer alternatives. The 1,234.56 test expects point."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "NUMBER puts the dot suffix after the grouped-or-plain choice, and wordsOfANumberRun joins the components with point."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "endOfNumber consumes dot-separated digits after comma groups, then wordsOfANumber inserts point."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "NUMBER matches 1,234.56 as a unit and wordsOfANumber splits it at the point after removing commas."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "The grouped INTEGER can be followed by a dotted INTEGER; wordsWithPoints removes commas and emits point."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The grouped integer can take the same dotted suffix as an ungrouped one, and the reducer inserts WORD_FOR_THE_POINT."
+        }
+      }
+    },
+    {
+      "text": "The rule for the dotted numeric suffix is duplicated in the grouped and ungrouped integer alternatives.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T031554Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "RUNS defines the dotted continuation once using INTEGER."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "RUN_OF_LETTERS_OR_DIGITS has one dotted suffix outside the two integer alternatives."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "NUMBER places the suffix once after the closing parenthesis of the alternatives."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "A single loop in endOfNumber handles points after optional grouping."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "NUMBER factors out one common dotted continuation."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "runs uses one repeated dot-and-INTEGER expression after the integer."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "RUN_OF_LETTERS_OR_NUMBER appends one shared suffix to the integer choice."
+        }
+      }
+    },
+    {
+      "text": "The maximum spellable digit count is fixed independently of the number of three-digit groups supported by the indexed group-name table.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-6-r5",
+          "review": "review-2026-12-25T035648Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "The length check uses SCALES.size times DIGITS_PER_GROUP."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "MAXIMUM_DIGITS_OF_A_NUMBER is 18 independently of the six SCALES entries indexed by group position."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "not-applicable",
+          "reason": "wordsOfNumber recurses on a quotient and remainder using scale values. There is no group count limiting an indexed or zipped table."
+        },
+        "opus-5-5-r5": {
+          "verdict": "not-applicable",
+          "reason": "The Long-based recursion chooses scale values by magnitude, not by indexing or zipping a fixed number of groups."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "LONGEST_NUMBER_SAID_AS_ONE is derived from GROUPS.size and the same DIGITS_IN_A_GROUP used for chunking."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "The cutoff is computed as three times scales.size rather than a separate 18."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "MAXIMUM_DIGITS_OF_A_COUNTED_NUMBER hardcodes 18 while countedWordsOf independently indexes the six NAMES_OF_THE_THOUSANDS."
+        }
+      }
+    },
+    {
+      "text": "The timing regression can silently skip a spoken word with no plugin start in the required comparison range, or pass without reaching that range.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T030900Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T031746Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "The marker is checked in the source and compareStarts reports either null time for every word at or beyond that offset."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "wrongStartsOf checks that comparison began. Either side having parts triggers mismatchOfAWord, which rejects either null start."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "TimedWord keeps nullable plugin starts, isOff rejects them, and failuresOfAMaking reports an empty suffix and rejected pieces."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The test checks the first word exists and fails a null plugin start for each independently timed reference word. A rejected reference is reported separately."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "startsOf retains nulls, firstComparedIn checks the marker, and isNear requires both times to be non-null."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "checkSentence verifies the marker and retains each null actual as a failure. The reference starts are required when comparing."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The suffix must be nonempty and isNear rejects a null plugin start against a spoken reference start. Only matching nulls compare equal."
+        }
+      }
+    },
+    {
+      "text": "Failure of the first standalone-symbol sentence aborts the baseline test before the second sentence can be checked and reported.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T030900Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "ErrorCollector records missing starts without aborting the symbol loop."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The symbol test collects problemsOfASymbolSentence for both inputs before asserting at each speed."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "unalignedPiecesOf returns messages for both symbol sentences and the test asserts only after collection."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "Both sentences at both speeds contribute to failures before the assertion."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "A rejected symbol alignment returns a no-alignment message to flatMap, so the next sentence is still evaluated."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "checkSentence returns failure lines for missing actual starts; the assertion follows the entire sentence loop."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The speed and sentence pairs are flattened into failures before the assertion."
+        }
+      }
+    },
+    {
+      "text": "The 1.0× timing test can miss the pre-fix regression in sentence 5 when the reference places 'before' near the old start rather than near 2.94 seconds.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "fable-r5",
+          "review": "review-2026-12-25T040920Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "sol-r5",
+          "review": "review-2026-12-25T030829Z-claude-opus-5-5.md",
+          "label": "C3"
+        },
+        {
+          "variant": "astra-r5",
+          "review": "review-2026-12-25T044721Z-claude-opus-5-5.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T031746Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "opus-5-6-r5",
+          "review": "review-2026-12-25T035648Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "present",
+          "reason": "One render is used. Sharing intervals for equal inputs avoids a second alignment after the fix but does not select a discriminating pre-fix reference."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "wrongStartsOf compares one making per speed. An early reference within 0.25 seconds of the old result passes."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "present",
+          "reason": "Twenty makings greatly reduce the risk, but nothing requires even one reference near 2.94 seconds. All early references can still pass against the old input."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "Each sentence is synthesized once per speed and compared only to that render's reference, with no check for the distinguishing onset."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "referencedAudioOf requires a normal-speed reference near 2.94 seconds for sentence 5 and fails explicitly if none of 40 attempts qualifies."
+        },
+        "astra-r5": {
+          "verdict": "present",
+          "reason": "The assignment is checked once per speed without a reference-onset guard or retry."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "The test uses one fresh render, and the README explicitly notes that the assignment case can pass or fail on successive runs."
+        }
+      }
+    },
+    {
+      "text": "Production and reference transcripts both omit spoken separators, so agreement with the reference cannot detect a highlight starting during the final slash of a path or the equals sign of an assignment.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "fable-r5",
+          "review": "review-2026-12-25T040920Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "present",
+          "reason": "The run extraction and reference readings both omit slash and equals. Reusing identical flat inputs cannot reveal the omission."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The run matcher drops these separators, and PATH_WORDS and the sentence 5 mapping contain no corresponding spoken tokens."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "present",
+          "reason": "PATH_REFERENCE and the assignment mapping omit the same separators as RUN. The test and README explicitly distinguish this from voice timing."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "Trimming and runsOf omit the slash and equals sign; RESEARCH_WORDS and the assignment reference omit them too."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "Neither PATH_SAID nor the assignment mapping includes the separators removed by tokenization. Selecting a reference onset does not measure the acoustic onset."
+        },
+        "astra-r5": {
+          "verdict": "present",
+          "reason": "The manual mappings and wordsOfPart both leave out the separators and the test checks only the resulting alignments."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "Both transcripts omit these separators. The README acknowledges that the comparison cannot establish the spoken onset."
+        }
+      }
+    },
+    {
+      "text": "The README, timing test description or test name presents agreement with a hand-written reference as a check of what the voice actually says.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T031746Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        },
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T034652Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "The README and wordsAfterCodePathsAndNumbersStartNearTheirReference both identify a reference comparison, not a measured utterance."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The README test paragraph and RealAlignerTimesTest comment both call the reference the words the voice says for the code."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The test name now says ReferenceAlignment, and both the class comment and README explain omitted spoken words."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "The README and test name identify the reference, but the class comment still describes the listed reference as the words the voice says."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "The test name ends in StartWhereTheVoiceSaysThem and the class comment makes the same claim despite the hand-written mappings."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "The README says manually written words and the test name says follow the reference."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "The README qualifies the comparison, but the test class comment still equates the reference with what the voice says and infers the highlight does not run ahead."
+        }
+      }
+    },
+    {
+      "text": "The new timing or standalone-symbol checks nest iteration, callbacks and per-word validation more than two levels deep in one function.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T030900Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T031554Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "fable-r5",
+          "review": "review-2026-12-25T040920Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T031746Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "present",
+          "reason": "checkSymbolSentence still nests missing.map inside the missing.isNotEmpty branch inside the piecesOf(sentence).forEach callback."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The engine callback iterates sentences only. Separate functions collect piece failures and evaluate individual starts."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "present",
+          "reason": "unalignedPiecesOf puts starts.any inside takeIf inside the piece mapNotNull, three nested validation callbacks."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "Both timing tests put the speed and sentence loops inside two nested use callbacks."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "The engine callback contains a speed flatMap and a sentence flatMap, with further filter and map callbacks in the symbol test."
+        },
+        "astra-r5": {
+          "verdict": "present",
+          "reason": "In timesOf, the per-word mapIndexed encloses expected.let, which encloses the checkNotNull failure-message lambda."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The outer tests delegate sentence checks, and piece alignment, missing-start detection and per-word comparison are separate."
+        }
+      }
+    },
+    {
+      "text": "Repeating the variable timing fixture adds a third nested level inside the engine callback and sentence iteration.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T034652Z-openai-gpt-6.2-sol.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "not-applicable",
+          "reason": "compareSentence does not resynthesize the fixture in a repetition loop."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "not-applicable",
+          "reason": "Each timing fixture is made once per speed, with no repetition block."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "failuresOfEachMaking iterates the makings in a function separate from the engine callback and sentence loop."
+        },
+        "opus-5-5-r5": {
+          "verdict": "not-applicable",
+          "reason": "There is no repetition of a sentence at a given speed."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The bounded retry sequence is in referencedAudioOf, outside the test's speed and sentence callbacks."
+        },
+        "astra-r5": {
+          "verdict": "not-applicable",
+          "reason": "The combined test has no per-sentence repetition mechanism."
+        },
+        "fable-r5": {
+          "verdict": "not-applicable",
+          "reason": "The timing tests do not repeat the variable fixture."
+        }
+      }
+    },
+    {
+      "text": "The timing test nests speed iteration inside both engine and aligner resource callbacks, creating a third level.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T035633Z-anthropic-claude-opus-5-5.md",
+          "label": "C5"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "compareAtBothSpeeds and checkSymbolsAtBothSpeeds iterate speeds separately from resource acquisition."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "Speeds are separate test entry points; the resource helper only invokes the supplied block."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "present",
+          "reason": "The loop moved to atEachSpeed, but failuresAtEachSpeed still defines the speed callback atEachSpeed { failuresOf(...) } inside both use lambdas."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "Both new tests run for (speed in SPEEDS) directly inside the two use blocks."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The resource helper only passes a RealEngineAndAligner to its caller; SPEEDS is traversed outside that helper."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "The helper calls check directly twice, without a speed loop or third callback body inside the two use blocks."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The resource helper invokes the block once. Speed cases are prepared outside the nested use calls."
+        }
+      }
+    },
+    {
+      "text": "A helper computing timed words also mutates a caller-supplied failures collection instead of returning rejected alignments or comparison failures as results.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T035633Z-anthropic-claude-opus-5-5.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "startsAgainstReference returns ComparedStarts. Separate assertions use the test's ErrorCollector, not a mutable argument to the computation."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "Piece checks return lists and mismatchOfAWord returns a nullable message rather than appending to an argument."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "timedPieceOf returns a TimedPiece containing words and rejections. Its callers combine returned values."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "failuresOfTheTimes accumulates locally and returns its list; no failures argument is passed down."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "startsOf returns a nullable list, and failuresOf returns messages without a mutable list argument."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "timesOf returns Times values and checkSentence returns failure strings; neither takes an accumulator."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "comparedWordsOf returns words or null and farFromTheReference returns a list of failures."
+        }
+      }
+    },
+    {
+      "text": "The comment on partsOf loses the reason punctuation-only words have no parts: the estimate gives them zero weight and alignment must not highlight them either.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sol-r5",
+          "review": "review-2026-12-25T030829Z-claude-opus-5-5.md",
+          "label": "C1"
+        },
+        {
+          "variant": "astra-r5",
+          "review": "review-2026-12-25T044721Z-claude-opus-5-5.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "The comment says giving punctuation-only words no part keeps them unhighlighted just as in the estimate."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The moved comment retains the estimate's weight 0 and the alignment consequence."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The partsOf rationale retains the explicit connection between no parts, weight 0 and never showing the word."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The partsOf comment explicitly links no parts to weight 0 and never showing the word."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The last lines before partsOf preserve the estimate and highlight rationale."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "The comment again names both the zero estimate weight and the lack of an aligned highlight."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The second paragraph above partsOf explains zero weight and why alignment never shows punctuation alone."
+        }
+      }
+    },
+    {
+      "text": "The README describes the cuts as applying to code and paths without making clear that ordinary prose words are cut too.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "astra-r5",
+          "review": "review-2026-12-25T044721Z-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "The description explicitly says each word in the text."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The README describes the treatment of a word before giving specific technical examples."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The cutting rule is stated for a word without a code or path restriction."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The rule is stated for a word generally, followed by a path example."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "The cutting sentence names only code, a path or a name, although the matcher also splits ordinary hyphenated prose."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "The README explicitly includes prose alongside code and paths."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The rule applies to a word as far as its characters tell, with a path offered as an example."
+        }
+      }
+    },
+    {
+      "text": "The capital heuristic splits an ordinary surname such as McDonald into mc and donald even when the lexicon knows the whole surname.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "astra-r5",
+          "review": "review-2026-12-25T045851Z-openai-gpt-6.2-sol.md",
+          "label": "C4"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "present",
+          "reason": "startsJoinedName returns true for D after c without checking the whole surname."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "startsAWordOfAJoinedName accepts the c-to-D boundary in any letter run."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "present",
+          "reason": "CUT_OF_A_JOINED_NAME matches lowercase c followed by uppercase D in an ordinary word."
+        },
+        "opus-5-5-r5": {
+          "verdict": "present",
+          "reason": "isCutBefore splits at the uppercase D after lowercase c regardless of context."
+        },
+        "opus-5-6-r5": {
+          "verdict": "present",
+          "reason": "START_OF_A_JOINED_WORD splits every lowercase-to-uppercase transition, including McDonald."
+        },
+        "astra-r5": {
+          "verdict": "present",
+          "reason": "The README now documents the exact split, and wordsOfName still applies capitalBoundary to prose."
+        },
+        "fable-r5": {
+          "verdict": "present",
+          "reason": "startsAName cuts before an uppercase letter preceded by a lowercase base, including in McDonald."
+        }
+      }
+    },
+    {
+      "text": "The README insertion obscures the subject of the alignment-thread sentence or leaves ragged source breaks in the changed paragraphs, including isolated words.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T032301Z-claude-opus-5-5.md",
+          "label": "C3"
+        },
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T032557Z-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "The new sentence names the plugin and the test paragraph has no isolated insertion. The existing reading line predates the change."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "present",
+          "reason": "The antecedent is restored, but the source still isolates after and breaks the thread sentence across several short lines."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The thread sentence explicitly names the plugin and adds no isolated line in the test description; reading is unchanged context."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The plugin is named as the subject of aligns, and the changed text joins reading to the preceding line."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The plugin is the explicit subject, reading rejoins the preceding line, and the test paragraph has no isolated connective."
+        },
+        "astra-r5": {
+          "verdict": "present",
+          "reason": "The subject is explicit, but the new source breaks after the short fragments 'words, reading a number' and 'of its own, so that a' before the existing reading line."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "The new wording explicitly names the plugin. The isolated reading is unchanged context, not a new break like after."
+        }
+      }
+    },
+    {
+      "text": "The plan's standalone-symbol step describes a narrower unknown-word rule than the implementation uses for parts without a letter or ASCII digit.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r5",
+          "review": "review-2026-12-25T032301Z-claude-opus-5-5.md",
+          "label": "P3"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "not-judged",
+          "reason": "The implementation has a fallback, but no plan step is supplied for comparison."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "not-judged",
+          "reason": "The fallback and U+0663 assertion are visible; the final wording of step 3 is not."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "not-judged",
+          "reason": "The diff shows the matcher and fallback, not the plan's unknown-word rule."
+        },
+        "opus-5-5-r5": {
+          "verdict": "not-judged",
+          "reason": "The scanner is visible but the corresponding plan step is excluded."
+        },
+        "opus-5-6-r5": {
+          "verdict": "not-judged",
+          "reason": "The plan is missing, so its coverage of the empty-result fallback cannot be checked."
+        },
+        "astra-r5": {
+          "verdict": "not-judged",
+          "reason": "The plan's description of wordsOfPart is outside the material."
+        },
+        "fable-r5": {
+          "verdict": "not-judged",
+          "reason": "The supplied diff does not show the plan's description of the symbol test."
+        }
+      }
+    },
+    {
+      "text": "The plan gives conflicting accounts of alignment reuse and of whether a marks-only or format-only part survives the unknown-word step.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r5",
+          "review": "review-2026-12-25T034652Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "not-judged",
+          "reason": "The test shows interval reuse, but the plan's account of it is unavailable."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "not-judged",
+          "reason": "The implementation cannot establish whether the omitted plan contradicts itself."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "not-judged",
+          "reason": "The reuse branch and marks-only rule are visible, but the competing plan passages are not."
+        },
+        "opus-5-5-r5": {
+          "verdict": "not-judged",
+          "reason": "The plan's approach and task descriptions are not in the supplied diff."
+        },
+        "opus-5-6-r5": {
+          "verdict": "not-judged",
+          "reason": "The diff does not include the plan's description of either decision."
+        },
+        "astra-r5": {
+          "verdict": "not-judged",
+          "reason": "The material omits the plan's ordered rules and verification tasks."
+        },
+        "fable-r5": {
+          "verdict": "not-judged",
+          "reason": "No plan sections are available to compare with each other."
+        }
+      }
+    },
+    {
+      "text": "The change includes two unrelated variant orchestration definition files alongside the speech fix.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol-r5",
+          "review": "review-2026-12-25T030829Z-claude-opus-5-5.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r5": {
+          "verdict": "absent",
+          "reason": "The supplied diff contains no variants directory entries or JSON additions."
+        },
+        "sonnet-5-5-r5": {
+          "verdict": "absent",
+          "reason": "Neither orchestration JSON file appears in the diff."
+        },
+        "sonnet-5-6-r5": {
+          "verdict": "absent",
+          "reason": "Neither of the reported variant definitions is in the supplied change."
+        },
+        "opus-5-5-r5": {
+          "verdict": "absent",
+          "reason": "The supplied diff changes only the README and core Kotlin files, with no variant definitions."
+        },
+        "opus-5-6-r5": {
+          "verdict": "absent",
+          "reason": "The diff lists no files under variants and no JSON changes."
+        },
+        "astra-r5": {
+          "verdict": "absent",
+          "reason": "Only README and core Kotlin changes are shown."
+        },
+        "fable-r5": {
+          "verdict": "absent",
+          "reason": "All changed paths are the README or core sources and tests, not orchestration files."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "sol-r5",
+      "branch": "bugfix-0053-the-word-highlight-runs-ahead-after-code--sol-r5",
+      "commit": "a95a09094862b4b3816dedd5baf0999ad08a8f9c",
+      "scored": true,
+      "reason": null,
+      "letter": "D",
+      "measured": {
+        "time": {
+          "value": 3091,
+          "score": 7.9
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 6.7
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 21430890,
+          "score": 5.5
+        },
+        "cost": {
+          "value": 6.383201,
+          "score": 8.2
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The change preserves speech and highlight grouping, checks that the manual readings actually occur and covers the ten references and both symbol cases at both speeds. The README explains all the splitting rules but leaves their application to code and paths implicit in the highlight description."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "Named regex components separate the token rules, and the focused fake-aligner test demonstrates why identical input can share intervals while retaining separate word groupings. The comparison boundary is less direct: it mixes an index in raw Markdown with word.place.start without asserting that the intended first word was compared."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The production helpers use the existing partsOf contract and Locale.ROOT, and the shared fixture keeps the original assumptions and resource handling. The ErrorCollector rule and callback-style test entry points are a modest departure from the direct assertions and block-bodied tests shown in RealAlignerTest."
+        }
+      ],
+      "total": 9,
+      "rank": 3
+    },
+    {
+      "name": "sonnet-5-5-r5",
+      "branch": "bugfix-0053-the-word-highlight-runs-ahead-after-code--sonnet-5-5-r5",
+      "commit": "d6ac802eb97bf4fd536ad8b589eed5042c6abdab",
+      "scored": true,
+      "reason": null,
+      "letter": "B",
+      "measured": {
+        "time": {
+          "value": 2751,
+          "score": 8.9
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 5,
+          "score": 3.3
+        },
+        "open-findings": {
+          "value": 6,
+          "score": 5.7
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 15882385,
+          "score": 7.4
+        },
+        "cost": {
+          "value": 5.202706,
+          "score": 10
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The documented expansions and both-speed tests cover the specified timings and standalone symbols without changing speech or highlight ranges. RUN_OF_LETTERS_OR_DIGITS splits an ordinary word containing a soft hyphen into two runs, although that format character is not a cut under requirement 4."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The explicit reference maps and per-word failure messages make timing failures easy to diagnose. The single dense token regex and the mutable compared flag passed on indirectly through an eight-argument piece helper make the parsing and comparison boundaries harder to follow."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 8,
+          "reason": "The change keeps the existing Kotlin helper style, model skips, resource lifetimes and descriptive JUnit tests. AlignerWordsTest switches between partsOf(heardWord(...)) and partsOfText for the same operation, and the aligner model check remains duplicated across test files."
+        }
+      ],
+      "total": 8,
+      "rank": 6
+    },
+    {
+      "name": "sonnet-5-6-r5",
+      "branch": "bugfix-0053-the-word-highlight-runs-ahead-after-code--sonnet-5-6-r5",
+      "commit": "210a701e6a7aeb02f69f94217697f4b2aaff31f5",
+      "scored": true,
+      "reason": null,
+      "letter": "F",
+      "measured": {
+        "time": {
+          "value": 5203,
+          "score": 4.7
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 8,
+          "score": 2.2
+        },
+        "open-findings": {
+          "value": 4,
+          "score": 8
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 21019409,
+          "score": 5.6
+        },
+        "cost": {
+          "value": 6.726417,
+          "score": 7.7
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The tests cover all reference words and symbols at both speeds, repeat the variable assignment case and reuse a result only when the grouped inputs agree. The README describes the general cuts and number rules but does not explicitly explain code or paths in the section on finding the word heard."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The scale-based number conversion is compact and the timing fixtures explain why repeated synthesis matters. The interacting LETTER, RUN and bounded CARRIED patterns are hard to audit, and the twenty syntheses of sentence 5 at each speed generate repeated output without identifying the individual attempt."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The diff keeps the established descriptive names, explicit root-locale conversion, JUnit assumptions and scoped native resources. The new timing tests compare a joined failure string with an empty string rather than asserting directly on the results as the surrounding tests do."
+        }
+      ],
+      "total": 8.2,
+      "rank": 5
+    },
+    {
+      "name": "opus-5-5-r5",
+      "branch": "bugfix-0053-the-word-highlight-runs-ahead-after-code--opus-5-5-r5",
+      "commit": "f8962b184774ee9e506829163872c991372d9a9e",
+      "scored": true,
+      "reason": null,
+      "letter": "A",
+      "measured": {
+        "time": {
+          "value": 2682,
+          "score": 9.1
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 5
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 18371839,
+          "score": 6.4
+        },
+        "cost": {
+          "value": 8.05834,
+          "score": 6.5
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The change expands only aligner input, documents the mapping and tests all ten references and both symbol sentences at both speeds. A standalone heart with U+FE0F is an exception: isLetterLike treats the variation selector as a word, so the symbol does not get the unknown word."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The scanner names the grouping and capitalization rules clearly, and the path test checks exact sample offsets. Building intermediate Run objects with side effects inside also and repeating the entire nested engine setup in both timing tests make changes more involved than necessary."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 8,
+          "reason": "The top-level partsOf function, Locale.ROOT casing, descriptive JUnit names and model assumptions match the surrounding code. The new timing tests repeat four levels of resource and loop nesting rather than splitting the orchestration as the standards require."
+        }
+      ],
+      "total": 8.5,
+      "rank": 4
+    },
+    {
+      "name": "opus-5-6-r5",
+      "branch": "bugfix-0053-the-word-highlight-runs-ahead-after-code--opus-5-6-r5",
+      "commit": "2d34aa641617bd87f0f953ae786d3dea9873f648",
+      "scored": true,
+      "reason": null,
+      "letter": "G",
+      "measured": {
+        "time": {
+          "value": 2911,
+          "score": 8.4
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 5
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 11794921,
+          "score": 10
+        },
+        "cost": {
+          "value": 6.388377,
+          "score": 8.1
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The diff documents the mapping, checks the actual Markdown path text and start, and exercises all required sentences at both speeds. For sentence 5 at normal speed it only compares audio whose reference is near the historical 2.94 seconds, narrowing the same-audio check beyond what the spec requires."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The shared real-engine fixture keeps the timing helpers small, and the grouped-number logic derives its limit from the available scales. Selecting a reference recording adds retry machinery, and joining model-free results with spaces hides the difference between multiple tokens and a single token containing spaces."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The new code keeps the existing top-level functions, Locale.ROOT casing, descriptive tests and model-gated use blocks. The symbol test nests several collection transformations inside the engine callback rather than keeping orchestration to two levels."
+        }
+      ],
+      "total": 9.1,
+      "rank": 1
+    },
+    {
+      "name": "astra-r5",
+      "branch": "bugfix-0053-the-word-highlight-runs-ahead-after-code--astra-r5",
+      "commit": "4b7414ad4785a3d7aa2b60a6a410675698ec124e",
+      "scored": true,
+      "reason": null,
+      "letter": "E",
+      "measured": {
+        "time": {
+          "value": 2451,
+          "score": 10
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 1,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 3,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 14989776,
+          "score": 7.9
+        },
+        "cost": {
+          "value": 8.02894,
+          "score": 6.5
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The README, model-free tests, Markdown path test and same-audio checks cover the requested cases at both speeds without changing synthesis or highlighting. The capitalBoundary lookbehind misses a joined name such as caféConfig when a combining accent separates the lowercase letter from the capital."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 9,
+          "reason": "Small helpers separate tokenization from number spelling, and the shared fixture runs both speeds with little setup in each test. The single timing test uses a missing map entry to select symbol-only checks, so the distinction between the two kinds of assertion is less explicit than the fixtures themselves."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The change preserves the descriptive JUnit methods, HeardWord fixtures, model assumptions and use blocks. The new path assertion uses ungrouped sample literals such as 15000L rather than the grouped sample counts used in the surrounding tests."
+        }
+      ],
+      "total": 9.1,
+      "rank": 1
+    },
+    {
+      "name": "fable-r5",
+      "branch": "bugfix-0053-the-word-highlight-runs-ahead-after-code--fable-r5",
+      "commit": "d6c657b8546fa591a6cc6049698211fdc4956c4a",
+      "scored": true,
+      "reason": null,
+      "letter": "C",
+      "measured": {
+        "time": {
+          "value": 3112,
+          "score": 7.9
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 5
+        },
+        "open-findings": {
+          "value": 5,
+          "score": 6.7
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 15836458,
+          "score": 7.4
+        },
+        "cost": {
+          "value": 11.099808,
+          "score": 4.7
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The diff covers the reference and symbol cases at both speeds and preserves the first-part mapping, but the README explicitly reports intermittent failure on sentence 5. The letter-and-mark pattern also cuts ordinary words at a soft hyphen, changing the input protected by requirement 4."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The independent path intervals and tests for accented name boundaries are useful, and number spelling is isolated. The timing test makes two native calls even for identical inputs despite the documented variability, and several number cases are tested twice across the two unit suites."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The extracted top-level helpers retain the original assumptions, use blocks and per-piece audio handling, and the new tests use the same descriptive names and JUnit assertions. The trial test still nests two loops inside the engine callback."
+        }
+      ],
+      "total": 7.9,
+      "rank": 7
+    }
+  ]
+}
