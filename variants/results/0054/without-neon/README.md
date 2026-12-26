@@ -3,7 +3,8 @@
 Seven variants built the same bug fix, [the word after a spoken symbol comes
 early](../../../../changes/0054-the-word-after-a-spoken-symbol-comes-early/spec.md), from the same spec and commit. The
 whole set was run five times, `r1` to `r5`, and each run was scored twice, by GPT-6.3 Astra and by Claude Fable 5.2,
-both on high effort. These runs are not the run `r1` of [the earlier results](../README.md), which had other reviewers.
+both on high effort. Gemini 4 Neon scored them [later, as a third scorer](#a-third-scorer). These runs are not the run
+`r1` of [the earlier results](../README.md), which had other reviewers.
 
 ## Results
 
@@ -73,6 +74,40 @@ Each variant had a fixed number of review rounds, so the last review could end w
 * The one of opus-5-5 in `r5` is not a fault in what the code does. It gives a run of dots as the voice says it, which
   departs from the table of the spec, and does not record that as a decision
 
+## A third scorer
+
+Astra and Fable are models of companies whose models are also among the variants, and they disagree on the OpenAI
+models. So Gemini 4 Neon scored the same five runs afterwards, on high effort through Antigravity CLI. No Gemini model
+built or reviewed a variant here. The results above are left as they were, without its scores.
+
+| Variant | Astra | Fable | Neon | All three |
+| --- | --- | --- | --- | --- |
+| sonnet-5-6 | 8.38 | 8.24 | 8.36 | 8.33 |
+| fable | 8.26 | 8.14 | 8.48 | 8.29 |
+| opus-5-6 | 8.34 | 8.08 | 8.42 | 8.28 |
+| sonnet-5-5 | 8.16 | 7.98 | 8.30 | 8.15 |
+| opus-5-5 | 8.06 | 8.00 | 8.26 | 8.11 |
+| astra | 8.54 | 7.36 | 7.56 | 7.82 |
+| sol | 8.18 | 6.96 | 7.64 | 7.59 |
+
+How much higher the mean of the two OpenAI variants is than that of the five Claude variants:
+
+| Scorer | `r1` | `r2` | `r3` | `r4` | `r5` | Mean |
+| --- | --- | --- | --- | --- | --- | --- |
+| Astra | 0.07 | 0.43 | -0.13 | 0.17 | 0.06 | 0.12 |
+| Fable | -0.88 | -1.07 | -1.03 | -0.98 | -0.68 | -0.93 |
+| Neon | -0.59 | -1.10 | -0.86 | -0.76 | -0.51 | -0.76 |
+
+* Neon sides with Fable on the OpenAI models, in the mean of every run. That suggests that Astra is lenient on them
+  rather than that Fable is harsh, but it does not prove it, since two scorers can share a taste
+* Its order of the variants was closer to that of Fable in `r1` to `r4`, and to that of Astra in `r5`
+* With its scores the order stays the same but for fable and opus-5-6, which change places, 0.01 apart
+* The criterion on the conventions of the code around the change may favor the Claude variants, since Claude Opus 5.5
+  and Claude Sonnet 5.5 built most of the plugin. The gap is widest there: 3.6 points with Fable, 2.8 with Neon and 0.9
+  with Astra. Without that criterion it is -0.56 with Fable, -0.49 with Neon and 0.25 with Astra
+* The scoring of `r5` was done twice. The first stopped on a fault of the network before the findings were checked, and
+  gave no report
+
 ## The variants
 
 The variants, their harnesses, efforts and reviewers are those of [the five runs of
@@ -83,17 +118,18 @@ as they were called during the runs.
 
 ## The reports
 
-| Run | Astra | Fable | Astra, code only |
-| --- | --- | --- | --- |
-| `r1` | [report](r1-astra.md) | [report](r1-fable.md) | [report](r1-astra-code-only.md) |
-| `r2` | [report](r2-astra.md) | [report](r2-fable.md) | [report](r2-astra-code-only.md) |
-| `r3` | [report](r3-astra.md) | [report](r3-fable.md) | [report](r3-astra-code-only.md) |
-| `r4` | [report](r4-astra.md) | [report](r4-fable.md) | [report](r4-astra-code-only.md) |
-| `r5` | [report](r5-astra.md) | [report](r5-fable.md) | [report](r5-astra-code-only.md) |
+| Run | Astra | Fable | Neon | Astra, code only |
+| --- | --- | --- | --- | --- |
+| `r1` | [report](r1-astra.md) | [report](r1-fable.md) | [report](r1-neon.md) | [report](r1-astra-code-only.md) |
+| `r2` | [report](r2-astra.md) | [report](r2-fable.md) | [report](r2-neon.md) | [report](r2-astra-code-only.md) |
+| `r3` | [report](r3-astra.md) | [report](r3-fable.md) | [report](r3-neon.md) | [report](r3-astra-code-only.md) |
+| `r4` | [report](r4-astra.md) | [report](r4-fable.md) | [report](r4-neon.md) | [report](r4-astra-code-only.md) |
+| `r5` | [report](r5-astra.md) | [report](r5-fable.md) | [report](r5-neon.md) | [report](r5-astra-code-only.md) |
 
 * Each report gives the scores with the scorer's reasons, and has a JSON file of the same content beside it
-* The two scorings of a run use the same criteria and weights: [`scoring.json`](../../../scoring.json) and
-  [`scoring-fable.json`](../../../scoring-fable.json) differ in the scorer alone
+* The three scorings of a run use the same criteria and weights: [`scoring.json`](../../../scoring.json),
+  [`scoring-fable.json`](../../../scoring-fable.json) and [`scoring-neon.json`](../../../scoring-neon.json) differ in
+  the scorer alone
 * The code-only reports hold the same judgements as those of Astra, weighed by
   [`scoring-code-only.json`](../../../scoring-code-only.json), which leaves out time, tokens, cost and review rounds
 
@@ -119,7 +155,7 @@ is for all five runs, so that they stay comparable.
 * It is one bug fix in one project, run five times. Another kind of work may give another order
 * A score is partly relative to the best variant of its run, and Fable is stricter than Astra, so compare the order
   before the scores
-* The scorers did not know which model built which variant, but both also took part as implementers
+* The scorers did not know which model built which variant, but Astra and Fable also took part as implementers
 * Claude Opus 5.6, the model of a variant, ran the series and answered the variants that stopped. Where an implementer
   proposed to decline a finding, it was always declined
 * A finding on an unusual digit after `!`, such as `𝟏`, was declined where a variant proposed it. For sol in `r2` and
