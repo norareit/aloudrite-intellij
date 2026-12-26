@@ -4,6 +4,9 @@ Seven variants built the same bug fix, [the word after a spoken symbol comes
 early](../../../changes/0054-the-word-after-a-spoken-symbol-comes-early/spec.md), in one run. GPT-6.3 Astra scored it,
 on high effort, in [`r1-astra`](r1-astra.md).
 
+A later test of the same unit, five runs without Gemini and with Fable and Astra as implementers, is in
+[`without-neon`](without-neon/README.md). Its run `r1` is another run than the one here.
+
 Each score is from 0 to 10. Time, tokens and cost include the reviews.
 
 | Variant | Score | Minutes | Million tokens | Cost |

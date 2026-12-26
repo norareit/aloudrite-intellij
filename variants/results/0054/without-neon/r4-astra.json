@@ -1,0 +1,2131 @@
+{
+  "version": 1,
+  "unit": "0054-the-word-after-a-spoken-symbol-comes-early",
+  "set": "variants/set-r4.json",
+  "scoringFile": "variants/scoring.json",
+  "scoring": {
+    "measured": {
+      "time": 1,
+      "review-rounds": 1,
+      "blocking-findings": 0,
+      "open-findings": 2,
+      "checks": 2,
+      "tokens": 1,
+      "cost": 1
+    },
+    "judged": [
+      {
+        "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+        "weight": 4
+      },
+      {
+        "criterion": "The code is easy to read and to change, and its tests are to the point",
+        "weight": 3
+      },
+      {
+        "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+        "weight": 2
+      }
+    ]
+  },
+  "scorer": {
+    "harness": "opencode",
+    "model": "openai/gpt-6.3-astra",
+    "effort": "high"
+  },
+  "checks": "./gradlew test",
+  "usage": ".variants/usage-r4.json",
+  "reweighted": null,
+  "commit": "58d6c12a807c7e22f6f2f3e9920788cc8c9a16fb",
+  "ranking": [
+    {
+      "rank": 1,
+      "total": 8.8,
+      "variants": [
+        "sonnet-5-6-r4",
+        "astra-r4"
+      ]
+    },
+    {
+      "rank": 3,
+      "total": 8.5,
+      "variants": [
+        "opus-5-6-r4"
+      ]
+    },
+    {
+      "rank": 4,
+      "total": 8.4,
+      "variants": [
+        "sonnet-5-5-r4"
+      ]
+    },
+    {
+      "rank": 5,
+      "total": 8.1,
+      "variants": [
+        "sol-r4"
+      ]
+    },
+    {
+      "rank": 6,
+      "total": 7.9,
+      "variants": [
+        "fable-r4"
+      ]
+    },
+    {
+      "rank": 7,
+      "total": 7.8,
+      "variants": [
+        "opus-5-5-r4"
+      ]
+    }
+  ],
+  "recommended": [
+    "sonnet-5-6-r4",
+    "astra-r4"
+  ],
+  "without": [
+    {
+      "criterion": "time",
+      "first": [
+        "sonnet-5-6-r4"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "review-rounds",
+      "first": [
+        "sonnet-5-6-r4",
+        "astra-r4"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "open-findings",
+      "first": [
+        "sonnet-5-6-r4"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "checks",
+      "first": [
+        "sonnet-5-6-r4",
+        "astra-r4"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "tokens",
+      "first": [
+        "sonnet-5-6-r4"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "cost",
+      "first": [
+        "astra-r4"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+      "first": [
+        "astra-r4"
+      ],
+      "differs": true
+    },
+    {
+      "criterion": "The code is easy to read and to change, and its tests are to the point",
+      "first": [
+        "sonnet-5-6-r4",
+        "astra-r4"
+      ],
+      "differs": false
+    },
+    {
+      "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+      "first": [
+        "astra-r4"
+      ],
+      "differs": true
+    }
+  ],
+  "cases": [
+    {
+      "text": "Parent-directory paths such as ../x and ../../../../gradlew get multiple dot tokens where the voice says just one.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-25T222307Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "spokenSymbolAt uses nextSymbolIsSpoken without excluding adjacent periods or repeated parent steps."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "isSaidDot accepts any spoken following symbol, including a dot already marked before the slash."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "isSaidDot accepts isNextSaid for both dots before /, and wordsOfTokens emits each."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "isADotThatIsSaid returns isTheNextSaid for another symbol, so both periods before / are named."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The reverse scan marks the dot before / and then the dot before that spoken dot, without a run limit."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "symbolNamesOf propagates nextIsSaid from the slash through both periods at every parent step."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "isDotSaid rejects a dot before another dot, and withOneDotToARunOfSymbols keeps only one eligible dot across the slashes. Both paths are tested."
+        }
+      }
+    },
+    {
+      "text": "A detached full stop at a speech-piece boundary can be supplied as dot, including when a sentence cut leaves trailing whitespace.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-25T222307Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T205559Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T213602Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T214726Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-25T210308Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T205752Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "partsOfWord requires a strictly interior position in spokenExtent. Tests cover a leading dot and a spaced sentence ending, including the latter's alignment."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "isBlankAt rejects a missing character but accepts the trailing space in a piece ending in 'red . '. There is no check for further content, and the test for 'It is . here' expects dot."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "isWhiteSpaceAt only counts spaces within the first-to-last nonblank range, excluding both ends and trailing spaces."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The after flag requires another word in the same piece, so a sentence-ending dot or a dot in a piece by itself cannot qualify even with trailing space."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The neighbors must be whitespace and text.substring(end) must be nonblank. The tests cover paragraph, sentence and list endings."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "Both getOrNull checks use != false, so even a missing neighbor qualifies. There is no last-word guard."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The caller requires real whitespace on both sides and another word in the piece. Tests include a final dot with and without a following sentence."
+        }
+      }
+    },
+    {
+      "text": "The spelling probe treats ordinal suffixes such as nd, rd and th as independent names, splitting the previous parts of 2nd, 3rd and 4th into letters.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-25T222307Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "wordsOfRun handles the digits and suffix separately, and wordsOfJoinedName tests the suffix in isolation."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "wordsOfTokens passes only the letter token to wordsOfLetters, so the two-letter suffix gets the standalone spelling test."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "wordsOfRun passes the suffix as a name on its own; the contextual phoneme query has no preceding number."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "wordsOfToken discards the preceding number when asking about a letter run. The extra letter check does not distinguish an ordinal suffix from a spelled name."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "After expanding the number, wordsOfLetters checks the suffix alone with canBeSpelledOut and isSpelledOut."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "The numeric token and following run are processed independently. spellingOf tests nd, rd or th without the number."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "numberBefore is passed with the first name after a number. The real spelling tests reject the ordinal endings with their numbers and still accept FA in 2FA."
+        }
+      }
+    },
+    {
+      "text": "The product diff also includes the two unrelated orchestration definitions variants/build-opus-sol.json and variants/build-sol-opus.json.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-25T222307Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T205752Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        },
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T210757Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The diff includes measurement changes but no orchestration definitions."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "Neither orchestration JSON file appears among the changed paths."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The diff contains neither of the two setup files."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The supplied changes do not include either runner definition."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "No variants/ configuration is added or modified in the diff."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The diff includes no files under variants/."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "Neither runner definition is in the supplied diff."
+        }
+      }
+    },
+    {
+      "text": "Documentation attributes the same pronunciation to different comparison pairs instead of distinguishing greater or equal, less or equal and not equals.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-25T222307Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The shared README statement concerns standalone alignment only, not the sounds of the operators."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The README lists three operators but gives only 'greater or equal' and 'not equals' for them, leaving <= grouped under the wrong descriptions."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The README describes the unknown-word treatment without claiming identical pronunciations."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The README uses 'greater or equal' as an example and the source explicitly assigns it to >= and 'not equals' to !=."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The README and source say the pairs are spoken in one breath without assigning a common phrase."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The README groups the pairs by their alignment treatment, not by a purported shared pronunciation."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "Both the README and the pair comment list all three pronunciations in order."
+        }
+      }
+    },
+    {
+      "text": "An earlier silent period in a symbol run suppresses a later spoken dot before a filename or extension, as in file.-.txt and dir.-/.git.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-25T223836Z-openai-gpt-6.2-sol.md",
+          "label": "S4"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "spokenSymbolAt recognizes the later dot from its following letter, without any run-wide suppression."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "isSaidDot accepts the later dot before a letter run and does not consult previous dots in the run."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "isSaidDot checks the next run and the single-letter exception, not whether an earlier period occurred."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The later period qualifies before Token.Letters independently of any earlier period."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The right-to-left scan accepts the later dot before letters without tracking earlier periods."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The decision before txt or git depends on the neighboring tokens, with no veto from an earlier silent period."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "Only a dot with said[place] set consumes the run's allowance. Both counterexamples have regression assertions."
+        }
+      }
+    },
+    {
+      "text": "The symbol-context comment says a piece edge counts as whitespace even though the caller now requires actual whitespace.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "fable-r4",
+          "review": "review-2026-12-25T223836Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The piece comment notes that trailing space does not turn a full stop into dot, consistent with spokenExtent."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The edge comment correctly distinguishes an absent character from real whitespace in isBlankBefore and isBlankAt."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "WhiteSpaceBeside documents that whitespace outside the nonblank extent does not count."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "WhiteSpaceAround documents the actual asymmetric rule: the start may count, but a word must follow the space on the right."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comment on isBetweenWhiteSpace explicitly excludes trailing whitespace, matching its suffix check."
+        },
+        "astra-r4": {
+          "verdict": "not-applicable",
+          "reason": "There is no such symbol-context field or comment, and the caller still treats missing neighbors as spaces."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The isPartBetweenWhiteSpace comment explicitly excludes a piece edge and requires a subsequent word."
+        }
+      }
+    },
+    {
+      "text": "The parts tests omit the terminal-period case 1.13.8., leaving the path after a version number untested.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-25T214420Z-claude-opus-5-5.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The dot test checks index. and e.g. but not a period after the numeric version."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The negative dot test includes 1.13.8. and expects no final dot token."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The dot rule test passes 1.13.8. to assertParts and expects only the version words."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "AlignerWordsTest explicitly asserts the parts of 1.13.8. without a trailing dot word."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The terminal-dot assertions do not include 1.13.8.; the version in the timing test is followed by a space."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "dotsDependOnTheNextSoundAndSingleLetters checks index. but not 1.13.8.; the timing sentence has no final period on the version."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The dot test asserts 'one point thirteen point eight' for 1.13.8. with the final period."
+        }
+      }
+    },
+    {
+      "text": "A dot in the middle of a whitespace-containing highlight word inherits the outer word's whitespace flag and can be dropped despite its own surrounding spaces.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-25T214420Z-claude-opus-5-5.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "partsOfWord computes the actual piece offsets and neighboring characters for each nonblank part."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "isInTheMiddle is ORed into the whitespace flag passed to spokenWordsOf."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "besideThePart sets both sides for an interior index even if neither outer edge is blank."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "Both sides are derived separately from the part index and WhiteSpaceAround, so an interior part has both spaces."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "insideTheWord makes an interior part eligible regardless of the outer flag."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "insideWord overrides the outer flag for interior parts, and the quoted-word regression exercises this."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "partsOf explicitly treats a part at neither end as surrounded by spaces, with an assertion for 'a . b' and a false outer flag."
+        }
+      }
+    },
+    {
+      "text": "Rewriting AlignerWords removes explanations the code cannot convey, including the zero weight of silent punctuation in the estimate and why the aligner needs expansions and unknown-word intervals.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-25T214420Z-claude-opus-5-5.md",
+          "label": "C1"
+        },
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T204258Z-anthropic-claude-opus-5-5.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The ifEmpty comment restores the zero-weight link, but the diff still deletes why a whole path or number displaces later words and the explanation of the fraction and invisible-character cases."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The parts and fallback comments preserve the estimate link, placement rationale, lexicon check and examples."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The comments still connect punctuation to the estimate and explain whole-path timing, missing intervals and the fallback examples."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The comments explain early placement, silent punctuation's zero weight and the reason for using a word absent from the lexicon."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The new partsOf comment says silent punctuation is never shown by alignment but removes the connection to weight zero in the estimate."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The plain-values header and comments on expansion, zero weight, reserved intervals, the lexicon test and nonpunctuation fallbacks are present."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The comments retain the weight-zero link, early placement after whole paths, lexicon test, and fraction and invisible-character fallback."
+        }
+      }
+    },
+    {
+      "text": "The piece-alignment helper relies on unchecked input assumptions: it can cast a non-word segment to Words or use a failed ordered word search as an offset.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-25T214420Z-claude-opus-5-5.md",
+          "label": "C2"
+        },
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-25T210308Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The helper casts after checking only that the word list is nonempty and passes an unchecked search offset to partsOfWord."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The cast is safe, and the code guards both the cursor update and the whitespace lookups with start >= 0."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "The production signature now takes text and words, removing the silence cast, but it still uses an unchecked indexOf result to set end and determine both edges."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "Silence is handled safely, but a failed indexOf still updates from and can lead to text[start - 1] with a negative index."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The empty-words check is not a type check before as Words, and the code uses indexOf without guarding -1."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "require checks both the spoken type and each ordered search before the offsets are used. Both errors have tests."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "A safe cast returns an empty list for silence, and check(start >= 0) guards every lookup."
+        }
+      }
+    },
+    {
+      "text": "Splitting mixed-case names at capitals before probing the whole run loses spelled letters in names such as NVMe.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "astra-r4",
+          "review": "review-2026-12-25T215803Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "wordsOfJoinedName tests only split names, not the original run containing the internal capital boundary."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "wordsOfLetters probes each piece after the capital split, never NVMe as a whole."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "wordsOfRun calls wordsOfName only on the capital-split fragments."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "The phoneme checks receive only names produced by run.split, so they cannot recognize whole-run spelling across that boundary."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "wordsOfLetters splits before canBeSpelledOut and isSpelledOut, leaving Me as a separate candidate."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "For multiple parts, wordsOfLetters tries spellingOf(run) first. A real eSpeak test expects n, v, m, e through the piece path."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "wordsOfToken splits at CAPITAL_OF_A_JOINED_NAME and passes only the resulting names to wordsOfName."
+        }
+      }
+    },
+    {
+      "text": "A genuinely spelled uppercase name such as EG is rejected when its contextual dotted reference E.G. expands to 'for example' instead of letter names.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T205559Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The contextual dotted form is the sole spelling reference, with no fallback when it expands."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The probe also tries E-G when the dotted form differs, and the real spelling test includes uppercase EG."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The dotted sequence is queried alone, not before 'is here', and its sounds are sought in the contextual name."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "asWritten != asLetters returns false before isolated letters can be considered, so expanded E.G. still vetoes EG."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The only reference is 'the E.G. is here' and equality is required after removing stress."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "soundsOf compares EG only to contextual E.G.; a mismatch ends the check."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "For a name without a preceding number the sole comparison is against dotted capitals in the same lowercase sentence."
+        }
+      }
+    },
+    {
+      "text": "The plan marks the new section's before-and-after alignment shares as verified even though the measurement excluded those pieces.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T205559Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T213602Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T214726Z-openai-gpt-6.2-sol.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The new grouping and reporting code shows capability, not the checklist wording or the shares actually obtained."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff excludes the plan and record, so the claimed measurement cannot be compared with the run."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "No verification checkbox or actual measurement report is visible."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The timing tests do not establish what the plan checked off or which pieces a separate measurement included."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The plan and the account of the measured shares are outside the supplied diff."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "Neither the completed plan nor the section-level run results are supplied."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "The verification checklist and measurement output are not in the diff."
+        }
+      }
+    },
+    {
+      "text": "The aligner and spelling classifier independently encode the same eligibility rule of at least two characters, all letters.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T205559Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "canBeSpelled is the sole definition used by wordsOfJoinedName and isSpelledOut."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The code-point count and letter check are defined once in isAName and reused at both boundaries."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "wordsOfName and isSpelledOut both use canBeSpelledOut."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "Both wordsOfLetters and the classifier delegate eligibility to isAName."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "canBeSpelledOut holds the predicate; the phoneme comparator does not repeat it."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "spellingOf and isSpelledOut share canBeSpelled."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "Both call sites use the same canBeSpelledOut predicate."
+        }
+      }
+    },
+    {
+      "text": "The plan still describes superseded symbol rules and spelling probes, in particular an inaccurate number of eSpeak calls after the fixes.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T210256Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        },
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T211143Z-anthropic-claude-opus-5-5.md",
+          "label": "P2"
+        },
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T214521Z-openai-gpt-6.2-sol.md",
+          "label": "P2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The supplied material does not show the plan's current approach or cost statements."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The hyphen fallback is visible, but the plan's account of when it costs a third call is not."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The implementation is available but not the plan or any superseding tasks."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The symbol checks and per-letter calls are visible, but the plan's description of them is not."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff cannot establish what the plan says about digit recognition or probe cost."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "There is no plan text to check against the implemented rules."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "The code shows the probes but the plan's cost and edge descriptions are excluded."
+        }
+      }
+    },
+    {
+      "text": "The lone-dot decision is placed in AlignerWords contrary to the plan's assignment of the whole symbol decision to SpokenSymbols.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T211143Z-anthropic-claude-opus-5-5.md",
+          "label": "P3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The part == \".\" decision lives in SpokenSymbols.spokenSymbolAt."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "SpokenSymbols.isSaid now handles the lone DOT using isBetweenWhiteSpace."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "SpokenSymbols.isSaidSymbol applies both whitespace flags to a one-token dot."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "symbolIsSaid in SpokenSymbols decides the lone-dot case using SymbolPlace."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The tokens.size == 1 dot branch is in SpokenSymbols.isSaid."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The standalone-dot branch of isSaid is in SpokenSymbols, not AlignerWords."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "SpokenSymbols.isDotSaid handles the case with no tokens on either side."
+        }
+      }
+    },
+    {
+      "text": "The rule for naming a dot is split between two production modules, each identifying the period separately for standalone and embedded cases.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T211143Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The spokenSymbolAt period branch decides both cases; the tokenizer only provides context."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "DOT and the standalone and embedded rules are all in SpokenSymbols; AlignerWords supplies a whitespace flag."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "SpokenSymbols contains both the one-token branch and isSaidDot."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "Both the standalone check and isADotThatIsSaid are in SpokenSymbols."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The dot entry in SpokenSymbols.isSaid handles both cases, with no separate lone-dot constant in AlignerWords."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The two dot cases are branches of the same symbol decision in SpokenSymbols."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "SpokenSymbols owns both isDotSaid and run suppression. AlignerWords provides generic context."
+        }
+      }
+    },
+    {
+      "text": "Two parts tests repeat the same no-parts assertions for a standalone dash and ellipsis.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-5-r4",
+          "review": "review-2026-12-25T211143Z-anthropic-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The existing punctuation-only test is extended with underscore rather than duplicated."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The old punctuation test is removed and a single standalone-punctuation test checks -, _ and ... ."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The punctuation-only test checks dash and ellipsis, and the additional assertion is for underscore."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "aWordOfPunctuationOnlyHasNoParts checks - and ..., then the standalone silent punctuation loop checks both again."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "One punctuation loop covers all three inputs rather than retaining a separate dash and ellipsis test."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "aSilentDashAndAnEllipsisHaveNoParts covers both; the other silent-symbol test adds underscore without repeating them."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "aWordOfPunctuationOnlyHasNoParts checks - and ..., and aWordOfPunctuationThatIsNotSaidHasNoParts repeats both in its loop."
+        }
+      }
+    },
+    {
+      "text": "Matching a lowercase abbreviation such as eg to its dotted expansion is taken as proof of spelling even when both forms mean 'for example' rather than the letters.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T213602Z-openai-gpt-6.2-sol.md",
+          "label": "S1"
+        },
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-25T210308Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The same lowercase frame surrounds the name and dotted capitals, and matching nonblank expansions are accepted."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "joinedLetters.any accepts the dotted match immediately. The hyphen fallback helps a mismatch, not a shared expansion."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The dotted letters are queried alone, and both stand-in and real eSpeak tests reject eg."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "A contextual match must also resemble the isolated letter sounds. A real eSpeak test explicitly rejects lowercase eg."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "ofTheName and ofItsLetters are both contextual, and equality after removing stress is the sole positive criterion."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "soundsOf compares both forms in the same frame and accepts any nonempty equality, including matching expansions."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "With no number, equal nonempty contextual pronunciations of eg and E.G. suffice; the reference is not checked for actual letter sounds."
+        }
+      }
+    },
+    {
+      "text": "The exclamation rule misses non-ASCII digits, including supplementary decimal digits separated into another highlight word.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T213602Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        },
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T214521Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T214726Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T215532Z-openai-gpt-6.2-sol.md",
+          "label": "S2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "spokenSymbolAt checks the following Char within part against the ASCII digit range."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The ! rule accepts only a number token or a letter run. Other digits are not ASCII number tokens, and there is no cross-word lookahead."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "isNumber tests only the ASCII range and isSaidSymbol only sees tokens within the part."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "Char.isDigit covers BMP symbol tokens, but the next token must be in the same part. No following code point is read across a word boundary."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "after.first().isDigit() fixes BMP digits but inspects only one UTF-16 unit in the same part, not an adjacent supplementary digit."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "The only digit test for ! is membership in '0'..'9' on the next token's first character."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The ! branch uses isAsciiDigit on a Char within the current part."
+        }
+      }
+    },
+    {
+      "text": "The symbol decision takes an arbitrary token list and index and casts that token to Symbol without its signature guaranteeing that type.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T213602Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "spokenSymbolAt reads a character and returns early for a missing table entry; it does not assume a token subtype."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The caller safely filters with as? Token.Symbol and passes the code point to isSaid."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "isSaidSymbol accepts string tokens and can return false for any non-symbol without a subtype cast."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The caller narrows to Token.Symbol and passes its character and SymbolPlace; the decision makes no unchecked current-token cast."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "The tokens are strings and the decision uses a string switch, with no Symbol subtype to cast to."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "singleOrNull and a table lookup precede isSaid, which takes a Char and its neighbors."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "isSaid receives SymbolInItsPart containing a symbol character and context, not a token to downcast."
+        }
+      }
+    },
+    {
+      "text": "The new whitespace lookup reimplements the segmenter's union of Character.isWhitespace and Character.isSpaceChar instead of using a shared or standard predicate.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T213602Z-openai-gpt-6.2-sol.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The edge checks use isWhitespace, but the new NON_WHITE_SPACE regex separately encodes the same union of javaWhitespace and Unicode separator categories for the part lookup."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "isBlank spells out the two Character checks even though its comment identifies the equivalent Kotlin predicate."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "The new isBlank(Char) explicitly combines isWhitespace and isSpaceChar to duplicate ReadingSegments."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The two neighboring characters use Char.isWhitespace directly."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "isWhiteSpaceAt delegates to Char.isWhitespace and the remaining-content check uses isNotBlank."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The neighboring characters are checked with Kotlin isWhitespace()."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The new isBlank explicitly combines both Character predicates and comments that this matches ReadingSegments."
+        }
+      }
+    },
+    {
+      "text": "Checking separately pronounced letters too strictly rejects spelled names such as SCSS and NK when sounds merge or change where letters meet.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T214521Z-openai-gpt-6.2-sol.md",
+          "label": "S4"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-applicable",
+          "reason": "The dotted letters are spoken together in the same context as the candidate; no isolated phonemes are concatenated."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-applicable",
+          "reason": "Both alternatives pronounce a complete sequence, not each letter separately."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "The entire dotted sequence is pronounced in one call, not assembled from independent pronunciations at each boundary."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The comparison permits up to letters.size - 1 edits after joining. Tests cover shared and changed sounds, including real SCSS and NK."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "Only complete contextual pronunciations are compared; there is no per-letter normalization step."
+        },
+        "astra-r4": {
+          "verdict": "not-applicable",
+          "reason": "The code compares two complete phrases and never joins isolated letter phonemes."
+        },
+        "fable-r4": {
+          "verdict": "not-applicable",
+          "reason": "The reference is the whole dotted sequence in context, with no separately pronounced letter check."
+        }
+      }
+    },
+    {
+      "text": "A fix commit combines independent type and whitespace refactoring with behavior changes.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T214521Z-openai-gpt-6.2-sol.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The patch shows the final tree changes, not the contents of individual commits."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The aggregate patch cannot show which refactorings landed with behavior changes."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The final diff does not establish how the edits were grouped into commits."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "The individual fix commit is not supplied, only the cumulative result."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "There is no per-commit history in the supplied patch."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "The changes cannot be assigned to separate commits from this diff."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "The cumulative diff has no individual commit boundaries."
+        }
+      }
+    },
+    {
+      "text": "Plural forms such as APIs, URLs and PRs are sent as one word when the voice spells the base name and adds a plural sound.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-5-r4",
+          "review": "review-2026-12-25T220703Z-claude-opus-5-5.md",
+          "label": "S5"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "wordsOfJoinedName retains URLs as one candidate and compares against all four letter names."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "Both dotted and hyphenated references include the final S as a letter, not the plural sound."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "The required sequence includes the full letter name S; there is no fallback for the singular letters plus a plural ending."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "The full-name comparison requires the dotted form including S to match before the edit allowance is applied."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The split explicitly preserves the s of URLs, and only the complete plural is compared with spelled letters."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "The whole-name and split paths both keep the plural suffix attached, with no separate probe of the singular."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The capital split keeps plural s and the probe compares the entire name to letters ending in S, never the base name."
+        }
+      }
+    },
+    {
+      "text": "The two timing suites independently encode comparison words and pronunciation mappings for identical research-path and setting sentences.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T214726Z-openai-gpt-6.2-sol.md",
+          "label": "C1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "SYMBOL_SENTENCES takes the first three cases directly from REFERENCED_SENTENCES at indices 0, 8 and 4."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The two unit lists build separate ReferencedSentence objects and maps, including the repeated setting override. Sharing WORDS_OF_THE_PATH alone does not share the mappings."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "Both unit lists independently construct the path and setting references, repeating the comparison words and setting map."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "SENTENCES_WITH_SPOKEN_SYMBOLS restates the two path references and setting reference from REFERENCED_SENTENCES, including their comparison words."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The 0053 group reuses entries 0, 2 and 1 of REFERENCED_SENTENCES_WITH_SPOKEN_SYMBOLS."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "SPOKEN_SYMBOLS reuses REFERENCED_SENTENCES entries 0, 8 and 4."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "Both groups reuse the same named ReferencedSentence values for the path in code, the prose path and the setting."
+        }
+      }
+    },
+    {
+      "text": "The symbol table treats a colon inside a word as silent, so production alignment omits the spoken colon in addresses, ratios and paths.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T221231Z-anthropic-claude-opus-5-5.md",
+          "label": "S3"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T221928Z-anthropic-claude-opus-5-5.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "spokenSymbolAt returns an empty list for colon because SPOKEN_SYMBOLS does not include it."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The production symbol map has no colon and the silent-symbol test includes it."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "The symbol table lacks colon and the embedded-symbol test expects no word for it."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "A colon is neither in SAID_EVERYWHERE nor a conditional case, and the tests expect it to disappear."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The Windows-path reference includes colon, but WORDS_OF_THE_SYMBOLS and the production parts omit it."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "No colon entry exists in SYMBOL_NAMES, so symbolNamesOf skips it inside a word."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "NAMES_OF_SYMBOLS omits colon, and the embedded-symbol test explicitly drops it."
+        }
+      }
+    },
+    {
+      "text": "An ellipsis joined to the next word, as in Wait...what, produces spoken dot tokens even though the voice says none.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T221231Z-anthropic-claude-opus-5-5.md",
+          "label": "S4"
+        },
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T221928Z-anthropic-claude-opus-5-5.md",
+          "label": "S4"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The following letter makes the final period spoken, and nextSymbolIsSpoken propagates through the rest."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "isSaidDot accepts the final dot before a letter run, then each preceding dot before a spoken symbol."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "present",
+          "reason": "isRunOfLetters or isNextSaid succeeds for each of the three dots, and no single-letter exception applies."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "The reverse traversal marks all three periods through the letter and isTheNextSaid branches."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "startsWithALetter marks the last period and isTheNextSaid marks the preceding two; the code has no ellipsis exception."
+        },
+        "astra-r4": {
+          "verdict": "present",
+          "reason": "The last dot precedes a letter and nextIsSaid propagates that decision to both earlier dots."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The run rule reduces the ellipsis to one dot, but its final period still qualifies before what. The required silent result is not reached."
+        }
+      }
+    },
+    {
+      "text": "The unit 0053 timing reference uses 'one point thirteen point eight' for 1.13.8 instead of the voice's 'one point one three point eight'.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "opus-5-6-r4",
+          "review": "review-2026-12-25T221231Z-anthropic-claude-opus-5-5.md",
+          "label": "S5"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The version override in RealAlignerTimesTest now gives the fractional digits separately."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The diff leaves the original 0053 version mapping untouched. The other patches against the same test base show it used thirteen."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The 0053 reference replaces 'thirteen' with the two digits 'one three'."
+        },
+        "opus-5-5-r4": {
+          "verdict": "present",
+          "reason": "There is no edit to the 1.13.8 mapping in the shared baseline, whose old line in the supplied diffs uses thirteen."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The version reference now says 'one point one three point eight' independently of the plugin's number expansion."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The timing reference explicitly replaces thirteen with one three."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The version sentence remains in RealAlignerTimesTest without a change to the shared baseline's 'thirteen' mapping, visible in the other diffs' removed lines."
+        }
+      }
+    },
+    {
+      "text": "The README describes unnamed standalone symbols as unknown words without distinguishing silent punctuation such as -, _ and ... that receives no alignment word.",
+      "blocking": true,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-25T210308Z-openai-gpt-6.2-sol.md",
+          "label": "S3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "present",
+          "reason": "The README limits the unknown-word rule to standalone symbols but still applies it to symbols with no spoken name without excluding silent punctuation."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "present",
+          "reason": "The standalone rule says a symbol that is not said receives the missing word, without excluding punctuation-only inputs."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The README explicitly distinguishes -, _ and ... from nonpunctuation such as <."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The README separately says other punctuation, including underscore, gets no word and describes the unknown-word case with <."
+        },
+        "opus-5-6-r4": {
+          "verdict": "present",
+          "reason": "The README gives an unqualified unknown-word rule for standalone symbols not said by name, omitting the punctuation exception."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The README only gives the specific example of a standalone symbol like < and the comparison pairs, without stating an unknown-word rule for all unnamed punctuation."
+        },
+        "fable-r4": {
+          "verdict": "present",
+          "reason": "The no-word explanation is confined to punctuation inside a word; the standalone fallback is stated for any symbol with no such name."
+        }
+      }
+    },
+    {
+      "text": "The WordAlignmentTest path-fixture task was added to the plan without logging why it was added in the unit record.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sonnet-5-6-r4",
+          "review": "review-2026-12-25T212439Z-anthropic-claude-opus-5-5.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The fixture change cannot establish what was recorded about its purpose."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "No task history or unit log accompanies the WordAlignmentTest diff."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The diff shows the changed expected start, not the record or when the plan gained the task."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-judged",
+          "reason": "Neither the plan addition nor the corresponding record entry is in the supplied changes."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-judged",
+          "reason": "The assertion update is visible but the unit's log is not."
+        },
+        "astra-r4": {
+          "verdict": "not-judged",
+          "reason": "The test edit does not show whether the reason for the task was logged."
+        },
+        "fable-r4": {
+          "verdict": "not-judged",
+          "reason": "The path assertion changes, but the plan and record are excluded."
+        }
+      }
+    },
+    {
+      "text": "The README does not clearly restrict the unknown-word treatment of < to the case where it stands alone, as opposed to a<b.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T204258Z-anthropic-claude-opus-5-5.md",
+          "label": "S1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The sentence about < itself ends with 'when it stands alone'; comparison pairs are addressed separately."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The README specifies a symbol that stands alone before giving the < example."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The standalone condition governs both branches of the punctuation versus unknown-word explanation."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The standalone condition is in the clause introducing <, not just the comparison pairs."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The README identifies the subject as a symbol that stands alone and gives < as the example."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "The phrase 'such as `<` standing alone' directly qualifies the symbol."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The subject of the fallback sentence is explicitly a symbol that stands alone, with < as the example."
+        }
+      }
+    },
+    {
+      "text": "The plan's file list omits the changes to HighlightFollowing.kt and HighlightFollowingTest.kt, and the measurement task omits the corresponding README addition.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T204258Z-anthropic-claude-opus-5-5.md",
+          "label": "P1"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "not-judged",
+          "reason": "The grouping files and README paragraph are visible, but the plan's file list and task wording are excluded."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "not-applicable",
+          "reason": "Neither HighlightFollowing.kt nor its test is changed."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "The two grouping files and the new section-specific measurement documentation are not part of this change."
+        },
+        "opus-5-5-r4": {
+          "verdict": "not-applicable",
+          "reason": "No split-word grouping or reporting feature changes the two named files."
+        },
+        "opus-5-6-r4": {
+          "verdict": "not-applicable",
+          "reason": "The diff changes the measurement's alignment call but not the grouping helper and test."
+        },
+        "astra-r4": {
+          "verdict": "not-applicable",
+          "reason": "The measurement caller is updated without the two grouping-file changes."
+        },
+        "fable-r4": {
+          "verdict": "not-applicable",
+          "reason": "There is no change to the grouping helper, its test or the measurement reporting documentation."
+        }
+      }
+    },
+    {
+      "text": "The reverse symbol traversal lacks a comment explaining that a dot's decision depends on the already computed result for the following symbol.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T204258Z-anthropic-claude-opus-5-5.md",
+          "label": "C2"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The comment immediately before the loop says a dot needs to know whether the symbol to its right is spoken."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The wordsOfTokens comment explains why a dot needs the later decision."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The reverse scan comment explains that each symbol needs to know whether the next one is said."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The comment above saidSymbolsOf ties the reverse order to the following symbol's pronunciation."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "placesOfTheSaidSymbols describes why a dot requires the right-hand result first."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "symbolNamesOf explains that the following symbol must be settled first, using ./gradlew."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "The comment above saidSymbolsOf explains the last-to-first order using the dot rule."
+        }
+      }
+    },
+    {
+      "text": "Production exposes a per-word partsOf helper used only by tests, all of which supply the same whitespace flag.",
+      "blocking": false,
+      "findings": [
+        {
+          "variant": "sol-r4",
+          "review": "review-2026-12-25T204258Z-anthropic-claude-opus-5-5.md",
+          "label": "C3"
+        }
+      ],
+      "verdicts": {
+        "sol-r4": {
+          "verdict": "absent",
+          "reason": "The per-word partsOf wrapper is now private to the test; production uses a private partsOfWord called by partsOfThePiece."
+        },
+        "sonnet-5-5-r4": {
+          "verdict": "absent",
+          "reason": "The piece helper calls partsOf with the result of its real text and whitespace lookups."
+        },
+        "sonnet-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The production piece path calls partsOf with separately computed WhiteSpaceBeside flags."
+        },
+        "opus-5-5-r4": {
+          "verdict": "absent",
+          "reason": "partsOf is used by production with a WhiteSpaceAround value computed for each word."
+        },
+        "opus-5-6-r4": {
+          "verdict": "absent",
+          "reason": "The internal partsOf function is called from partsOfThePiece with isBetweenWhiteSpace's result."
+        },
+        "astra-r4": {
+          "verdict": "absent",
+          "reason": "Production passes the per-word betweenWhiteSpace result from partsOfThePiece to partsOf."
+        },
+        "fable-r4": {
+          "verdict": "absent",
+          "reason": "partsOfThePiece calls partsOf with a computed flag based on both neighbors and the word index."
+        }
+      }
+    }
+  ],
+  "variants": [
+    {
+      "name": "sol-r4",
+      "branch": "bugfix-0054-the-word-after-a-spoken-symbol-comes-early--sol-r4",
+      "commit": "ca1189501cbe39341994ee486477e4f8f1796bf9",
+      "scored": true,
+      "reason": null,
+      "letter": "G",
+      "measured": {
+        "time": {
+          "value": 2742,
+          "score": 8.3
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 10,
+          "score": 6.4
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 24476011,
+          "score": 7.1
+        },
+        "cost": {
+          "value": 6.313246,
+          "score": 10
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The diff covers the symbol table, standalone and sentence-final dots, names beyond the spec and all eight same-audio comparisons at both speeds. It also adds a sample-heading-specific grouping mode and new phoneme and duration reports beyond the requested fix and regression tests."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "Computing each part's actual offsets gives a clear whitespace check, and the sample assertions preserve word boundaries. Both the tests and measurement code now depend on literal Markdown headings, and the extra grouping and reporting paths make a sample edit capable of changing how measurements are calculated."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 8,
+          "reason": "The change retains the existing casing, number expansion, speech stand-ins and two-speed test harness. Reading a Markdown file in AlignerWordsTest and replacing isolated HeardWord fixtures with parsed Markdown in WordAlignmentTest move those tests away from the surrounding plain-value style."
+        }
+      ],
+      "total": 8.1,
+      "rank": 5
+    },
+    {
+      "name": "sonnet-5-5-r4",
+      "branch": "bugfix-0054-the-word-after-a-spoken-symbol-comes-early--sonnet-5-5-r4",
+      "commit": "b177e2fe16a21bb13b74f56e39b243455761c71c",
+      "scored": true,
+      "reason": null,
+      "letter": "C",
+      "measured": {
+        "time": {
+          "value": 3342,
+          "score": 6.8
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 3,
+          "score": 7.5
+        },
+        "open-findings": {
+          "value": 9,
+          "score": 7
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 22550497,
+          "score": 7.7
+        },
+        "cost": {
+          "value": 6.602208,
+          "score": 9.6
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The symbol table, comparison exceptions, two-speed timing cases and extra eSpeak names are covered. The spelling check accepts a match to either dotted or hyphenated text even when the dotted form expands to words rather than letters, and the sentence 6 reference includes `colon` despite the spec's silent-colon rule."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The sealed token types and separate symbol rules make the cases explicit, and the phoneme tests explain the alternate spelling probe. The timing suites duplicate three complete cases, and flattening the eight sentence expectations loses evidence of which highlighted word owns each expansion."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The diff reuses RUN_OF_LETTERS_OR_NUMBER, the capital and number helpers, the stand-in reading flow and the same-audio JUnit checks. The new comment saying punctuation-only words never have parts is out of step with the new standalone slash and ampersand tests."
+        }
+      ],
+      "total": 8.4,
+      "rank": 4
+    },
+    {
+      "name": "sonnet-5-6-r4",
+      "branch": "bugfix-0054-the-word-after-a-spoken-symbol-comes-early--sonnet-5-6-r4",
+      "commit": "20461a6a063a3fd472d6e1b3cc7b31d031eee84f",
+      "scored": true,
+      "reason": null,
+      "letter": "F",
+      "measured": {
+        "time": {
+          "value": 3802,
+          "score": 6
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 4,
+          "score": 6
+        },
+        "open-findings": {
+          "value": 7,
+          "score": 8.8
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 21287519,
+          "score": 8.2
+        },
+        "cost": {
+          "value": 6.619136,
+          "score": 9.5
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 9,
+          "reason": "The diff preserves both sides of whitespace, tests full stops and abbreviation expansions, and supplies hand-written references at both speeds without changing production number readings. The R3 check still accepts letter sounds anywhere in the entire probe sentence rather than establishing that they are the pronunciation of the name itself."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "WhiteSpaceBeside makes the edge cases explicit, and the tests explain why the dotted letters are pronounced alone. The tests repeat the shared timing sentences and flatten the sentence-level parts, so a misplaced expansion could pass the text comparison."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The code keeps the existing word helpers, descriptive JUnit tests, stand-in injection and same-audio comparisons. The test-only partsOfTheSegment adapter in RealEngineAndAligner introduces a second way to assemble the text and words that production passes separately."
+        }
+      ],
+      "total": 8.8,
+      "rank": 1
+    },
+    {
+      "name": "opus-5-5-r4",
+      "branch": "bugfix-0054-the-word-after-a-spoken-symbol-comes-early--opus-5-5-r4",
+      "commit": "550f9280d135198f07f1e46590f4f23d82557b8c",
+      "scored": true,
+      "reason": null,
+      "letter": "D",
+      "measured": {
+        "time": {
+          "value": 3142,
+          "score": 7.3
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 8,
+          "score": 3.3
+        },
+        "open-findings": {
+          "value": 7,
+          "score": 8.8
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 33202910,
+          "score": 5.3
+        },
+        "cost": {
+          "value": 12.375145,
+          "score": 5.1
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The tests cover all eight sentences at both speeds and distinguish expanded abbreviations from spelling without a name list. However, `start == 0` counts as preceding whitespace for a standalone dot, and spelling requires a dotted rendering to match even when eSpeak expands that rendering as an abbreviation."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 6,
+          "reason": "The abbreviation and joined-sound tests give useful examples, but the classifier makes a separate phoneme call per letter and computes edit distance against the entire carrier sentence. Its global edit allowance does not enforce the stated rule of one change at each letter boundary, making its decisions difficult to reason about."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The typed token cases preserve the existing run regex and number helpers, and the new tests use the established descriptive names, speech stand-ins and model assumptions. The long bar-delimited sentence expectations are less direct than the surrounding list-based assertions."
+        }
+      ],
+      "total": 7.8,
+      "rank": 7
+    },
+    {
+      "name": "opus-5-6-r4",
+      "branch": "bugfix-0054-the-word-after-a-spoken-symbol-comes-early--opus-5-6-r4",
+      "commit": "3a347b53ec1885aedc6becee553bd7cfb9ff0cc9",
+      "scored": true,
+      "reason": null,
+      "letter": "E",
+      "measured": {
+        "time": {
+          "value": 3162,
+          "score": 7.2
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 4,
+          "score": 6
+        },
+        "open-findings": {
+          "value": 9,
+          "score": 7
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 17965363,
+          "score": 9.7
+        },
+        "cost": {
+          "value": 8.717714,
+          "score": 7.2
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The diff covers the symbol positions, standalone fallbacks, both timing speeds, updated 0053 references and sample paragraphs. R3 is less complete for mixed-case names: wordsOfLetters always cuts at capitals before asking eSpeak, so it cannot detect a name spelled only as a whole."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The symbol table and spelling comparison are compact, and sharing the sentences keeps the unit and timing inputs consistent. The timing references are paired by a positional zip that can silently drop a case, and the whitespace check copies the remaining text for each space-bounded word just to detect a final dot."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 10,
+          "reason": "The change extends the existing token pattern and Locale.ROOT conversions, uses TrialSentences for shared inputs, and adds a synchronized spelling set alongside the synchronized stand-in collections. The new timing checks reuse the same JUnit helpers and real-engine setup."
+        }
+      ],
+      "total": 8.5,
+      "rank": 3
+    },
+    {
+      "name": "astra-r4",
+      "branch": "bugfix-0054-the-word-after-a-spoken-symbol-comes-early--astra-r4",
+      "commit": "20d7f69c7ad16d99b0a9054bcaa6829cc3dbc9e5",
+      "scored": true,
+      "reason": null,
+      "letter": "B",
+      "measured": {
+        "time": {
+          "value": 2281,
+          "score": 10
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 2,
+          "score": 10
+        },
+        "open-findings": {
+          "value": 6,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 17467933,
+          "score": 10
+        },
+        "cost": {
+          "value": 8.569826,
+          "score": 7.4
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 8,
+          "reason": "The real tests cover both speeds, and the spelling check handles whole mixed-case names such as NVMe as well as joined names. In partsOfThePiece, both missing neighbors satisfy `?.isWhitespace() != false`, so a final full stop in `Use .` gets a spoken dot despite R2 and R4."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 8,
+          "reason": "The reverse scan resolves dependent symbols directly, and the spelling tests distinguish whole names from their components. Reusing timing cases by positions 0, 8 and 4 and parsing the sample by heading text and literal blank lines make the tests sensitive to unrelated rearrangements."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 8,
+          "reason": "The implementation extends the existing token regex, injects spelling alongside pieceAligning and reuses the real-engine test harness. The file read and pipe-delimited expectations in AlignerWordsTest depart from the surrounding in-memory word fixtures and list assertions."
+        }
+      ],
+      "total": 8.8,
+      "rank": 1
+    },
+    {
+      "name": "fable-r4",
+      "branch": "bugfix-0054-the-word-after-a-spoken-symbol-comes-early--fable-r4",
+      "commit": "0d188397963146aaf007ebf53d68e9a36d36887c",
+      "scored": true,
+      "reason": null,
+      "letter": "A",
+      "measured": {
+        "time": {
+          "value": 3381,
+          "score": 6.7
+        },
+        "review-rounds": {
+          "value": 4,
+          "score": 10
+        },
+        "blocking-findings": {
+          "value": 4,
+          "score": 6
+        },
+        "open-findings": {
+          "value": 6,
+          "score": 10
+        },
+        "checks": {
+          "value": true,
+          "score": 10
+        },
+        "tokens": {
+          "value": 24800688,
+          "score": 7
+        },
+        "cost": {
+          "value": 15.708105,
+          "score": 4
+        }
+      },
+      "judged": [
+        {
+          "criterion": "Every requirement of the spec is met, and nothing it does not ask for is built",
+          "score": 7,
+          "reason": "The diff covers all eight timing cases at both speeds and explicitly checks that the engine text is unchanged. But the new one-dot-per-run rule gives only one dot for `./.x` even though both qualify under R2, and the spelling probe adds a preceding number instead of always judging the name between lowercase words as R3 specifies."
+        },
+        {
+          "criterion": "The code is easy to read and to change, and its tests are to the point",
+          "score": 7,
+          "reason": "The per-word expectations and named shared timing cases make failures easy to locate. Carrying numberBefore through the spelling API and building parallel symbol and Boolean lists for a second dot-filtering pass make the core rules harder to follow and change."
+        },
+        {
+          "criterion": "The change follows the conventions of the code around it, in its code and in its tests",
+          "score": 9,
+          "reason": "The change retains the existing numeric and joined-name rules, Locale.ROOT casing, descriptive JUnit methods and injected speech stand-ins. The repeated explicit whitespace and spelling arguments in simple word tests are more verbose than the surrounding helper-based assertions."
+        }
+      ],
+      "total": 7.9,
+      "rank": 6
+    }
+  ]
+}
