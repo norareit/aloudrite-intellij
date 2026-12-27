@@ -45,6 +45,35 @@ Variants with the same score share a place.
 | `r5` | Astra | sol, sonnet-5-5 (8.8) | | opus-5-6, astra (8.7) |
 | `r5` | Fable | sonnet-5-5 (8.9) | opus-5-6, fable (8.2) | |
 
+## A third scorer
+
+Gemini 4 Neon scored the same five runs later, on high effort through Antigravity CLI. No Gemini model built or
+reviewed a variant here. The results above are left as they were, without its scores.
+
+| Variant | Astra | Fable | Neon | All three |
+| --- | --- | --- | --- | --- |
+| opus-5-6 | 8.84 | 8.40 | 8.98 | 8.74 |
+| fable | 8.76 | 8.48 | 8.80 | 8.68 |
+| sol | 9.00 | 8.04 | 8.82 | 8.62 |
+| sonnet-5-5 | 8.66 | 8.30 | 8.78 | 8.58 |
+| sonnet-5-6 | 8.66 | 8.10 | 8.26 | 8.34 |
+| astra | 8.78 | 7.68 | 8.28 | 8.25 |
+| opus-5-5 | 8.38 | 7.62 | 7.98 | 7.99 |
+
+How much higher the mean of the two OpenAI variants is than that of the five Claude variants:
+
+| Scorer | `r1` | `r2` | `r3` | `r4` | `r5` | Mean |
+| --- | --- | --- | --- | --- | --- | --- |
+| Astra | 0.21 | 0.39 | -0.36 | 0.66 | 0.25 | 0.23 |
+| Fable | -0.14 | -0.10 | -0.81 | 0.22 | -0.77 | -0.32 |
+| Neon | -0.22 | 0.61 | -0.37 | 0.41 | -0.48 | -0.01 |
+
+* Neon lies between the two on the OpenAI models, and gives them on average the same as the Claude variants
+* With its scores the order stays the same, and opus-5-6 comes before fable, with which it shared the first place
+* The criterion on the conventions of the code around the change may favor the Claude variants, for the reason given in
+  [the results of 0054](../../0054/without-neon/README.md#a-third-scorer). The OpenAI variants score lower on it: by 1.7
+  points with Fable, 1.2 with Neon and 0.1 with Astra
+
 ## The variants
 
 Every implementer ran on medium effort.
@@ -67,17 +96,18 @@ reports name them `set-r1.json` to `set-r5.json`, as they were called during the
 
 ## The reports
 
-| Run | Astra | Fable | Astra, code only |
-| --- | --- | --- | --- |
-| `r1` | [report](r1-astra.md) | [report](r1-fable.md) | [report](r1-astra-code-only.md) |
-| `r2` | [report](r2-astra.md) | [report](r2-fable.md) | [report](r2-astra-code-only.md) |
-| `r3` | [report](r3-astra.md) | [report](r3-fable.md) | [report](r3-astra-code-only.md) |
-| `r4` | [report](r4-astra.md) | [report](r4-fable.md) | [report](r4-astra-code-only.md) |
-| `r5` | [report](r5-astra.md) | [report](r5-fable.md) | [report](r5-astra-code-only.md) |
+| Run | Astra | Fable | Neon | Astra, code only |
+| --- | --- | --- | --- | --- |
+| `r1` | [report](r1-astra.md) | [report](r1-fable.md) | [report](r1-neon.md) | [report](r1-astra-code-only.md) |
+| `r2` | [report](r2-astra.md) | [report](r2-fable.md) | [report](r2-neon.md) | [report](r2-astra-code-only.md) |
+| `r3` | [report](r3-astra.md) | [report](r3-fable.md) | [report](r3-neon.md) | [report](r3-astra-code-only.md) |
+| `r4` | [report](r4-astra.md) | [report](r4-fable.md) | [report](r4-neon.md) | [report](r4-astra-code-only.md) |
+| `r5` | [report](r5-astra.md) | [report](r5-fable.md) | [report](r5-neon.md) | [report](r5-astra-code-only.md) |
 
 * Each report gives the scores with the scorer's reasons, and has a JSON file of the same content beside it
-* The two scorings of a run use the same criteria and weights: [`scoring.json`](../../../scoring.json) and
-  [`scoring-fable.json`](../../../scoring-fable.json) differ in the scorer alone
+* The three scorings of a run use the same criteria and weights: [`scoring.json`](../../../scoring.json),
+  [`scoring-fable.json`](../../../scoring-fable.json) and [`scoring-neon.json`](../../../scoring-neon.json) differ in
+  the scorer alone
 * The code-only reports hold the same judgements as those of Astra, weighed by
   [`scoring-code-only.json`](../../../scoring-code-only.json), which leaves out time, tokens, cost and review rounds
 
@@ -92,7 +122,7 @@ node variants/average-scores.mjs variants/results/0049/without-neon/r{1,2,3,4,5}
 * It is one bug fix in one project, run five times. Another kind of work may give another order
 * A score is partly relative to the best variant of its run, and Fable is stricter than Astra, so compare the order
   before the scores
-* The scorers did not know which model built which variant, but both also took part as implementers
+* The scorers did not know which model built which variant, but Astra and Fable also took part as implementers
 * Where an implementer proposed to decline a finding, it was always declined
 * The branches and commits that the reports name, the logs and the usage files are not published. Paths in the reports
   that start with `.variants/` are on the developer's machine
