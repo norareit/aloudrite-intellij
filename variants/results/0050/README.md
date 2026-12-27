@@ -37,6 +37,34 @@ tokens cost at API prices.
 | `r4` | Astra | sonnet-5-6 (9.3) | neon-junie (8.6) | opus-5-6 (8.5) |
 | `r4` | Fable | sonnet-5-6 (8.9) | sol (8.6) | neon-junie (8.2) |
 
+## A third scorer
+
+Gemini 4 Neon scored the same three runs later, on high effort through Antigravity CLI. It is not a neutral scorer
+here: it built two of the variants, and it reviewed all seven. The results above are left as they were, without its
+scores.
+
+| Variant | Astra | Fable | Neon | All three |
+| --- | --- | --- | --- | --- |
+| sonnet-5-6 | 8.70 | 8.37 | 8.73 | 8.60 |
+| sol | 8.77 | 8.13 | 8.27 | 8.39 |
+| neon-junie | 8.57 | 8.00 | 8.50 | 8.36 |
+| opus-5-6 | 8.77 | 7.77 | 8.40 | 8.31 |
+| sonnet-5-5 | 7.97 | 7.37 | 7.83 | 7.72 |
+| opus-5-5 | 7.70 | 7.33 | 7.80 | 7.61 |
+| neon-agy | 7.97 | 6.63 | 7.40 | 7.33 |
+
+How much higher sol is than the mean of the four Claude variants:
+
+| Scorer | `r2` | `r3` | `r4` | Mean |
+| --- | --- | --- | --- | --- |
+| Astra | 0.95 | 0.57 | -0.07 | 0.48 |
+| Fable | 0.25 | 0.22 | 0.80 | 0.42 |
+| Neon | 0.58 | 0.48 | -0.82 | 0.08 |
+
+* With its scores the order stays the same
+* Neon did not favor its own variants more than the others did. Compared with the mean of the four Claude variants, it
+  gave the two of Neon 0.24 less, where Astra gave them 0.02 less and Fable 0.39 less
+
 ## The variants
 
 | Variant | Implementer, on medium effort | Harness |
@@ -56,15 +84,16 @@ Neon each review the work of their own family last. The runs are set up in [`set
 
 ## The reports
 
-| Run | Astra | Fable | Astra, code only |
-| --- | --- | --- | --- |
-| `r2` | [report](r2-astra.md) | [report](r2-fable.md) | [report](r2-astra-code-only.md) |
-| `r3` | [report](r3-astra.md) | [report](r3-fable.md) | [report](r3-astra-code-only.md) |
-| `r4` | [report](r4-astra.md) | [report](r4-fable.md) | [report](r4-astra-code-only.md) |
+| Run | Astra | Fable | Neon | Astra, code only |
+| --- | --- | --- | --- | --- |
+| `r2` | [report](r2-astra.md) | [report](r2-fable.md) | [report](r2-neon.md) | [report](r2-astra-code-only.md) |
+| `r3` | [report](r3-astra.md) | [report](r3-fable.md) | [report](r3-neon.md) | [report](r3-astra-code-only.md) |
+| `r4` | [report](r4-astra.md) | [report](r4-fable.md) | [report](r4-neon.md) | [report](r4-astra-code-only.md) |
 
 * Each report gives the scores with the scorer's reasons, and has a JSON file of the same content beside it
-* The two scorings of a run use the same criteria and weights: [`scoring.json`](../../scoring.json) and
-  [`scoring-fable.json`](../../scoring-fable.json) differ in the scorer alone
+* The three scorings of a run use the same criteria and weights: [`scoring.json`](../../scoring.json),
+  [`scoring-fable.json`](../../scoring-fable.json) and [`scoring-neon.json`](../../scoring-neon.json) differ in
+  the scorer alone
 * The code-only reports hold the same judgements as those of Astra, weighed by
   [`scoring-code-only.json`](../../scoring-code-only.json), which leaves out time, tokens, cost and review rounds
 
