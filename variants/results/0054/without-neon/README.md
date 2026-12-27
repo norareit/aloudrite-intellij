@@ -98,8 +98,10 @@ How much higher the mean of the two OpenAI variants is than that of the five Cla
 | Fable | -0.88 | -1.07 | -1.03 | -0.98 | -0.68 | -0.93 |
 | Neon | -0.59 | -1.10 | -0.86 | -0.76 | -0.51 | -0.76 |
 
-* Neon sides with Fable on the OpenAI models, in the mean of every run. That suggests that Astra is lenient on them
-  rather than that Fable is harsh, but it does not prove it, since two scorers can share a taste
+* Neon sides with Fable on the OpenAI models, in the mean of every run. That suggests that Astra was lenient on them
+  here rather than that Fable was harsh, but it does not prove it, since two scorers can share a taste. In the five runs
+  of [0049](../../0049/without-neon/README.md#a-third-scorer) and
+  [0053](../../0053/without-neon/README.md#a-third-scorer) Neon lies between the two
 * Its order of the variants was closer to that of Fable in `r1` to `r4`, and to that of Astra in `r5`
 * With its scores the order stays the same but for fable and opus-5-6, which change places, 0.01 apart
 * The criterion on the conventions of the code around the change may favor the Claude variants, since Claude Opus 5.5
