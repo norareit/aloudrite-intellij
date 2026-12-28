@@ -79,5 +79,15 @@ timestamp: 2026-12-26T07:16:36Z
   `.reviews/0056-dots-the-voice-does-not-say/review-2026-12-28T154125Z-openai-gpt-6.2-sol.md`. Both Gradle suites passed
   with both real aligner test classes running unskipped. Confirmed the five expected failures before the fix at
   `f7542c0`. Did not verify the highlight in the running IDE or the historical ranking of the unpublished variants.
+- 2026-12-28T15:45:31Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, accepted `S1`, `S2` and `C1` of
+  the last review, as the definition of the orchestrator accepts findings the implementer agrees with, and not as a
+  decision of the human. `S1`: a pair of dots that opens inline code is judged by the word after it alone. `S2`:
+  punctuation at the edge of a neighbouring word no longer hides that it is one letter. `C1`: the white-space test of
+  each gap between words is made once. Fixed in 8ee271a
+- 2026-12-28T15:45:31Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, regression run of `S1` and `S2`:
+  at bd9b71f, without the fix, `AlignerWordsTest` failed in 2 tests
+- 2026-12-28T15:45:32Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, regression run of `C1`: none, as
+  the change to one computation of the gap leaves every output as it was, so no test can fail without it. On the final
+  tree `./gradlew test` passed, with the real aligner tests not skipped. The status is `in-progress`
 
 ## Amendments
