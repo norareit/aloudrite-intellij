@@ -16,5 +16,6 @@ timestamp: 2026-12-26T07:16:36Z
   the engine. Ran 18 examples through the 35 variants of the five runs of unit 0054, and 19 more through five of them.
   Did not look at the highlight in
   the IDE. BTR1 and BTR2 are undecided. The status is `draft`
+- 2026-12-28T14:36:42Z [human] declined BTR1 and BTR2. Both stay out of the unit
 
 ## Amendments
