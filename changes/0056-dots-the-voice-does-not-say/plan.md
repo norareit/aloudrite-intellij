@@ -24,15 +24,18 @@ the first dot of each such run. The other dots of a run get nothing.
 
 ### The rule of `SpokenDots.kt`
 
-An internal pure function, `saidDotRuns(tokens, namedSymbols, context)`, takes the tokens of one part (`Token` and `TokenKind` become internal in `AlignerWords.kt`),
+An internal pure function, `saidDotRuns(tokens, namedSymbols, context)`, takes the tokens of one part (`Token` and
+`TokenKind` become internal in `AlignerWords.kt`),
 the indices of the symbols other than dots that are named, and a `DotContext`, and returns the indices of the first dot
 of each run that is said. A run is a maximal sequence of tokens that are each `.`. `DotContext` holds
 `betweenWhiteSpace`, `wordBefore` and `wordAfter`, described below. In this order, the first case that fits decides:
 
 1. The part is exactly `.` and `betweenWhiteSpace` holds: said, as today, also between two single letters (R4)
-2. The part is exactly `..` and `betweenWhiteSpace` holds: said where `wordAfter` is not null and its first character
-   is a lowercase letter (`Char.isLowerCase`), unless both `wordBefore` and `wordAfter` are a single letter. So
-   `cp -r .. dest` and `cp .. x` give "dot", and `a .. b`, `cd .. && ls`, `mv .. Backup` and `cp .. /tmp` give
+2. The part is exactly `..` and `wordAfter` is not null, with nothing needed before it, so that it also opens inline
+   code: said where the first character of `wordAfter` is a lowercase letter (`Char.isLowerCase`), unless `wordBefore`
+   is exactly a single letter and `wordAfter` is a single letter once punctuation at its edges is trimmed. So
+   `cp -r .. dest`, `cp .. x` and `.. dest` at the start of inline code give "dot", and `a .. b, c` and `a .. b`,
+   `cd .. && ls`, `mv .. Backup` and `cp .. /tmp` give
    nothing (R1)
 3. Otherwise the tokens are walked from the first to the last, with a flag `chained` that starts false:
     * A run of three or more dots is not said, and sets `chained` to false, since an ellipsis is not said and a dot
@@ -117,7 +120,8 @@ place by hand as the README says under "The speech model" before running them.
 - [x] In the same test, through `partsOfTheWordIn` on a sentence in which the example is inline code, check that the
   word `..` gives `["dot"]` in `cp -r .. dest` and `cp .. x`, and nothing in `a .. b`, `cd .. && ls`, `mv .. Backup`,
   `cp .. /tmp` and `cd ..` where the inline code ends, and that `../..` in `cp -r ../.. dest` gives "dot slash" (R1,
-  R6)
+  R6). Later tests of the review findings cover `.. dest` opening inline code, `a .. b, c`, and `a/ .. b`, `(a) .. b`
+  where punctuation before the first letter keeps "dot"
 - [x] In `AlignerWordsTest`, add a test that pins what R4 keeps: `.5` "five", `v.2` "v two" and `1..5` "one five"
   through `assertParts`, and "dot" for the one dot that stands alone in "Use `a . b` here." and in
   "Run `git add . && git commit` now." through `partsOfTheWordIn`. The existing tests of plain sentences, numbers,

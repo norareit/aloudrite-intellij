@@ -16,10 +16,10 @@ internal fun saidDotRuns(tokens: List<Token>, namedSymbols: Set<Int>, context: D
 }
 
 // Two dots that are a word of their own are said before white space and a lowercase letter, wherever they start, but
-// not between two single letters
+// not between two single letters, where punctuation after the second does not make it a longer word
 private fun isSaidBetweenWords(context: DotContext): Boolean {
     val after = context.wordAfter ?: return false
-    return after.first().isLowerCase() && !(isOneLetter(context.wordBefore) && isOneLetter(after))
+    return after.first().isLowerCase() && !(isOneLetter(context.wordBefore) && isOneLetter(after.trim { isPunctuation(it.code) }))
 }
 
 // A dot after an ellipsis is said and a dot after one that was said is not, so each run knows whether it follows a said
@@ -54,6 +54,4 @@ private fun isSaidBefore(tokens: List<Token>, start: Int, end: Int, namedSymbols
     return isSaidAfter && !(isOneLetter(tokens.getOrNull(start - 1)?.text) && isOneLetter(after.text))
 }
 
-// Punctuation at the edge of a word does not make a letter a longer one
-private fun isOneLetter(token: String?): Boolean =
-    token?.trim { isPunctuation(it.code) }?.singleOrNull()?.isLetter() == true
+private fun isOneLetter(token: String?): Boolean = token?.singleOrNull()?.isLetter() == true
