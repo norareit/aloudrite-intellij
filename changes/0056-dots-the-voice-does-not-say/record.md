@@ -102,5 +102,11 @@ timestamp: 2026-12-26T07:16:36Z
 - 2026-12-28T15:52:00Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, regression run of `S3`: at
   bb367c2, without the fix, `AlignerWordsTest` failed in 1 test. `P1` is settled in the plan only. On the final tree
   `./gradlew test` passed, with the real aligner tests not skipped. The status is `in-progress`
+- 2026-12-28T15:54:45Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, reviewed the unit at
+  `cb12bf2c2c304561f43b313e515a0e3b732e27f5` as a delta review from `1d300e442d26b9894367f8187b71190c4f0781b8`. Returned
+  `S4`. Blocking findings: `S4`. The findings are in
+  `.reviews/0056-dots-the-voice-does-not-say/review-2026-12-28T155317Z-openai-gpt-6.2-sol.md`. Both Gradle suites
+  reported no failures with both real aligner test classes running unskipped. Confirmed the expected failure before the
+  fix at `bb367c2`. Did not verify the highlight in the running IDE.
 
 ## Amendments
