@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: in-progress
+status: implemented
 timestamp: 2026-12-26T07:16:36Z
 ---
 
@@ -127,5 +127,7 @@ timestamp: 2026-12-26T07:16:36Z
   corrected `spec.md` for `S5`: the limitation on punctuation next to the two single letters says that punctuation after
   the second letter is passed over and that the word before the pair is taken as it stands, as `isSaidBetweenWords` in
   `SpokenDots.kt` has it, and claims no rule in general. Changed no code. The status is `in-progress`
+- 2026-12-28T16:17:59Z [human] set the unit to implemented, on the review at `9f7f14412c8d727a1af2dda5bd7735724cf969b8`.
+  The status is `implemented`
 
 ## Amendments
