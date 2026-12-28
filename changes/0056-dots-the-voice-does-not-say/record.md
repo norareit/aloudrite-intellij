@@ -121,5 +121,11 @@ timestamp: 2026-12-26T07:16:36Z
   `S5`. Blocking findings: none. The findings are in
   `.reviews/0056-dots-the-voice-does-not-say/review-2026-12-28T160850Z-openai-gpt-6.2-sol.md`. Both Gradle suites passed
   with both real aligner test classes running unskipped. Did not verify the highlight in the running IDE.
+- 2026-12-28T16:15:34Z [human] decided that the wording of `S5` is corrected in the spec before the unit is set to
+  `implemented`
+- 2026-12-28T16:15:34Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, in a session on the Linux host,
+  corrected `spec.md` for `S5`: the limitation on punctuation next to the two single letters says that punctuation after
+  the second letter is passed over and that the word before the pair is taken as it stands, as `isSaidBetweenWords` in
+  `SpokenDots.kt` has it, and claims no rule in general. Changed no code. The status is `in-progress`
 
 ## Amendments

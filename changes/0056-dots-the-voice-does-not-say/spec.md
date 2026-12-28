@@ -114,8 +114,9 @@ stands alone between white space is given as before, also between two single let
   reviewer of this spec measured `dest` 0.44 seconds early at 1.0× in `cp foo/bar.. dest`, 5 of 5. Nor does the voice
   say a pair that is a word of its own after another such pair, as in `cp -r .. .. dest`, where the plugin gives one
   "dot".
-- A limitation: for the row on two single letters, the words on either side of a pair of dots are taken as they stand,
-  and punctuation next to those letters is not judged. With an opening bracket before the first letter or a comma after
+- A limitation: the row on two single letters holds for no punctuation next to those letters in general. Punctuation
+  after the second letter is passed over, as in `a .. b, c`, and the word before the pair is taken as it stands. With an
+  opening bracket before the first letter or a comma after
   it, as in `(a .. b)`, `[a .. b]` and `a, .. b`, the plugin gives a "dot" that the voice does not say, so that the
   silent pair has a start of its own. The reviewer of the build found this as `S4`, after three rounds in which each fix
   for punctuation near such a pair broke another arrangement of it.
