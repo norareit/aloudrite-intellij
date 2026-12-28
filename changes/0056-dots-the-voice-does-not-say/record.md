@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: approved
+status: in-progress
 timestamp: 2026-12-26T07:16:36Z
 ---
 
@@ -63,5 +63,7 @@ timestamp: 2026-12-26T07:16:36Z
   slashes and backslashes, and the words on either side of a word are given to it for the pair that is a word of its
   own. The speech model is not in its folder in this sandbox, so the implementer puts it in place before the real tests.
   The status is `approved`
+- 2026-12-28T15:28:01Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
+  `in-progress`
 
 ## Amendments

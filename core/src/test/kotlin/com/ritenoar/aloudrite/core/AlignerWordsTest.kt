@@ -245,6 +245,54 @@ class AlignerWordsTest {
         }
     }
 
+    @Test
+    fun aRunOfDotsAndTheDotsOfAPathAreGivenAsOftenAsTheVoiceSaysThem() {
+        assertParts("dot slash gradlew", "./gradlew")
+        assertParts("dot slash lib", "../lib")
+        assertParts("foo dot bar", "foo..bar")
+        assertParts("zero dot n", "0..n")
+        assertParts("args", "...args")
+        assertParts("main dev", "main...dev")
+        assertParts("slash lib", ".../lib")
+        assertParts("dot slash slash lib", "../../lib")
+        assertParts("dot slash slash slash bin", "../../../bin")
+        assertParts("dot backslash backslash backslash bin", "..\\..\\..\\bin")
+        assertParts("dot slash env", "../.env")
+        assertParts("e g", "e.g.")
+        assertParts("a z", "a..z")
+        assertParts("slash dot slash lib", ".../../lib")
+        assertParts("dot slash slash dot slash lib", "../.../../lib")
+        assertParts("dot git slash dot slash github", ".git/../.github")
+    }
+
+    @Test
+    fun twoDotsThatAreAWordOfTheirOwnAreGivenOnlyBeforeWhiteSpaceAndALowercaseLetter() {
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `cp -r .. dest` in the folder.", ".."))
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `cp .. x` in the folder.", ".."))
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Run `a .. b` in the folder.", ".."))
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Run `cd .. && ls` in the folder.", ".."))
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Run `mv .. Backup` in the folder.", ".."))
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Run `cp .. /tmp` in the folder.", ".."))
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Run `cd ..` now.", ".."))
+        assertEquals(listOf("dot", "slash"), partsOfTheWordIn("Run `cp -r ../.. dest` in the folder.", "../.."))
+    }
+
+    @Test
+    fun aDotBeforeANumberAndOneDotThatStandsAloneAreGivenAsBefore() {
+        assertParts("five", ".5")
+        assertParts("v two", "v.2")
+        assertParts("one five", "1..5")
+        assertEquals(listOf("dot"), partsOfTheWordIn("Use `a . b` here.", "."))
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `git add . && git commit` now.", "."))
+    }
+
+    // The first word of the pieces of the markdown with this text, given the words next to it as the plugin does
+    private fun partsOfTheWordIn(markdown: String, word: String): List<String> =
+        piecesOfWordsOf(markdown).firstNotNullOf { piece ->
+            val index = piece.words.indexOfFirst { it.text == word }
+            if (index < 0) null else partsOfThePiece(piece, ::namesWithoutSpelling)[index]
+        }
+
     private fun assertParts(expected: String, text: String) = assertEquals(text, expected.split(" "), partsOf(heardWord(text)))
 
     private fun wordsGivenFor(markdown: String) =
