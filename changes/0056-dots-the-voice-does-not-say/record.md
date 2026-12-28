@@ -45,5 +45,10 @@ timestamp: 2026-12-26T07:16:36Z
   more sentences in the same way as before. F7: the time of the reviewer at 1.5× for the sixth sentence. F8: the
   decision for a rule on characters names the limitation as its exception. F9: the example of the non-goal is
   `git add . && git commit`. Measured no times. The spec has 2,030 words. The status is `draft`
+- 2026-12-28T15:20:59Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `8dbf0826883fb05da060352fb711e4fdb757cabc` as a delta from `1ee44e2b5d6cf7c7fcb46d0fb1204d6086a62f10`. Finding F10 is
+  in `.reviews/0056-dots-the-voice-does-not-say/spec-review-2026-12-28T152038Z-openai-gpt-6.3-astra.md`. Checked
+  phonemes and compared starts with the real engine and aligner. Could not verify the full input list of the temporary
+  nine-sentence probe.
 
 ## Amendments
