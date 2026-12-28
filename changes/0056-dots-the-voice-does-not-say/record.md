@@ -73,5 +73,11 @@ timestamp: 2026-12-26T07:16:36Z
   both real test classes with none skipped (the measurement classes skip by design). Checked no file of `HeardWord`,
   `ReadingSegments`, `SpokenMarkdown` or the estimate changed. Did not look at the highlight in the IDE. The status is
   `in-progress`
+- 2026-12-28T15:42:08Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, reviewed the unit at
+  `e252fa5ff12a287e6d75ec97b8b456db66f3a5ff` as a full review. Returned `S1`, `S2` and `C1`. Blocking findings: `S1`,
+  `S2`, `C1`. The findings are in
+  `.reviews/0056-dots-the-voice-does-not-say/review-2026-12-28T154125Z-openai-gpt-6.2-sol.md`. Both Gradle suites passed
+  with both real aligner test classes running unskipped. Confirmed the five expected failures before the fix at
+  `f7542c0`. Did not verify the highlight in the running IDE or the historical ranking of the unpublished variants.
 
 ## Amendments
