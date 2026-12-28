@@ -38,5 +38,12 @@ timestamp: 2026-12-26T07:16:36Z
   `.reviews/0056-dots-the-voice-does-not-say/spec-review-2026-12-28T151114Z-openai-gpt-6.3-astra.md`. Checked the
   changed examples with the real engine and compared starts with the real aligner. Could not verify the full set of
   inputs of the temporary 39-sentence probe.
+- 2026-12-28T15:18:32Z [human] approved fixing F6, F7, F8 and F9 of the delta spec review
+- 2026-12-28T15:18:33Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, in the main session on the Linux
+  host, revised `spec.md`. F6: the row on two dots that end a word holds only those that stand alone or directly follow
+  a slash or a backslash, with `cp lib.. dest` and `cp v2.. dest` among the silent examples, read from the phonemes of 9
+  more sentences in the same way as before. F7: the time of the reviewer at 1.5× for the sixth sentence. F8: the
+  decision for a rule on characters names the limitation as its exception. F9: the example of the non-goal is
+  `git add . && git commit`. Measured no times. The spec has 2,030 words. The status is `draft`
 
 ## Amendments

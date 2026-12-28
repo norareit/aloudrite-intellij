@@ -22,7 +22,7 @@ the plugin.
 | Wait...what is this about? | wait what | wait dot dot dot what | right | alignment fails, 5 of 5 |
 | Run `../../tools/build` to build the plugin. | dot slash slash tools slash build | dot dot slash dot dot slash tools slash build | the words after it about 0.3 to 0.4 s late, 3 of 5 | right |
 | The command `git diff main...dev` shows the changes. | main dev | main dot dot dot dev | right | "shows" 0.26 s late, 5 of 5 |
-| Run `cp -r .. dest` in the folder. | c p r dot dest | c p r dest | "dest" 0.44 s and "in" 0.26 s early, 5 of 5 | not measured |
+| Run `cp -r .. dest` in the folder. | c p r dot dest | c p r dest | "dest" 0.44 s and "in" 0.26 s early, 5 of 5 | "dest" 0.24 s early, 5 of 5 |
 
 * Where the alignment fails, the plugin falls back to the estimate for the whole piece, as without the aligner model
 * The last sentence was measured by the reviewer of this spec on 2026-12-28, in the same way. There the plugin gives a
@@ -50,7 +50,8 @@ The agent measured the alignment, and did not look at the highlight in the IDE.
 The rule looks only at what follows a dot. Each dot of a run is followed by a dot that is said, up to the last, so all
 are given. The aligner then has words for which there is no speech. At 1.5× it fails on some of them, probably because
 the audio is too short to hold all those words. The aligner gives no reason. Two dots that end a word are
-followed by white space, so neither is given, though the voice says "dot" where a lowercase letter comes next.
+followed by white space, so neither is given, though the voice says "dot" where they stand alone or follow a slash or a
+backslash, and a lowercase letter comes next.
 
 The phonemes that the plugin hands the engine show what the voice says:
 
@@ -60,8 +61,8 @@ The phonemes that the plugin hands the engine show what the voice says:
 | Three or more in a row | nothing | `...args`, `main...dev`, `.../lib` |
 | Any that follow a dot already said, with only slashes, backslashes and one or two dots in a row between | nothing | `../../lib` is "dot slash slash lib", `../../../bin` is "dot slash slash slash bin", `..\..\..\bin` is "dot backslash backslash backslash bin", `../.env` is "dot slash env", and `cp -r ../.. dest` is "c p r dot slash dest" |
 | Any between two single letters | nothing | `e.g.`, `a..z`, `a .. b` |
-| Two that end a word, before white space and a lowercase letter | "dot" once | `cp -r .. dest`, `cp .. x`, `cp -r lib/.. dest` |
-| Two that end a word, before anything else or at the end of a piece | nothing | `cd .. && ls`, `mv .. Backup`, `cp .. /tmp`, `cd lib/.. && ls`, and `cd ..` where the inline code ends |
+| Two that end a word, alone or directly after a slash or a backslash, before white space and a lowercase letter | "dot" once | `cp -r .. dest`, `cp .. x`, `cp -r lib/.. dest`, `cp -r lib\.. dest` |
+| Two that end a word in any other case: directly after anything else, before anything else or at the end of a piece | nothing | `cp lib.. dest`, `cp v2.. dest`, `cd .. && ls`, `mv .. Backup`, `cp .. /tmp`, `cd lib/.. && ls`, and `cd ..` where the inline code ends |
 
 Where two rows fit, one that says nothing goes before one that says "dot". An ellipsis is not said, so a dot after it
 is: `.../../lib` is "slash dot slash lib", and `../.../../lib` is "dot slash slash dot slash lib". A letter or a digit
@@ -101,7 +102,7 @@ stands alone between white space is given as before, also between two single let
 - **The table of unit 0054 is corrected here and not in its spec**, which is frozen. For dots, the table of this unit
   takes its place.
 - **A rule on characters and not a question to eSpeak NG for each text**, as unit 0054 has it for symbols. The rule was
-  right for all texts that were tried.
+  right for all texts that were tried but the one of the limitation on `ls ../*.kt` below.
 - A limitation: only slashes and backslashes join a chain of dots. With another symbol between, as in `ls ../*.kt`, the
   plugin gives a "dot" before `kt` that the voice does not say there, though it says the one of `*.kt` and of
   `src/*.kt`. One such path was read from the phonemes and no times were measured, so the rule of the voice is not
@@ -112,7 +113,7 @@ stands alone between white space is given as before, also between two single let
 ## Non-goals
 
 - How the voice says dots, and whether it should say them at all.
-- One dot that stands alone between white space, as in `git add .`, which is BTR3.
+- One dot that stands alone between white space, as in `git add . && git commit`, which is BTR3.
 - The estimate, and what the plugin does where an alignment fails for another reason.
 - Names that begin with an abbreviation, such as `EGA`, which are given as a word though the voice spells them. In the
   sentence that was measured no word came more than 0.1 seconds early or late.
