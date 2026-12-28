@@ -32,5 +32,11 @@ timestamp: 2026-12-26T07:16:36Z
   F4: BTR3, declined, which took requirement 4 with it, so that requirements 5 to 9 are now 4 to 8. F5: the decision on
   the variants only says where a working rule is. Measured no times. The spec has 1,974 words, against 1,672 before. The
   status is `draft`
+- 2026-12-28T15:11:38Z [OpenCode, openai/gpt-6.3-astra] as the spec-reviewer, reviewed `spec.md` and `record.md` at
+  `1ee44e2b5d6cf7c7fcb46d0fb1204d6086a62f10` as a delta from `33ebe66d3898b70a93fcdd3f3d8d3567c6fb090e`. Findings F6,
+  F7, F8 and F9 are in
+  `.reviews/0056-dots-the-voice-does-not-say/spec-review-2026-12-28T151114Z-openai-gpt-6.3-astra.md`. Checked the
+  changed examples with the real engine and compared starts with the real aligner. Could not verify the full set of
+  inputs of the temporary 39-sentence probe.
 
 ## Amendments
