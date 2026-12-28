@@ -3,7 +3,7 @@
 Seven variants built the same feature, [read inline code within its
 sentence](../../../changes/0050-read-inline-code-within-its-sentence/spec.md), from the same spec, plan and commit. The
 whole set was run three times, `r2`, `r3` and `r4`, and each run was scored twice, by GPT-6.3 Astra and by Claude Fable
-5.2, both on high effort.
+5.2, both on high effort. Gemini 4 Neon scored them [later, as a third scorer](#a-third-scorer).
 
 ## Results
 
@@ -32,15 +32,18 @@ tokens cost at API prices.
 | --- | --- | --- | --- | --- |
 | `r2` | Astra | sol (9.2) | neon-junie (8.9) | opus-5-6 (8.7) |
 | `r2` | Fable | neon-junie (8.2) | opus-5-5 (8.1) | sol (8.0) |
+| `r2` | Neon | neon-junie (9.0) | sol (8.5) | opus-5-6 (8.3) |
 | `r3` | Astra | opus-5-6 (9.1) | sol (8.7) | sonnet-5-6 (8.4) |
 | `r3` | Fable | opus-5-6 (8.6) | sonnet-5-6 (8.3) | sol (7.8) |
+| `r3` | Neon | sonnet-5-6 (9.2) | opus-5-6 (9.1) | sol (8.8) |
 | `r4` | Astra | sonnet-5-6 (9.3) | neon-junie (8.6) | opus-5-6 (8.5) |
 | `r4` | Fable | sonnet-5-6 (8.9) | sol (8.6) | neon-junie (8.2) |
+| `r4` | Neon | sonnet-5-6 (9.3) | neon-junie (8.6) | opus-5-5 (8.4) |
 
 ## A third scorer
 
 Gemini 4 Neon scored the same three runs later, on high effort through Antigravity CLI. It is not a neutral scorer
-here: it built two of the variants, and it reviewed all seven. The results above are left as they were, without its
+here: it built two of the variants, and it reviewed all seven. The averages above are left as they were, without its
 scores.
 
 | Variant | Astra | Fable | Neon | All three |

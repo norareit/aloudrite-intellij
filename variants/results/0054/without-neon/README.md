@@ -51,14 +51,19 @@ Variants with the same score share a place.
 | --- | --- | --- | --- | --- |
 | `r1` | Astra | sol, sonnet-5-6, fable (8.6) | | |
 | `r1` | Fable | sonnet-5-5 (8.4) | sonnet-5-6 (8.1) | fable (8.0) |
+| `r1` | Neon | sonnet-5-5, opus-5-5 (8.6) | | fable (8.4) |
 | `r2` | Astra | astra (8.8) | sonnet-5-6 (8.3) | fable (8.0) |
 | `r2` | Fable | opus-5-5, fable (8.3) | | sonnet-5-6 (8.2) |
+| `r2` | Neon | fable (8.9) | opus-5-5, opus-5-6 (8.8) | |
 | `r3` | Astra | opus-5-6 (8.5) | sonnet-5-6 (8.4) | astra, fable (8.3) |
 | `r3` | Fable | sonnet-5-6 (8.7) | opus-5-6, fable (8.5) | |
+| `r3` | Neon | sonnet-5-6, fable (8.5) | | sonnet-5-5 (8.3) |
 | `r4` | Astra | sonnet-5-6, astra (8.8) | | opus-5-6 (8.5) |
 | `r4` | Fable | sonnet-5-6 (9.0) | opus-5-6 (8.5) | sonnet-5-5 (8.3) |
+| `r4` | Neon | sonnet-5-6 (9.5) | opus-5-6 (9.0) | sonnet-5-5 (8.3) |
 | `r5` | Astra | sonnet-5-5 (8.8) | sol, opus-5-6, fable (8.5) | |
 | `r5` | Fable | fable (8.5) | sonnet-5-5 (8.4) | opus-5-6 (8.1) |
+| `r5` | Neon | sonnet-5-5 (8.9) | fable (8.8) | opus-5-6 (8.4) |
 
 ### Blocking findings left open
 
@@ -78,7 +83,7 @@ Each variant had a fixed number of review rounds, so the last review could end w
 
 Astra and Fable are models of companies whose models are also among the variants, and they disagree on the OpenAI
 models. So Gemini 4 Neon scored the same five runs afterwards, on high effort through Antigravity CLI. No Gemini model
-built or reviewed a variant here. The results above are left as they were, without its scores.
+built or reviewed a variant here. The averages above are left as they were, without its scores.
 
 | Variant | Astra | Fable | Neon | All three |
 | --- | --- | --- | --- | --- |

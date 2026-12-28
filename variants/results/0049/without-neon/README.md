@@ -3,8 +3,8 @@
 Seven variants built the same bug fix, [punctuation in inline code cuts the
 sentence](../../../../changes/0049-punctuation-in-inline-code-cuts-the-sentence/spec.md), from the same spec, plan and
 commit. The whole set was run five times, `r1` to `r5`, and each run was scored twice, by GPT-6.3 Astra and by Claude
-Fable 5.2, both on high effort. These runs are not the series `r1` to `r3` of [the earlier results](../README.md), which
-had other reviewers.
+Fable 5.2, both on high effort. Gemini 4 Neon scored them [later, as a third scorer](#a-third-scorer). These runs are
+not the series `r1` to `r3` of [the earlier results](../README.md), which had other reviewers.
 
 ## Results
 
@@ -36,19 +36,24 @@ Variants with the same score share a place.
 | --- | --- | --- | --- | --- |
 | `r1` | Astra | sol, opus-5-6, fable (9.1) | | |
 | `r1` | Fable | fable (8.4) | opus-5-6 (8.0) | sol, sonnet-5-5 (7.8) |
+| `r1` | Neon | opus-5-6, fable (9.1) | | sol (8.5) |
 | `r2` | Astra | sonnet-5-5, astra (9.2) | | sol (8.9) |
 | `r2` | Fable | fable (8.7) | sonnet-5-5 (8.6) | opus-5-6 (8.4) |
+| `r2` | Neon | sol (9.2) | opus-5-6 (9.0) | sonnet-5-5, astra, fable (8.9) |
 | `r3` | Astra | sonnet-5-6 (9.5) | fable (9.4) | sol, opus-5-6 (9.0) |
 | `r3` | Fable | sonnet-5-6, fable (9.0) | | opus-5-6 (8.7) |
+| `r3` | Neon | fable (9.6) | sonnet-5-6, opus-5-6 (9.2) | |
 | `r4` | Astra | astra (9.4) | sol (9.2) | opus-5-5 (9.1) |
 | `r4` | Fable | sol (8.8) | opus-5-6 (8.7) | sonnet-5-6 (8.6) |
+| `r4` | Neon | sol (9.3) | sonnet-5-6, opus-5-6 (9.1) | |
 | `r5` | Astra | sol, sonnet-5-5 (8.8) | | opus-5-6, astra (8.7) |
 | `r5` | Fable | sonnet-5-5 (8.9) | opus-5-6, fable (8.2) | |
+| `r5` | Neon | sonnet-5-5 (9.4) | opus-5-6 (8.5) | sonnet-5-6 (8.1) |
 
 ## A third scorer
 
 Gemini 4 Neon scored the same five runs later, on high effort through Antigravity CLI. No Gemini model built or
-reviewed a variant here. The results above are left as they were, without its scores.
+reviewed a variant here. The averages above are left as they were, without its scores.
 
 | Variant | Astra | Fable | Neon | All three |
 | --- | --- | --- | --- | --- |
