@@ -116,5 +116,10 @@ timestamp: 2026-12-26T07:16:36Z
   corrected `spec.md` on the decision on `S4`: a limitation among the decisions says that punctuation next to the single
   letters around a pair of dots is not judged, with the examples of the review. Changed no code and ran no test. The
   spec has 2,241 words. The status is `in-progress`
+- 2026-12-28T16:11:13Z [OpenCode, openai/gpt-6.2-sol] as the reviewer, reviewed the unit at
+  `9f7f14412c8d727a1af2dda5bd7735724cf969b8` as a delta review from `cb12bf2c2c304561f43b313e515a0e3b732e27f5`. Returned
+  `S5`. Blocking findings: none. The findings are in
+  `.reviews/0056-dots-the-voice-does-not-say/review-2026-12-28T160850Z-openai-gpt-6.2-sol.md`. Both Gradle suites passed
+  with both real aligner test classes running unskipped. Did not verify the highlight in the running IDE.
 
 ## Amendments
