@@ -11,7 +11,7 @@
     "markdown"
   ],
   "devDependencies": {
-    "agentrite": "^9.7.0",
+    "agentrite": "^9.8.0",
     "agentrite-variants": "file:vendor/agentrite-variants-1.1.0.tgz"
   },
   "scripts": {
