@@ -278,6 +278,18 @@ class AlignerWordsTest {
     }
 
     @Test
+    fun twoDotsThatOpenInlineCodeAreGivenBeforeALowercaseLetter() {
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `.. dest` now.", ".."))
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Run `.. Dest` now.", ".."))
+    }
+
+    @Test
+    fun punctuationAfterASingleLetterDoesNotMakeTwoDotsBetweenLettersSaid() {
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Use `a .. b, c` now.", ".."))
+        assertEquals(emptyList<String>(), partsOfTheWordIn("Run `a .. b.` now.", ".."))
+    }
+
+    @Test
     fun aDotBeforeANumberAndOneDotThatStandsAloneAreGivenAsBefore() {
         assertParts("five", ".5")
         assertParts("v two", "v.2")
