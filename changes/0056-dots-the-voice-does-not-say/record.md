@@ -1,6 +1,6 @@
 ---
 kind: bug
-status: draft
+status: approved
 timestamp: 2026-12-26T07:16:36Z
 ---
 
@@ -57,5 +57,6 @@ timestamp: 2026-12-26T07:16:36Z
   the decisions says that a pair that ends a longer word is given nothing as in version 1.1.1, with the paths where the
   voice says it and where not. Read no phonemes and measured no times for it. The spec has 2,133 words. The status is
   `draft`
+- 2026-12-28T15:23:40Z [human] approved the spec. The status is `approved`
 
 ## Amendments
