@@ -110,7 +110,11 @@ model
 is given to it as the words the voice says for it. Code and paths are cut at the
 punctuation and symbols inside them, at the capitals of a joined name and between letters and digits, so that
 `core/WordAlignment.kt` is given as "core slash word alignment dot k t". Symbols are named where the voice says them:
-for example, "slash" everywhere, "dot" before a letter in a filename, and "dash" between digits. The plugin asks
+for example, "slash" everywhere, "dot" before a letter in a filename, and "dash" between digits. A run of dots is given
+as often as the voice says it: one or two dots in a row before a letter or a named symbol as one "dot", three or more as
+nothing, and a dot that follows a said dot in a path, with only slashes, backslashes and runs of one or two dots
+between, as nothing, so that `../../lib` is given as "dot slash slash lib". Two dots that are a word of their own are
+given as "dot" only before white space and a lowercase letter, as in `cp -r .. dest`. The plugin asks
 eSpeak NG how a name is said between words in lower case. If the voice spells it out there, the aligner gets its
 letters as separate words. If cutting a joined name would introduce spelled letters that the voice does not say,
 the aligner gets the whole name as one word. Each number is given in words, with "point" for the point
