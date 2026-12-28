@@ -290,6 +290,14 @@ class AlignerWordsTest {
     }
 
     @Test
+    fun punctuationBeforeASingleLetterKeepsTwoDotsBetweenThemSaid() {
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `a/ .. b` now.", ".."))
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `a\\ .. b` now.", ".."))
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `(a) .. b` now.", ".."))
+        assertEquals(listOf("dot"), partsOfTheWordIn("Run `[a] .. b` now.", ".."))
+    }
+
+    @Test
     fun aDotBeforeANumberAndOneDotThatStandsAloneAreGivenAsBefore() {
         assertParts("five", ".5")
         assertParts("v two", "v.2")
