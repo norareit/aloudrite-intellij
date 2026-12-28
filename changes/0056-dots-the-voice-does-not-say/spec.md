@@ -50,8 +50,8 @@ The agent measured the alignment, and did not look at the highlight in the IDE.
 The rule looks only at what follows a dot. Each dot of a run is followed by a dot that is said, up to the last, so all
 are given. The aligner then has words for which there is no speech. At 1.5× it fails on some of them, probably because
 the audio is too short to hold all those words. The aligner gives no reason. Two dots that end a word are
-followed by white space, so neither is given, though the voice says "dot" where they stand alone or follow a slash or a
-backslash, and a lowercase letter comes next.
+followed by white space, so neither is given, though the voice says "dot" where they are a word of their own and a
+lowercase letter comes next.
 
 The phonemes that the plugin hands the engine show what the voice says:
 
@@ -61,13 +61,13 @@ The phonemes that the plugin hands the engine show what the voice says:
 | Three or more in a row | nothing | `...args`, `main...dev`, `.../lib` |
 | Any that follow a dot already said, with only slashes, backslashes and one or two dots in a row between | nothing | `../../lib` is "dot slash slash lib", `../../../bin` is "dot slash slash slash bin", `..\..\..\bin` is "dot backslash backslash backslash bin", `../.env` is "dot slash env", and `cp -r ../.. dest` is "c p r dot slash dest" |
 | Any between two single letters | nothing | `e.g.`, `a..z`, `a .. b` |
-| Two that end a word, alone or directly after a slash or a backslash, before white space and a lowercase letter | "dot" once | `cp -r .. dest`, `cp .. x`, `cp -r lib/.. dest`, `cp -r lib\.. dest` |
-| Two that end a word in any other case: directly after anything else, before anything else or at the end of a piece | nothing | `cp lib.. dest`, `cp v2.. dest`, `cd .. && ls`, `mv .. Backup`, `cp .. /tmp`, `cd lib/.. && ls`, and `cd ..` where the inline code ends |
+| Two that are a word of their own, before white space and a lowercase letter | "dot" once | `cp -r .. dest`, `cp .. x` |
+| Two that are a word of their own, before anything else or at the end of a piece | nothing | `cd .. && ls`, `mv .. Backup`, `cp .. /tmp`, and `cd ..` where the inline code ends |
 
 Where two rows fit, one that says nothing goes before one that says "dot". An ellipsis is not said, so a dot after it
 is: `.../../lib` is "slash dot slash lib", and `../.../../lib` is "dot slash slash dot slash lib". A letter or a digit
-between also starts anew: `.git/../.github` is "dot git slash dot slash github". The rows on two dots that end a word
-were read from the phonemes on 2026-12-28.
+between also starts anew: `.git/../.github` is "dot git slash dot slash github". The rows on two dots that are a word of
+their own were read from the phonemes on 2026-12-28.
 
 ## Fix
 
@@ -107,6 +107,13 @@ stands alone between white space is given as before, also between two single let
   plugin gives a "dot" before `kt` that the voice does not say there, though it says the one of `*.kt` and of
   `src/*.kt`. One such path was read from the phonemes and no times were measured, so the rule of the voice is not
   known.
+- A limitation: two dots that end a longer word are given nothing, as in version 1.1.1. Before white space and a
+  lowercase letter the voice says "dot" for some of them, as in `cp -r lib/.. dest`, `cp -r lib\.. dest`,
+  `cp foo/bar.. dest` and `cp src/lib.. dest`, and not for others, as in `cp lib.. dest`, `cp v2.. dest` and
+  `cp -r .../.. dest`. No rule on the characters was found that tells them apart. Where the "dot" is missing, the
+  reviewer of this spec measured `dest` 0.44 seconds early at 1.0× in `cp foo/bar.. dest`, 5 of 5. Nor does the voice
+  say a pair that is a word of its own after another such pair, as in `cp -r .. .. dest`, where the plugin gives one
+  "dot".
 - A limitation: a dot is judged by the characters around it. An abbreviation joined to the next word, as `Mr.Smith`, is
   still given a "dot" that the voice does not say, as unit 0054 has it.
 

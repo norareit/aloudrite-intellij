@@ -50,5 +50,12 @@ timestamp: 2026-12-26T07:16:36Z
   in `.reviews/0056-dots-the-voice-does-not-say/spec-review-2026-12-28T152038Z-openai-gpt-6.3-astra.md`. Checked
   phonemes and compared starts with the real engine and aligner. Could not verify the full input list of the temporary
   nine-sentence probe.
+- 2026-12-28T15:23:14Z [human] decided F10 of the second delta spec review: to record it as a limitation and keep only
+  the pair of dots that is a word of its own
+- 2026-12-28T15:23:15Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, in the main session on the Linux
+  host, revised `spec.md`. F10: the rows on two dots hold only a pair that is a word of its own, and a limitation among
+  the decisions says that a pair that ends a longer word is given nothing as in version 1.1.1, with the paths where the
+  voice says it and where not. Read no phonemes and measured no times for it. The spec has 2,133 words. The status is
+  `draft`
 
 ## Amendments
