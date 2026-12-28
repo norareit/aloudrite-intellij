@@ -58,5 +58,10 @@ timestamp: 2026-12-26T07:16:36Z
   voice says it and where not. Read no phonemes and measured no times for it. The spec has 2,133 words. The status is
   `draft`
 - 2026-12-28T15:23:40Z [human] approved the spec. The status is `approved`
+- 2026-12-28T15:27:33Z [Claude Code, anthropic/claude-opus-5-5] as the planner, wrote `plan.md` against the tree at
+  `f3159c2`. The dot rule moves to a new module that judges a run of dots as one and follows a chain of dots over
+  slashes and backslashes, and the words on either side of a word are given to it for the pair that is a word of its
+  own. The speech model is not in its folder in this sandbox, so the implementer puts it in place before the real tests.
+  The status is `approved`
 
 ## Amendments
