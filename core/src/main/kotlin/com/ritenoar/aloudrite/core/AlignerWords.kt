@@ -22,14 +22,14 @@ fun partsOfThePiece(piece: ReadingSegment, nameWords: (name: String, parts: List
         afterWord = start + word.text.length
         start until afterWord
     }
+    // Whether only white space lies between a word and the next one
+    val blankAfter = places.zipWithNext { word, next -> text.substring(word.last + 1, next.first).isBlank() }
     return piece.words.mapIndexed { index, word ->
         val place = places[index]
         val beforeIsBlank = place.first > firstContent && text[place.first - 1].isWhitespace()
         val afterIsBlank = place.last + 1 <= lastContent && text[place.last + 1].isWhitespace()
-        val wordBefore = places.getOrNull(index - 1)?.let { previous -> text.substring(previous.last + 1, place.first) }
-            ?.takeIf { it.isBlank() }?.let { piece.words[index - 1].text }
-        val wordAfter = places.getOrNull(index + 1)?.let { next -> text.substring(place.last + 1, next.first) }
-            ?.takeIf { it.isBlank() }?.let { piece.words[index + 1].text }
+        val wordBefore = piece.words.getOrNull(index - 1)?.text?.takeIf { blankAfter[index - 1] }
+        val wordAfter = piece.words.getOrNull(index + 1)?.text?.takeIf { blankAfter[index] }
         partsOf(word, WordBoundaries(beforeIsBlank, afterIsBlank, wordBefore, wordAfter), nameWords)
     }
 }

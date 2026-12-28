@@ -1,7 +1,7 @@
 package com.ritenoar.aloudrite.core
 
-// What lies around a part of a word, for the two dots that are a word of their own: whether white space lies on both
-// sides of the part, and the words next to it, null where anything but white space lies between
+// What lies around a part of a word: whether white space lies on both sides of the part, for one dot, and the words
+// next to it, for two dots that are a word of their own, null where anything but white space lies between
 internal data class DotContext(val betweenWhiteSpace: Boolean, val wordBefore: String?, val wordAfter: String?)
 
 private const val DOT = "."
@@ -11,12 +11,12 @@ private const val DOT = "."
 internal fun saidDotRuns(tokens: List<Token>, namedSymbols: Set<Int>, context: DotContext): List<Int> {
     val texts = tokens.map { it.text }
     if (texts == listOf(DOT) && context.betweenWhiteSpace) return listOf(0)
-    if (texts == listOf(DOT, DOT) && context.betweenWhiteSpace) return if (isSaidBetweenWords(context)) listOf(0) else emptyList()
+    if (texts == listOf(DOT, DOT) && context.wordAfter != null) return if (isSaidBetweenWords(context)) listOf(0) else emptyList()
     return saidDotRunsOfAPath(tokens, namedSymbols)
 }
 
-// Two dots that are a word of their own are said before white space and a lowercase letter, but not between two single
-// letters
+// Two dots that are a word of their own are said before white space and a lowercase letter, wherever they start, but
+// not between two single letters
 private fun isSaidBetweenWords(context: DotContext): Boolean {
     val after = context.wordAfter ?: return false
     return after.first().isLowerCase() && !(isOneLetter(context.wordBefore) && isOneLetter(after))
@@ -54,4 +54,6 @@ private fun isSaidBefore(tokens: List<Token>, start: Int, end: Int, namedSymbols
     return isSaidAfter && !(isOneLetter(tokens.getOrNull(start - 1)?.text) && isOneLetter(after.text))
 }
 
-private fun isOneLetter(token: String?): Boolean = token?.singleOrNull()?.isLetter() == true
+// Punctuation at the edge of a word does not make a letter a longer one
+private fun isOneLetter(token: String?): Boolean =
+    token?.trim { isPunctuation(it.code) }?.singleOrNull()?.isLetter() == true
