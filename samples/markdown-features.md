@@ -178,6 +178,12 @@ It costs $12.50 a month and is paid on the 1st of the month.
 
 Write `SpeechService.kt`, an application-level light service, `@Service(Service.Level.APP)`, that is `Disposable`.
 
+## Dots that the voice does not say
+
+The directory `../../../bin` is available.
+
+Run `../../../../gradlew test` in the folder of the module.
+
 ## Chapter 1: The tower
 
 The lighthouse stood at the end of a narrow spit of rock, and for most of the year nobody went near it. The keeper
