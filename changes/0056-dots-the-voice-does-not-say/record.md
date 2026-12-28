@@ -95,5 +95,12 @@ timestamp: 2026-12-26T07:16:36Z
   `.reviews/0056-dots-the-voice-does-not-say/review-2026-12-28T154753Z-openai-gpt-6.2-sol.md`. Both Gradle suites passed
   with both real aligner test classes running unskipped. Confirmed the two expected failures before the fixes at
   `bd9b71f`. Did not verify the highlight in the running IDE.
+- 2026-12-28T15:52:00Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, accepted `S3` and `P1` of the last
+  review, as the definition of the orchestrator accepts findings the implementer agrees with, and not as a decision of
+  the human. `S3`: only punctuation after the second single letter is ignored, so `a/ .. b` and `(a) .. b` keep their
+  "dot". `P1`: the plan describes the rule that needs white space only after the pair. Fixed in 4619ede
+- 2026-12-28T15:52:00Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, regression run of `S3`: at
+  bb367c2, without the fix, `AlignerWordsTest` failed in 1 test. `P1` is settled in the plan only. On the final tree
+  `./gradlew test` passed, with the real aligner tests not skipped. The status is `in-progress`
 
 ## Amendments
