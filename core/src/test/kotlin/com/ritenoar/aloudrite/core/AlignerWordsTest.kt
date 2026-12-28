@@ -5,7 +5,7 @@ import org.junit.Test
 import java.util.Locale
 
 class AlignerWordsTest {
-    private fun partsOf(word: HeardWord): List<String> = partsOf(word, WordBoundaries(true, true), ::namesWithoutSpelling)
+    private fun partsOf(word: HeardWord): List<String> = partsOf(word, WordBoundaries(true, true, null, null), ::namesWithoutSpelling)
 
     private fun heardWord(text: String) = HeardWord(SourceRange(0, text.length), SourceRange(0, text.length), text.length, text)
 
@@ -110,7 +110,7 @@ class AlignerWordsTest {
     fun asksAboutWholeJoinedNamesAndTheirPiecesAsWrittenButNotNamesWithNonletters() {
         val asked = mutableListOf<String>()
         val spelled = setOf("APP", "kt", "XML")
-        fun wordsOf(text: String) = partsOf(heardWord(text), WordBoundaries(true, true)) { name, parts ->
+        fun wordsOf(text: String) = partsOf(heardWord(text), WordBoundaries(true, true, null, null)) { name, parts ->
             wordsOfName(name, parts, { candidate ->
                 asked += candidate
                 candidate in spelled

@@ -2,7 +2,13 @@ package com.ritenoar.aloudrite.core
 
 // What the aligner is given for a word of the plugin, on plain values
 
-internal data class WordBoundaries(val beforeIsBlank: Boolean, val afterIsBlank: Boolean)
+// The words next to a word are null where anything but white space lies between the two in the text of the piece
+internal data class WordBoundaries(
+    val beforeIsBlank: Boolean,
+    val afterIsBlank: Boolean,
+    val wordBefore: String?,
+    val wordAfter: String?,
+)
 
 // A dot after inline code has no space next to the closing quote, even when it is a separate HeardWord
 fun partsOfThePiece(piece: ReadingSegment, nameWords: (name: String, parts: List<String>) -> List<String>): List<List<String>> {
@@ -11,12 +17,20 @@ fun partsOfThePiece(piece: ReadingSegment, nameWords: (name: String, parts: List
     val firstContent = text.indexOfFirst { !it.isWhitespace() }
     val lastContent = text.indexOfLast { !it.isWhitespace() }
     var afterWord = 0
-    return piece.words.map { word ->
+    val places = piece.words.map { word ->
         val start = text.indexOf(word.text, startIndex = afterWord)
         afterWord = start + word.text.length
-        val beforeIsBlank = start > firstContent && text[start - 1].isWhitespace()
-        val afterIsBlank = afterWord <= lastContent && text[afterWord].isWhitespace()
-        partsOf(word, WordBoundaries(beforeIsBlank, afterIsBlank), nameWords)
+        start until afterWord
+    }
+    return piece.words.mapIndexed { index, word ->
+        val place = places[index]
+        val beforeIsBlank = place.first > firstContent && text[place.first - 1].isWhitespace()
+        val afterIsBlank = place.last + 1 <= lastContent && text[place.last + 1].isWhitespace()
+        val wordBefore = places.getOrNull(index - 1)?.let { previous -> text.substring(previous.last + 1, place.first) }
+            ?.takeIf { it.isBlank() }?.let { piece.words[index - 1].text }
+        val wordAfter = places.getOrNull(index + 1)?.let { next -> text.substring(place.last + 1, next.first) }
+            ?.takeIf { it.isBlank() }?.let { piece.words[index + 1].text }
+        partsOf(word, WordBoundaries(beforeIsBlank, afterIsBlank, wordBefore, wordAfter), nameWords)
     }
 }
 
@@ -31,7 +45,12 @@ internal fun partsOf(
     return parts.flatMapIndexed { index, part ->
         val beforeIsBlank = index > 0 || boundaries.beforeIsBlank
         val afterIsBlank = index < parts.lastIndex || boundaries.afterIsBlank
-        spokenWordsOf(part, beforeIsBlank && afterIsBlank, nameWords)
+        val context = DotContext(
+            beforeIsBlank && afterIsBlank,
+            wordBefore = if (index > 0) parts[index - 1] else boundaries.wordBefore,
+            wordAfter = if (index < parts.lastIndex) parts[index + 1] else boundaries.wordAfter,
+        )
+        spokenWordsOf(part, context, nameWords)
     }
 }
 
@@ -41,12 +60,12 @@ const val WORD_THE_LEXICON_LACKS = "emoji"
 
 private fun spokenWordsOf(
     part: String,
-    betweenWhiteSpace: Boolean,
+    context: DotContext,
     nameWords: (name: String, parts: List<String>) -> List<String>,
 ): List<String> {
     if (part.codePoints().anyMatch { it > MAXIMUM_BASIC_CODE_POINT }) return listOf(WORD_THE_LEXICON_LACKS)
     val tokens = tokensOf(part)
-    val symbols = namedSymbolsIn(tokens, betweenWhiteSpace)
+    val symbols = namedSymbolsIn(tokens, context)
     return tokens.flatMapIndexed { index, token ->
         when (token.kind) {
             TokenKind.SYMBOL -> symbols[index].orEmpty()
@@ -59,9 +78,9 @@ private fun spokenWordsOf(
     }
 }
 
-private enum class TokenKind { LETTERS, NUMBER, SYMBOL }
+internal enum class TokenKind { LETTERS, NUMBER, SYMBOL }
 
-private data class Token(val text: String, val kind: TokenKind)
+internal data class Token(val text: String, val kind: TokenKind)
 
 private fun tokensOf(part: String): List<Token> = LETTERS_NUMBER_OR_SYMBOL.findAll(part).map { match ->
     val kind = when {
@@ -72,17 +91,15 @@ private fun tokensOf(part: String): List<Token> = LETTERS_NUMBER_OR_SYMBOL.findA
     Token(match.value, kind)
 }.toList()
 
-private fun namedSymbolsIn(tokens: List<Token>, betweenWhiteSpace: Boolean): Map<Int, List<String>> = buildMap {
-    // A dot before a symbol is spoken only if that symbol is spoken in its own context
-    for (index in tokens.indices.reversed()) {
-        val token = tokens[index]
-        if (token.kind != TokenKind.SYMBOL) continue
-        val words = wordsOfSymbol(
-            token.text.single(), tokens.getOrNull(index - 1)?.text, tokens.getOrNull(index + 1)?.text,
-            containsKey(index + 1), tokens.size == 1 && betweenWhiteSpace,
-        )
-        if (words.isNotEmpty()) put(index, words)
+private fun namedSymbolsIn(tokens: List<Token>, context: DotContext): Map<Int, List<String>> {
+    val named = buildMap {
+        tokens.forEachIndexed { index, token ->
+            if (token.kind != TokenKind.SYMBOL || token.text == ".") return@forEachIndexed
+            val words = wordsOfSymbol(token.text.single(), tokens.getOrNull(index - 1)?.text, tokens.getOrNull(index + 1)?.text)
+            if (words.isNotEmpty()) put(index, words)
+        }
     }
+    return named + saidDotRuns(tokens, named.keys, context).associateWith { listOf("dot") }
 }
 
 // The voice says "point" between the parts of a version and of a decimal
