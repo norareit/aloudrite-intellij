@@ -24,7 +24,7 @@ the first dot of each such run. The other dots of a run get nothing.
 
 ### The rule of `SpokenDots.kt`
 
-An internal pure function, `saidDotRuns(tokens, namedSymbols, context)`, takes the texts of the tokens of one part,
+An internal pure function, `saidDotRuns(tokens, namedSymbols, context)`, takes the tokens of one part (`Token` and `TokenKind` become internal in `AlignerWords.kt`),
 the indices of the symbols other than dots that are named, and a `DotContext`, and returns the indices of the first dot
 of each run that is said. A run is a maximal sequence of tokens that are each `.`. `DotContext` holds
 `betweenWhiteSpace`, `wordBefore` and `wordAfter`, described below. In this order, the first case that fits decides:
@@ -104,71 +104,71 @@ place by hand as the README says under "The speech model" before running them.
 
 ## Tasks
 
-- [ ] In `AlignerWordsTest`, add a helper `partsOfTheWordIn(markdown, word)` that returns the parts that
+- [x] In `AlignerWordsTest`, add a helper `partsOfTheWordIn(markdown, word)` that returns the parts that
   `partsOfThePiece` with `::namesWithoutSpelling` gives for the first word of the pieces of `markdown` whose text is
   `word`, so that a pair that is a word of its own is tested with its neighbours (R6)
-- [ ] In `AlignerWordsTest`, add a test that every example of the table under "Root cause" of the spec, and the three of
+- [x] In `AlignerWordsTest`, add a test that every example of the table under "Root cause" of the spec, and the three of
   the paragraph under it, gives the words the table says, as the stand-in spells names, which spells none: `./gradlew`
   "dot slash gradlew", `../lib` "dot slash lib", `foo..bar` "foo dot bar", `0..n` "zero dot n", `...args` "args",
   `main...dev` "main dev", `.../lib` "slash lib", `../../lib` "dot slash slash lib", `../../../bin`
   "dot slash slash slash bin", `..\..\..\bin` "dot backslash backslash backslash bin", `../.env` "dot slash env",
   `e.g.` "e g", `a..z` "a z", `.../../lib` "slash dot slash lib", `../.../../lib` "dot slash slash dot slash lib" and
   `.git/../.github` "dot git slash dot slash github", each through `assertParts` (R1, R6)
-- [ ] In the same test, through `partsOfTheWordIn` on a sentence in which the example is inline code, check that the
+- [x] In the same test, through `partsOfTheWordIn` on a sentence in which the example is inline code, check that the
   word `..` gives `["dot"]` in `cp -r .. dest` and `cp .. x`, and nothing in `a .. b`, `cd .. && ls`, `mv .. Backup`,
   `cp .. /tmp` and `cd ..` where the inline code ends, and that `../..` in `cp -r ../.. dest` gives "dot slash" (R1,
   R6)
-- [ ] In `AlignerWordsTest`, add a test that pins what R4 keeps: `.5` "five", `v.2` "v two" and `1..5` "one five"
+- [x] In `AlignerWordsTest`, add a test that pins what R4 keeps: `.5` "five", `v.2` "v two" and `1..5` "one five"
   through `assertParts`, and "dot" for the one dot that stands alone in "Use `a . b` here." and in
   "Run `git add . && git commit` now." through `partsOfTheWordIn`. The existing tests of plain sentences, numbers,
   points and other symbols stay as they are and also cover R4 (R4, R6)
-- [ ] Commit point 1: the tests without the aligner. The test of the table fails, and the test of R4 passes
-- [ ] In `RealAlignerTimesTest`, make `referenceWordsOf` look a word up by its text as written and then by its bare text
+- [x] Commit point 1: the tests without the aligner. The test of the table fails, and the test of R4 passes
+- [x] In `RealAlignerTimesTest`, make `referenceWordsOf` look a word up by its text as written and then by its bare text
   (R3)
-- [ ] In `RealAlignerTimesTest`, add `DOT_SENTENCES` with the six sentences of "Observed behavior", their reference
+- [x] In `RealAlignerTimesTest`, add `DOT_SENTENCES` with the six sentences of "Observed behavior", their reference
   words and first compared words as the approach gives them, and the tests at 1.0× and at 1.5× that run them through
   `assertTheStartsAreThoseOfTheReference` (R3, R6)
-- [ ] In `RealAlignerTimesTest`, add the test at 1.5× that the alignment of each piece of the first three sentences of
+- [x] In `RealAlignerTimesTest`, add the test at 1.5× that the alignment of each piece of the first three sentences of
   `DOT_SENTENCES` does not fail, naming each piece whose alignment failed (R2, R6)
-- [ ] With the fp32 model in place, run `RealAlignerTimesTest` and confirm that the test of R2 fails before the fix and
+- [x] With the fp32 model in place, run `RealAlignerTimesTest` and confirm that the test of R2 fails before the fix and
   that none of the new tests is skipped (R6)
-- [ ] Commit point 2: the tests with the real engine and aligner
-- [ ] Add `SpokenDots.kt` with `DotContext`, `saidDotRuns` and `isOneLetter`, by the rule of the approach (R1, R4)
-- [ ] In `SpokenSymbols.kt`, remove the dot from `SYMBOL_NAMES` and from `wordsOfSymbol`, remove the parameters
+- [x] Commit point 2: the tests with the real engine and aligner
+- [x] Add `SpokenDots.kt` with `DotContext`, `saidDotRuns` and `isOneLetter`, by the rule of the approach (R1, R4)
+- [x] In `SpokenSymbols.kt`, remove the dot from `SYMBOL_NAMES` and from `wordsOfSymbol`, remove the parameters
   `followedBySpokenSymbol` and `aloneBetweenBlanks` and the function `isOneLetter` (R1)
-- [ ] In `AlignerWords.kt`, add `wordBefore` and `wordAfter` to `WordBoundaries`, fill them in `partsOfThePiece`, build
+- [x] In `AlignerWords.kt`, add `wordBefore` and `wordAfter` to `WordBoundaries`, fill them in `partsOfThePiece`, build
   a
   `DotContext` for each part in `partsOf`, and make `namedSymbolsIn` name the other symbols and then the runs that
   `saidDotRuns` returns. Update the callers of `WordBoundaries` in the tests, as the helper `partsOf` of
   `AlignerWordsTest`, with null for both words (R1, R4, R5)
-- [ ] Run `./gradlew :core:test` and confirm that the tests of commit point 1 pass (R1, R4)
-- [ ] With the fp32 model in place, run `RealAlignerTimesTest` and `RealAlignerTest` and confirm that all pass and none
+- [x] Run `./gradlew :core:test` and confirm that the tests of commit point 1 pass (R1, R4)
+- [x] With the fp32 model in place, run `RealAlignerTimesTest` and `RealAlignerTest` and confirm that all pass and none
   is skipped (R2, R3, R7)
-- [ ] Commit point 3: the fix
-- [ ] In `README.md`, in the paragraph on the words given to the aligner, after the sentence that names "slash", "dot"
+- [x] Commit point 3: the fix
+- [x] In `README.md`, in the paragraph on the words given to the aligner, after the sentence that names "slash", "dot"
   and "dash", add that a run of dots is given as often as the voice says it: one or two dots in a row before a letter
   or a named symbol as one "dot", three or more as nothing, and a dot that follows a said dot in a path, with only
   slashes, backslashes and runs of one or two dots between, as nothing, so that `../../lib` is given as
   "dot slash slash lib"; and that two dots that are a word of their own are given as "dot" only before white space and
   a lowercase letter, as in `cp -r .. dest` (R8)
-- [ ] Commit point 4: the README
+- [x] Commit point 4: the README
 
 ## Verification
 
-- [ ] `./gradlew :core:test` passes, with the fp32 model and the aligner model in place and the real tests not skipped
-- [ ] `./gradlew test` passes on the final tree
-- [ ] `git diff` against the head of the default branch touches no file of `HeardWord`, `ReadingSegments`,
+- [x] `./gradlew :core:test` passes, with the fp32 model and the aligner model in place and the real tests not skipped
+- [x] `./gradlew test` passes on the final tree
+- [x] `git diff` against the head of the default branch touches no file of `HeardWord`, `ReadingSegments`,
   `SpokenMarkdown`, the phonemes or the estimate (R5)
-- [ ] The output of the R3 tests shows, for each of the six sentences at both speeds, the start of every compared word
+- [x] The output of the R3 tests shows, for each of the six sentences at both speeds, the start of every compared word
   within 0.25 seconds of the reference (R3)
-- [ ] `npm run check-changes` passes
+- [x] `npm run check-changes` passes
 
 ## Commit Points
 
-- [ ] `bugfix-0056 Test the words given for runs of dots without the aligner`: the tests of R1 and R4 in
+- [x] `bugfix-0056 Test the words given for runs of dots without the aligner`: the tests of R1 and R4 in
   `AlignerWordsTest`. The test of the table fails here, the test of R4 passes
-- [ ] `bugfix-0056 Test the alignment of sentences with runs of dots`: the tests of R2 and R3 and the lookup of
+- [x] `bugfix-0056 Test the alignment of sentences with runs of dots`: the tests of R2 and R3 and the lookup of
   `referenceWordsOf` in `RealAlignerTimesTest`. The tests of R2 and R3 fail here where the dots are given too often
-- [ ] `bugfix-0056 Give a run of dots as often as the voice says it`: `SpokenDots.kt`, `SpokenSymbols.kt` and
+- [x] `bugfix-0056 Give a run of dots as often as the voice says it`: `SpokenDots.kt`, `SpokenSymbols.kt` and
   `AlignerWords.kt`
-- [ ] `bugfix-0056 Say in the README how often a run of dots is given`: `README.md`
+- [x] `bugfix-0056 Say in the README how often a run of dots is given`: `README.md`

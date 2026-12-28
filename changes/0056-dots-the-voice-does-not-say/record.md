@@ -65,5 +65,13 @@ timestamp: 2026-12-26T07:16:36Z
   The status is `approved`
 - 2026-12-28T15:28:01Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, began the work. The status is
   `in-progress`
+- 2026-12-28T15:38:00Z [Claude Code, anthropic/claude-sonnet-5-5] as the implementer, built the fix in commits 13b0ce0
+  (tests without the aligner), f7542c0 (real engine and aligner tests) and the two after them. At f7542c0, without the
+  fix, the tests of unit 0056 failed: 2 in `AlignerWordsTest` and 3 in `RealAlignerTimesTest` (R2 at 1.5×, R3 at both
+  speeds), with the fp32 model in place and none skipped. The model was already in its folder. Added to the plan, as a
+  deviation, that `saidDotRuns` takes tokens and not their texts. On the final tree `./gradlew test` passed, including
+  both real test classes with none skipped (the measurement classes skip by design). Checked no file of `HeardWord`,
+  `ReadingSegments`, `SpokenMarkdown` or the estimate changed. Did not look at the highlight in the IDE. The status is
+  `in-progress`
 
 ## Amendments
