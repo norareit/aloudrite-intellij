@@ -108,5 +108,13 @@ timestamp: 2026-12-26T07:16:36Z
   `.reviews/0056-dots-the-voice-does-not-say/review-2026-12-28T155317Z-openai-gpt-6.2-sol.md`. Both Gradle suites
   reported no failures with both real aligner test classes running unskipped. Confirmed the expected failure before the
   fix at `bb367c2`. Did not verify the highlight in the running IDE.
+- 2026-12-28T15:59:27Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, proposed to decline `S4`: the spec
+  says nothing of punctuation next to the two single letters around a pair of dots, three rounds of fixes for it each
+  broke another arrangement, and `(a .. b)` and `a, .. b` are far from the paths and commands the unit supports
+- 2026-12-28T15:59:28Z [human] decided the proposed decline of `S4`: declined
+- 2026-12-28T15:59:28Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, in a session on the Linux host,
+  corrected `spec.md` on the decision on `S4`: a limitation among the decisions says that punctuation next to the single
+  letters around a pair of dots is not judged, with the examples of the review. Changed no code and ran no test. The
+  spec has 2,241 words. The status is `in-progress`
 
 ## Amendments
