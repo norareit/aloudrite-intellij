@@ -22,5 +22,15 @@ timestamp: 2026-12-26T07:16:36Z
   `.reviews/0056-dots-the-voice-does-not-say/spec-review-2026-12-28T144916Z-openai-gpt-6.3-astra.md`. Checked the six
   sentences with the real engine and aligner. Could not verify the exact historical measurements, the ranking across all
   35 variants or the highlight in the IDE.
+- 2026-12-28T15:03:34Z [human] decided the findings of the spec review: to fix F1, F2 and F5, to record F3 as a
+  limitation, and to move the dot that stands alone to "Beyond the request" as BTR3 for F4 and decline it
+- 2026-12-28T15:03:35Z [Claude Code, anthropic/claude-fable-5-2] as the specifier, in the main session on the Linux
+  host, revised `spec.md`. F1: the row on dots after a dot already said also passes over one or two dots in a row, with
+  `../../../bin` and a path with backslashes among its examples. F2: two rows on two dots that end a word, read from the
+  phonemes that the plugin hands the engine for 39 sentences, by a test class in a temporary copy outside the project,
+  and the sentence of the reviewer in place of the sixth of "Observed behavior". F3: a limitation among the decisions.
+  F4: BTR3, declined, which took requirement 4 with it, so that requirements 5 to 9 are now 4 to 8. F5: the decision on
+  the variants only says where a working rule is. Measured no times. The spec has 1,974 words, against 1,672 before. The
+  status is `draft`
 
 ## Amendments
