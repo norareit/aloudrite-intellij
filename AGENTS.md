@@ -75,3 +75,15 @@ code follows, and how its tests are run. Everything that holds for every project
   it, as they may be using that screen. `xwd` of a window that another covers captures the one on top, so a capture is
   made only after the developer has said that the window may come to the front. Where they decline, hand them the look
   to check
+
+## Markdown
+
+Before a commit, run `npx rumdl fmt` on the Markdown files of the commit. It wraps them at 120 characters, as
+`.rumdl.toml` configures it.
+
+`pre-commit.sh` is this repository's own `pre-commit` hook. On the host it refuses a commit while rumdl reports a staged
+Markdown file. Git copies no hooks, so each clone links it once, after `npm ci`, from the root of its main work tree:
+
+```sh
+ln -sf "$(git rev-parse --show-toplevel)/pre-commit.sh" "$(git rev-parse --git-path hooks)/pre-commit"
+```

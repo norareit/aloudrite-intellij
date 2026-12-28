@@ -12,7 +12,8 @@
   ],
   "devDependencies": {
     "agentrite": "^9.8.0",
-    "agentrite-variants": "file:vendor/agentrite-variants-1.1.0.tgz"
+    "agentrite-variants": "file:vendor/agentrite-variants-1.1.0.tgz",
+    "rumdl": "0.4.4"
   },
   "scripts": {
     "check-changes": "node node_modules/agentrite/scripts/check-changes.mjs"
