@@ -35,6 +35,28 @@ class RealAlignerTimesTest {
         assertTheStartsAreThoseOfTheReference("1.5", SPOKEN_SYMBOL_SENTENCES)
 
     @Test
+    fun atNormalSpeedWordsAfterRunsOfDotsStartWhereTheReferenceHasThem() =
+        assertTheStartsAreThoseOfTheReference("1.0", DOT_SENTENCES)
+
+    @Test
+    fun atOneAndAHalfWordsAfterRunsOfDotsStartWhereTheReferenceHasThem() =
+        assertTheStartsAreThoseOfTheReference("1.5", DOT_SENTENCES)
+
+    @Test
+    fun atOneAndAHalfThePiecesWithManyDotsAreAligned() = withTheRealEngineAndAligner { real ->
+        val speed = checkNotNull(parsedSpeed("1.5"))
+
+        val failed = DOT_SENTENCES.take(3).flatMap { sentence ->
+            piecesOfWordsOf(sentence.text).filter { piece ->
+                // The plugin takes an exception of the aligner as a failed alignment
+                runCatching { real.startsOf(real.audioOf(piece, speed), partsOfThePiece(piece, ::wordsOfNameByEspeak)) }.getOrNull() == null
+            }.map { "\"${(it.spoken as Words).text}\" of \"${sentence.text}\"" }
+        }
+
+        assertEquals("Alignments that failed:\n${failed.joinToString("\n")}\n", 0, failed.size)
+    }
+
+    @Test
     fun theWindowsPathReferenceOmitsTheUnspokenDriveColon() = withTheRealEngineAndAligner { real ->
         val piece = piecesOfWordsOf(WINDOWS_PATH_SENTENCE.text).single()
         val word = piece.words.single { "\\" in it.text }
@@ -79,7 +101,8 @@ class RealAlignerTimesTest {
         val text = (piece.spoken as Words).text
         println("$where: $text: ${phonemesOf(text)}")
         val reference = checkNotNull(startsOf(samples, piece.words.map { referenceWordsOf(it, sentence.wordsOf) })) { "No reference alignment for $where" }
-        val starts = startsOf(samples, partsOfThePiece(piece, ::wordsOfNameByEspeak)) ?: piece.words.map { null }
+        // The plugin takes an exception of the aligner as a failed alignment, which leaves every word without a start
+        val starts = runCatching { startsOf(samples, partsOfThePiece(piece, ::wordsOfNameByEspeak)) }.getOrNull() ?: piece.words.map { null }
         return piece.words.indices.map { ComparedWord(piece.words[it].text, starts[it], reference[it]) }
     }
 
@@ -112,7 +135,7 @@ class RealAlignerTimesTest {
 
     private fun referenceWordsOf(word: HeardWord, wordsOf: Map<String, String>): List<String> {
         val bare = bareTextOf(word.text)
-        return (wordsOf[bare] ?: bare.lowercase(Locale.ROOT)).split(" ").filter { it.isNotEmpty() }
+        return (wordsOf[word.text] ?: wordsOf[bare] ?: bare.lowercase(Locale.ROOT)).split(" ").filter { it.isNotEmpty() }
     }
 
     private fun bareTextOf(text: String) = text.trim { isPunctuation(it.code) }
@@ -209,6 +232,31 @@ class RealAlignerTimesTest {
                     "SpeechService.kt" to "speech service dot k t", "application-level" to "application level",
                     "Service(Service.Level.APP" to "at service service dot level dot a p p",
                 ),
+            ),
+        )
+
+        // The sentences of "Observed behavior" of unit 0056, with the words that the voice says written by hand
+        val DOT_SENTENCES = listOf(
+            ReferencedSentence(
+                "The directory `../../../bin` is available.", "is",
+                mapOf("../../../bin" to "dot slash slash slash bin"),
+            ),
+            ReferencedSentence(
+                "Run `../../../../gradlew test` in the folder of the module.", "test",
+                mapOf("../../../../gradlew" to "dot slash slash slash slash gradlew"),
+            ),
+            ReferencedSentence("Wait...what is this about?", "is", mapOf("Wait...what" to "wait what")),
+            ReferencedSentence(
+                "Run `../../tools/build` to build the plugin.", "to",
+                mapOf("../../tools/build" to "dot slash slash tools slash build"),
+            ),
+            ReferencedSentence(
+                "The command `git diff main...dev` shows the changes.", "shows",
+                mapOf("main...dev" to "main dev"),
+            ),
+            ReferencedSentence(
+                "Run `cp -r .. dest` in the folder.", "dest",
+                mapOf("cp" to "c p", "-r" to "r", ".." to "dot"),
             ),
         )
 
