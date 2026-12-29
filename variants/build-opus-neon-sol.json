@@ -11,7 +11,7 @@
             "harness": "claude",
             "model": "claude-sonnet-5-5",
             "effort": "medium",
-            "prompt": "From round 2, this definition accepts review findings you agree with. Propose declining others."
+            "prompt": "From round 2, this definition accepts review findings you agree with."
           },
           {
             "name": "reviewer-opus",
@@ -35,7 +35,7 @@
             "harness": "claude",
             "model": "claude-sonnet-5-5",
             "effort": "medium",
-            "prompt": "This definition accepts review findings you agree with. Propose declining others."
+            "prompt": "This definition accepts review findings you agree with."
           },
           {
             "name": "reviewer-neon",
@@ -59,7 +59,7 @@
             "harness": "claude",
             "model": "claude-sonnet-5-5",
             "effort": "medium",
-            "prompt": "This definition accepts review findings you agree with. Propose declining others."
+            "prompt": "This definition accepts review findings you agree with."
           },
           {
             "name": "reviewer-sol",
