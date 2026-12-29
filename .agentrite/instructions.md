@@ -18,3 +18,5 @@ edited by hand. To use another file, change `agentrite.json` and run `npx agentr
 * review-merger: [`node_modules/agentrite/roles/review-merger.md`](../node_modules/agentrite/roles/review-merger.md)
 * spec-reviewer: [`node_modules/agentrite/roles/spec-reviewer.md`](../node_modules/agentrite/roles/spec-reviewer.md)
 * scorer: [`node_modules/agentrite-variants/roles/scorer.md`](../node_modules/agentrite-variants/roles/scorer.md)
+* blocking-judge:
+  [`node_modules/agentrite-noar/roles/blocking-judge.md`](../node_modules/agentrite-noar/roles/blocking-judge.md)
